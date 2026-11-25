@@ -13,7 +13,7 @@ interface Props {
   isOpen: boolean
   onClose: () => void
   ckjv: BibleData | null
-  onJumpTo: (sourceId: 'ckjv' | 'jasher', bookId: number | undefined, chapter: number) => void
+  onJumpTo: (sourceId: 'ckjv' | 'jasher', bookId: number | undefined, chapter: number, verse?: number) => void
 }
 
 function highlight(text: string, query: string): React.ReactNode {
@@ -21,7 +21,7 @@ function highlight(text: string, query: string): React.ReactNode {
   const parts = text.split(new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'))
   return parts.map((p, i) =>
     p.toLowerCase() === query.toLowerCase()
-      ? <mark key={i} className="bg-sage/30 dark:bg-sage-dark/30 text-inherit rounded-sm">{p}</mark>
+      ? <mark key={i} className="bg-sage/25 dark:bg-sage-dark/30 text-inherit rounded-sm px-0.5">{p}</mark>
       : p
   )
 }
@@ -30,22 +30,17 @@ const MAX_RESULTS = 60
 
 export default function SearchModal({ isOpen, onClose, ckjv, onJumpTo }: Props) {
   const [query, setQuery] = useState('')
+  const [selectedIndex, setSelectedIndex] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
+  const listRef = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
     if (isOpen) {
       setQuery('')
-      setTimeout(() => inputRef.current?.focus(), 50)
+      setSelectedIndex(0)
+      setTimeout(() => inputRef.current?.focus(), 40)
     }
   }, [isOpen])
-
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', handler)
-    return () => window.removeEventListener('keydown', handler)
-  }, [onClose])
 
   const hits = useMemo<SearchHit[]>(() => {
     const q = query.trim()
@@ -65,23 +60,61 @@ export default function SearchModal({ isOpen, onClose, ckjv, onJumpTo }: Props) 
     return results
   }, [query, ckjv])
 
+  useEffect(() => {
+    setSelectedIndex(0)
+  }, [query])
+
+  useEffect(() => {
+    if (!isOpen) return
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        onClose()
+      } else if (e.key === 'ArrowDown' && hits.length > 0) {
+        e.preventDefault()
+        setSelectedIndex(i => (i + 1) % hits.length)
+      } else if (e.key === 'ArrowUp' && hits.length > 0) {
+        e.preventDefault()
+        setSelectedIndex(i => (i - 1 + hits.length) % hits.length)
+      } else if (e.key === 'Enter' && hits.length > 0 && hits[selectedIndex]) {
+        e.preventDefault()
+        const hit = hits[selectedIndex]
+        onJumpTo('ckjv', hit.bookId, hit.chapter, hit.verse)
+        onClose()
+      }
+    }
+    window.addEventListener('keydown', handler)
+    return () => window.removeEventListener('keydown', handler)
+  }, [isOpen, onClose, hits, selectedIndex, onJumpTo])
+
+  useEffect(() => {
+    const item = listRef.current?.children[selectedIndex] as HTMLElement | undefined
+    item?.scrollIntoView({ block: 'nearest' })
+  }, [selectedIndex])
+
   function handleJump(hit: SearchHit) {
-    onJumpTo('ckjv', hit.bookId, hit.chapter)
+    onJumpTo('ckjv', hit.bookId, hit.chapter, hit.verse)
     onClose()
   }
 
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col items-center pt-[10vh] px-4 bg-black/50 backdrop-blur-[2px]" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-[60] flex flex-col items-center pt-[8vh] sm:pt-[10vh] px-4 bg-black/45 backdrop-blur-[2px]"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="搜尋經文"
+    >
       <div
-        className="w-full max-w-xl bg-stone-50 dark:bg-[#22242C] rounded-2xl shadow-2xl border border-stone-200 dark:border-[#2E3240] flex flex-col overflow-hidden"
-        style={{ maxHeight: '70vh' }}
+        className="w-full max-w-xl bg-stone-50 dark:bg-[#22242C] rounded-2xl shadow-2xl border border-stone-200 dark:border-[#2E3240] flex flex-col overflow-hidden animate-popoverIn"
+        style={{ maxHeight: '72vh' }}
         onClick={e => e.stopPropagation()}
       >
         {/* Input */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-stone-200 dark:border-[#2E3240] shrink-0">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="text-stone-400 dark:text-[#A09890] shrink-0">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-stone-200 dark:border-[#2E3240] shrink-0">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="text-stone-400 dark:text-[#A09890] shrink-0" aria-hidden="true">
             <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.5"/>
             <path d="M13 13l3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
           </svg>
@@ -89,15 +122,19 @@ export default function SearchModal({ isOpen, onClose, ckjv, onJumpTo }: Props) 
             ref={inputRef}
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="搜尋經文…"
-            className="flex-1 text-sm bg-transparent text-stone-600 dark:text-[#E4DDD0] placeholder-stone-300 dark:placeholder-[#6B6460] outline-none"
+            placeholder="輸入關鍵字搜尋經文…"
+            className="flex-1 text-sm bg-transparent text-stone-500 dark:text-[#E4DDD0] placeholder-stone-300 dark:placeholder-[#817B75] outline-none"
           />
           {query && (
-            <button onClick={() => setQuery('')} className="text-stone-300 dark:text-[#6B6460] hover:text-stone-400 dark:hover:text-[#A09890] text-lg leading-none">
+            <button
+              onClick={() => { setQuery(''); inputRef.current?.focus() }}
+              aria-label="清除搜尋"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-stone-400 dark:text-[#817B75] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors"
+            >
               ×
             </button>
           )}
-          <kbd className="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded border border-stone-200 dark:border-[#2E3240] text-stone-300 dark:text-[#6B6460]">
+          <kbd className="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded border border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#817B75]">
             Esc
           </kbd>
         </div>
@@ -105,43 +142,58 @@ export default function SearchModal({ isOpen, onClose, ckjv, onJumpTo }: Props) 
         {/* Results */}
         <div className="flex-1 overflow-y-auto">
           {query.trim().length < 2 && (
-            <p className="px-5 py-6 text-sm text-stone-300 dark:text-[#6B6460] text-center">
+            <p className="px-5 py-8 text-sm text-stone-400 dark:text-[#817B75] text-center">
               輸入至少 2 個字開始搜尋
             </p>
           )}
 
           {query.trim().length >= 2 && hits.length === 0 && (
-            <p className="px-5 py-6 text-sm text-stone-300 dark:text-[#6B6460] text-center">
+            <p className="px-5 py-8 text-sm text-stone-400 dark:text-[#817B75] text-center">
               找不到符合「{query}」的經文
             </p>
           )}
 
           {hits.length > 0 && (
             <>
-              <p className="px-4 pt-2.5 pb-1 text-[10px] text-stone-300 dark:text-[#6B6460] tracking-widest uppercase">
-                {hits.length < MAX_RESULTS ? `${hits.length} 筆結果` : `前 ${MAX_RESULTS} 筆結果`}
+              <p className="px-4 pt-3 pb-1.5 text-[10px] font-semibold text-stone-300 dark:text-[#817B75] tracking-[0.16em] uppercase">
+                {hits.length < MAX_RESULTS ? `${hits.length} 筆結果` : `顯示前 ${MAX_RESULTS} 筆結果`}
               </p>
-              <ul>
-                {hits.map((h, i) => (
-                  <li key={i}>
-                    <button
-                      onClick={() => handleJump(h)}
-                      className="w-full text-left px-4 py-2.5 hover:bg-stone-100 dark:hover:bg-[#17191E] transition-colors group"
-                    >
-                      <span className="text-[10px] font-medium text-sage dark:text-sage-dark mr-2 shrink-0">
-                        {h.bookName} {h.chapter}:{h.verse}
-                      </span>
-                      <span className="text-sm text-stone-500 dark:text-[#E4DDD0] leading-snug">
-                        {highlight(h.text, query.trim())}
-                      </span>
-                    </button>
-                  </li>
-                ))}
+              <ul ref={listRef} role="listbox">
+                {hits.map((h, i) => {
+                  const isSelected = i === selectedIndex
+                  return (
+                    <li key={`${h.bookId}-${h.chapter}-${h.verse}-${i}`} role="option" aria-selected={isSelected}>
+                      <button
+                        onClick={() => handleJump(h)}
+                        onMouseEnter={() => setSelectedIndex(i)}
+                        className={`w-full text-left px-4 py-3 transition-colors flex flex-col gap-0.5 ${
+                          isSelected
+                            ? 'bg-stone-100 dark:bg-[#1A1C23]'
+                            : 'hover:bg-stone-100/70 dark:hover:bg-[#1A1C23]/70'
+                        }`}
+                      >
+                        <span className="text-[11px] font-medium text-[#4F7358] dark:text-[#7AAF87]">
+                          {h.bookName} {h.chapter}:{h.verse}
+                        </span>
+                        <span className="text-sm text-stone-500 dark:text-[#E4DDD0] leading-relaxed">
+                          {highlight(h.text, query.trim())}
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
               </ul>
               <div className="h-2" />
             </>
           )}
         </div>
+
+        {hits.length > 0 && (
+          <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-stone-200/70 dark:border-[#2E3240] text-[11px] text-stone-300 dark:text-[#817B75] shrink-0">
+            <span>↑↓ 切換結果 · Enter 前往該節</span>
+            <span>點擊直接跳至經文</span>
+          </div>
+        )}
       </div>
     </div>
   )

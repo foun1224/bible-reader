@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
-import type { BibleData, JasherData, Book, Chapter, BookMark, CompletionRecord, StreakData, ReadingPlan, Achievement, Highlight, LegacyHighlightColor, HighlightColor } from './types'
+import { useState, useEffect, useCallback } from 'react'
+import type { BibleData, JasherData, Book, Chapter, BookMark, CompletionRecord, StreakData, ReadingPlan, Highlight, LegacyHighlightColor, HighlightColor } from './types'
 import Sidebar from './components/Sidebar'
 import Reader from './components/Reader'
 import MainDevotional from './components/MainDevotional'
@@ -17,7 +17,6 @@ import MainApostlesCreedArticle from './components/MainApostlesCreedArticle'
 import MainLordsPrayer from './components/MainLordsPrayer'
 import MainLordsPrayerPetition from './components/MainLordsPrayerPetition'
 import ReadingReview from './components/ReadingReview'
-import CompletionBanner from './components/CompletionBanner'
 import SearchModal from './components/SearchModal'
 import MoreMenu from './components/MoreMenu'
 import ChapterGrid from './components/ChapterGrid'
@@ -29,10 +28,13 @@ const BOOKMARK_KEY = 'bible-reader-bookmark'
 const COMPLETIONS_KEY = 'bible-reader-completions'
 const STREAK_KEY = 'bible-reader-streak'
 const PLAN_KEY = 'bible-reader-plan'
-const ACHIEVEMENTS_KEY = 'bible-reader-achievements'
 const HIGHLIGHTS_KEY = 'bible-reader-highlights'
 const DEFAULT_VIEW_KEY = 'bible-reader-default-view'
 const FEATURE_GUIDE_KEY = 'bible-reader-feature-guide-seen'
+const THEME_KEY = 'bible-reader-theme'
+const FONT_SIZE_KEY = 'bible-reader-font-size'
+const VERSE_NUM_KEY = 'bible-reader-verse-num'
+const LINE_SPACING_KEY = 'bible-reader-line-spacing'
 
 function loadCompletions(): CompletionRecord[] {
   try {
@@ -104,8 +106,20 @@ function updateStreak(prev: StreakData): StreakData {
 }
 
 function App() {
-  const [dark, setDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
-  const [fontSize, setFontSize] = useState(0)
+  const [dark, setDark] = useState(() => {
+    try {
+      const saved = localStorage.getItem(THEME_KEY)
+      if (saved === 'dark') return true
+      if (saved === 'light') return false
+    } catch { /* ignore */ }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+  })
+  const [fontSize, setFontSize] = useState(() => {
+    try {
+      const n = Number(localStorage.getItem(FONT_SIZE_KEY))
+      return n === 0 || n === 1 || n === 2 ? n : 0
+    } catch { return 0 }
+  })
   const [ckjv, setCkjv] = useState<BibleData | null>(null)
   const [jasher, setJasher] = useState<JasherData | null>(null)
   const [loading, setLoading] = useState(true)
@@ -115,6 +129,7 @@ function App() {
   const [source, setSource] = useState<'ckjv' | 'jasher'>('ckjv')
   const [activeBook, setActiveBook] = useState<Book | null>(null)
   const [activeChapter, setActiveChapter] = useState<Chapter | null>(null)
+  const [targetVerse, setTargetVerse] = useState<number | null>(null)
   const [defaultView, setDefaultView] = useState<'scripture' | 'devotional'>(() => {
     const saved = localStorage.getItem(DEFAULT_VIEW_KEY)
     return saved === 'devotional' ? 'devotional' : 'scripture'
@@ -132,7 +147,7 @@ function App() {
   const [lordsPrayerPetitionId, setLordsPrayerPetitionId] = useState<string | null>(null)
 
   const [completions, setCompletions] = useState<CompletionRecord[]>(() => loadCompletions())
-  const [streak, setStreak] = useState<StreakData>(() => loadStreak())
+  const [, setStreak] = useState<StreakData>(() => loadStreak())
 
   // Resume CTA: show on first load if bookmark exists
   const [showResumeCTA, setShowResumeCTA] = useState(false)
@@ -144,14 +159,6 @@ function App() {
   const [readingPlan, setReadingPlan] = useState<ReadingPlan | null>(() => {
     try { return JSON.parse(localStorage.getItem(PLAN_KEY) || 'null') } catch { return null }
   })
-
-  // Achievements — 保留資料但不顯示彈窗
-  const [achievements, setAchievements] = useState<Achievement[]>(() => {
-    try { return JSON.parse(localStorage.getItem(ACHIEVEMENTS_KEY) || '[]') } catch { return [] }
-  })
-
-  // CompletionBanner
-  const [showBanner, setShowBanner] = useState(false)
 
   // Book complete toast
   const [bookCompleteMessage, setBookCompleteMessage] = useState<string | null>(null)
@@ -204,15 +211,44 @@ function App() {
   // Chapter grid (mobile bottom nav tap)
   const [chapterGridOpen, setChapterGridOpen] = useState(false)
 
-  // Reading settings
-  const [verseNumStyle, setVerseNumStyle] = useState<'show' | 'fade' | 'hide'>('show')
-  const [lineSpacing, setLineSpacing] = useState<'comfortable' | 'loose'>('comfortable')
+  // Reading settings (persisted)
+  const [verseNumStyle, setVerseNumStyle] = useState<'show' | 'fade' | 'hide'>(() => {
+    try {
+      const v = localStorage.getItem(VERSE_NUM_KEY)
+      return v === 'fade' || v === 'hide' ? v : 'show'
+    } catch { return 'show' }
+  })
+  const [lineSpacing, setLineSpacing] = useState<'comfortable' | 'loose'>(() => {
+    try {
+      return localStorage.getItem(LINE_SPACING_KEY) === 'loose' ? 'loose' : 'comfortable'
+    } catch { return 'comfortable' }
+  })
+
+  const handleSetDark = useCallback((isDark: boolean) => {
+    setDark(isDark)
+    try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light') } catch { /* ignore */ }
+  }, [])
+
+  const handleSetFontSize = useCallback((size: number) => {
+    setFontSize(size)
+    try { localStorage.setItem(FONT_SIZE_KEY, String(size)) } catch { /* ignore */ }
+  }, [])
+
+  const handleSetVerseNumStyle = useCallback((style: 'show' | 'fade' | 'hide') => {
+    setVerseNumStyle(style)
+    try { localStorage.setItem(VERSE_NUM_KEY, style) } catch { /* ignore */ }
+  }, [])
+
+  const handleSetLineSpacing = useCallback((spacing: 'comfortable' | 'loose') => {
+    setLineSpacing(spacing)
+    try { localStorage.setItem(LINE_SPACING_KEY, spacing) } catch { /* ignore */ }
+  }, [])
 
   useEffect(() => {
     const base = import.meta.env.BASE_URL
     Promise.all([
-      fetch(`${base}data/ckjv.json`).then(r => r.json()),
-      fetch(`${base}data/jasher.json`).then(r => r.json()).catch(() => null),
+      fetch(`${base}data/ckjv.json`).then(r => (r.ok ? r.json() : null)).catch(() => null),
+      fetch(`${base}data/jasher.json`).then(r => (r.ok ? r.json() : null)).catch(() => null),
     ]).then(([c, j]) => {
       setCkjv(c)
       setJasher(j)
@@ -249,7 +285,22 @@ function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
+    const meta = document.getElementById('theme-color-meta')
+    if (meta) meta.setAttribute('content', dark ? '#17191E' : '#F5F2EC')
   }, [dark])
+
+  // Close settings or history popover on Escape
+  useEffect(() => {
+    if (!settingsOpen && !historyOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSettingsOpen(false)
+        setHistoryOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [settingsOpen, historyOpen])
 
   const saveBookmark = useCallback((bm: BookMark) => {
     localStorage.setItem(BOOKMARK_KEY, JSON.stringify(bm))
@@ -294,8 +345,8 @@ function App() {
           // Was it just completed now? (prev didn't have enough)
           const prevBookComps = prev.filter(r => r.sourceId === 'ckjv' && r.bookId === (book.id as number))
           if (prevBookComps.length < book.chapters.length) {
-            setBookCompleteMessage(`🎉 完成《${book.name}》！`)
-            setTimeout(() => setBookCompleteMessage(null), 2000)
+            setBookCompleteMessage(`已完成《${book.name}》的閱讀記錄`)
+            setTimeout(() => setBookCompleteMessage(null), 2600)
           }
         }
       }
@@ -331,20 +382,22 @@ function App() {
     })
   }, [])
 
-  const selectCkjvChapter = useCallback((book: Book, chapter: Chapter) => {
+  const selectCkjvChapter = useCallback((book: Book, chapter: Chapter, verse?: number) => {
     setSource('ckjv')
     setActiveBook(book)
     setActiveChapter(chapter)
-    saveBookmark({ sourceId: 'ckjv', bookId: book.id as number, chapter: chapter.number, verse: 1 })
+    setTargetVerse(verse ?? null)
+    saveBookmark({ sourceId: 'ckjv', bookId: book.id as number, chapter: chapter.number, verse: verse ?? 1 })
     setSidebarOpen(false)
     setMainView('scripture')
   }, [saveBookmark])
 
-  const selectJasherChapter = useCallback((chapter: Chapter) => {
+  const selectJasherChapter = useCallback((chapter: Chapter, verse?: number) => {
     setSource('jasher')
     setActiveBook(null)
     setActiveChapter(chapter)
-    saveBookmark({ sourceId: 'jasher', chapter: chapter.number, verse: 1 })
+    setTargetVerse(verse ?? null)
+    saveBookmark({ sourceId: 'jasher', chapter: chapter.number, verse: verse ?? 1 })
     setSidebarOpen(false)
     setMainView('scripture')
   }, [saveBookmark])
@@ -362,16 +415,17 @@ function App() {
   const handleJumpTo = useCallback((
     sourceId: 'ckjv' | 'jasher',
     bookId: number | undefined,
-    chapter: number
+    chapter: number,
+    verse?: number
   ) => {
     if (sourceId === 'jasher' && jasher) {
       const ch = jasher.chapters.find(c => c.number === chapter)
-      if (ch) selectJasherChapter(ch)
+      if (ch) selectJasherChapter(ch, verse)
     } else if (sourceId === 'ckjv' && ckjv && bookId != null) {
       const book = ckjv.books.find(b => b.id === bookId)
       if (book) {
         const ch = book.chapters.find(c => c.number === chapter)
-        if (ch) selectCkjvChapter(book, ch)
+        if (ch) selectCkjvChapter(book, ch, verse)
       }
     }
   }, [ckjv, jasher, selectCkjvChapter, selectJasherChapter])
@@ -419,7 +473,7 @@ function App() {
     }
   }, [source, jasher, ckjv, activeBook, activeChapter, selectJasherChapter, selectCkjvChapter, recordCompletion])
 
-  // Keyboard shortcuts: f/F = toggle immersive, ArrowLeft/Right = chapter nav
+  // Keyboard shortcuts: f/F = toggle immersive, ArrowLeft/Right = chapter nav (only when no modal is open)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || e.key === '/') {
@@ -428,7 +482,9 @@ function App() {
         setSearchOpen(v => !v)
         return
       }
+      if (searchOpen || moreOpen || statsDashboardOpen || featureGuideOpen) return
       if (e.target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return
+      if (mainView !== 'scripture') return
       if (e.key === 'f' || e.key === 'F') {
         setIsImmersive(v => !v)
       } else if (e.key === 'ArrowLeft') {
@@ -439,7 +495,7 @@ function App() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [handlePrevChapter, handleNextChapter])
+  }, [handlePrevChapter, handleNextChapter, searchOpen, moreOpen, statsDashboardOpen, featureGuideOpen, mainView])
 
   // When entering immersive mode, close sidebar
   useEffect(() => {
@@ -458,28 +514,9 @@ function App() {
     )
   })()
 
-  const navigateNextChapter = useCallback(() => {
-    if (source === 'jasher' && jasher && activeChapter) {
-      const idx = jasher.chapters.findIndex(c => c.number === activeChapter.number)
-      if (idx < jasher.chapters.length - 1) selectJasherChapter(jasher.chapters[idx + 1])
-    } else if (source === 'ckjv' && ckjv && activeBook && activeChapter) {
-      const chIdx = activeBook.chapters.findIndex(c => c.number === activeChapter.number)
-      if (chIdx < activeBook.chapters.length - 1) {
-        selectCkjvChapter(activeBook, activeBook.chapters[chIdx + 1])
-      } else {
-        const bIdx = ckjv.books.findIndex(b => b.id === activeBook.id)
-        if (bIdx < ckjv.books.length - 1) {
-          const nextBook = ckjv.books[bIdx + 1]
-          selectCkjvChapter(nextBook, nextBook.chapters[0])
-        }
-      }
-    }
-  }, [source, jasher, ckjv, activeBook, activeChapter, selectJasherChapter, selectCkjvChapter])
-
   const handleMarkComplete = useCallback(() => {
     if (activeChapter && !isCurrentCompleted) {
       recordCompletion(source, activeChapter, activeBook)
-      setShowBanner(true)
     }
   }, [source, activeChapter, activeBook, recordCompletion, isCurrentCompleted])
 
@@ -525,19 +562,6 @@ function App() {
     (a, b) => new Date(b.completedAt).getTime() - new Date(a.completedAt).getTime()
   )
 
-  // Streak display vars
-  const todayStr = today()
-  const hasReadToday = streak.lastReadDate === todayStr
-  const showStreak = streak.currentStreak > 0
-  const todayCount = completions.filter(r =>
-    new Date(r.completedAt).toLocaleDateString('sv-SE') === todayStr
-  ).length
-  const planChaptersPerDay = readingPlan
-    ? readingPlan.planId === 'yearly' ? Math.ceil(1189 / 365)
-    : readingPlan.planId === 'nt90' ? Math.ceil(260 / 90)
-    : (readingPlan.customChaptersPerDay ?? 3)
-    : null
-
   // Bookmark for Resume CTA
   let bookmark: BookMark | null = null
   try {
@@ -558,17 +582,22 @@ function App() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen bg-stone-50 dark:bg-[#17191E] text-stone-400 dark:text-[#A09890]">
-        載入中…
+      <div className="flex flex-col items-center justify-center gap-3 h-dvh bg-stone-50 dark:bg-[#17191E] text-stone-400 dark:text-[#A09890]">
+        <p className="text-xs font-semibold tracking-[0.24em] text-stone-400 dark:text-[#A09890]">你的人生</p>
+        <div className="h-4 w-4 animate-spin rounded-full border-2 border-stone-200 border-t-[#4F7358] dark:border-[#2E3240] dark:border-t-[#7AAF87]" />
       </div>
     )
   }
 
   return (
     <div className="flex flex-col h-dvh overflow-hidden bg-stone-50 dark:bg-[#17191E]" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
-      {/* Book complete toast */}
+      {/* Book complete toast — quiet sage/stone pill */}
       {bookCompleteMessage && (
-        <div className="fixed bottom-6 right-6 z-[70] px-5 py-3 rounded-xl bg-[#C17D3A] dark:bg-[#D4935C] text-white dark:text-[#17191E] text-sm font-semibold shadow-2xl animate-pop-in pointer-events-none">
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-[70] px-4 py-2.5 rounded-xl border border-[#4F7358]/30 dark:border-[#7AAF87]/30 bg-stone-50/95 dark:bg-[#22242C]/95 backdrop-blur-sm text-[#4F7358] dark:text-[#7AAF87] text-xs font-medium shadow-lg animate-slideUp pointer-events-none"
+        >
           {bookCompleteMessage}
         </div>
       )}
@@ -629,47 +658,66 @@ function App() {
       {/* Mobile overlay backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-20 bg-black/30 sm:hidden"
+          className="fixed inset-0 z-20 bg-black/35 backdrop-blur-[1px] sm:hidden"
           onClick={() => setSidebarOpen(false)}
+          aria-hidden="true"
         />
       )}
 
       {/* History panel overlay */}
       {historyOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/40"
+          className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[1px]"
           onClick={() => setHistoryOpen(false)}
+          aria-hidden="true"
         />
       )}
       {historyOpen && (
-        <div className="fixed top-12 right-2 z-50 w-80 max-h-[70vh] flex flex-col rounded-lg shadow-xl border border-stone-200 dark:border-[#2E3240] bg-stone-50 dark:bg-[#22242C] overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200 dark:border-[#2E3240] shrink-0">
-            <span className="text-sm font-medium text-stone-500 dark:text-[#E4DDD0]">已完成章節</span>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="已讀記錄"
+          className="fixed top-14 right-3 z-50 w-[min(calc(100vw-1.5rem),21rem)] max-h-[70vh] flex flex-col rounded-xl shadow-2xl border border-stone-200 dark:border-[#2E3240] bg-stone-50 dark:bg-[#22242C] overflow-hidden origin-top-right animate-popoverIn"
+        >
+          <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200/80 dark:border-[#2E3240] shrink-0">
+            <div>
+              <span className="text-sm font-medium text-stone-500 dark:text-[#E4DDD0]">已讀記錄</span>
+              {sortedCompletions.length > 0 && (
+                <span className="ml-2 text-[11px] text-stone-400 dark:text-[#817B75] tabular-nums">
+                  {sortedCompletions.length} 章
+                </span>
+              )}
+            </div>
             <button
               onClick={() => setHistoryOpen(false)}
-              className="p-1 rounded text-stone-300 dark:text-[#2E3240] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors"
+              aria-label="關閉已讀記錄"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors active:scale-[0.95]"
             >
-              <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
-                <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+              <svg width="13" height="13" viewBox="0 0 18 18" fill="none">
+                <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
               </svg>
             </button>
           </div>
-          <div className="flex-1 overflow-y-auto py-2">
+          <div className="flex-1 overflow-y-auto py-1.5">
             {sortedCompletions.length === 0 ? (
-              <p className="px-4 py-6 text-sm text-stone-300 dark:text-[#2E3240] text-center">尚無完成記錄</p>
+              <p className="px-4 py-8 text-sm text-stone-400 dark:text-[#817B75] text-center">尚無已讀記錄</p>
             ) : (
               sortedCompletions.map((r, i) => {
                 const { bookLabel, dateStr } = formatCompletion(r)
                 return (
-                  <div
-                    key={i}
-                    className="flex items-center justify-between px-4 py-2 hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors"
+                  <button
+                    key={`${r.sourceId}-${r.bookId ?? 'j'}-${r.chapter}-${i}`}
+                    onClick={() => {
+                      handleJumpTo(r.sourceId, r.bookId, r.chapter)
+                      setHistoryOpen(false)
+                    }}
+                    className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-stone-100 dark:hover:bg-[#1A1C23] transition-colors"
                   >
                     <span className="text-sm text-stone-500 dark:text-[#E4DDD0]">
                       {bookLabel} · 第 {r.chapter} 章
                     </span>
-                    <span className="text-xs text-stone-300 dark:text-[#6B6460] ml-2 shrink-0">{dateStr}</span>
-                  </div>
+                    <span className="text-[11px] text-stone-400 dark:text-[#817B75] ml-2 shrink-0 tabular-nums">{dateStr}</span>
+                  </button>
                 )
               })
             )}
@@ -680,34 +728,33 @@ function App() {
       {/* Main area */}
       <div className="flex flex-col flex-1 min-w-0">
         {/* Toolbar */}
-        <div className={`relative flex items-center justify-between px-4 py-1.5 border-b border-stone-200/60 dark:border-[#2E3240]/60 bg-stone-50/90 dark:bg-[#17191E]/90 backdrop-blur-sm shrink-0 transition-opacity duration-300 ${isImmersive ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
-          {/* Center site title */}
-          <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none select-none leading-none">
-            <span className="text-[11px] font-semibold tracking-[0.2em] text-stone-500 dark:text-[#A09890]">你的人生</span>
-            <span className="text-[10px] text-stone-300 dark:text-[#6B6460]" style={{ fontFamily: 'cursive', fontStyle: 'italic' }}>Your Life</span>
+        <header className={`relative flex items-center justify-between px-3 sm:px-4 h-12 border-b border-stone-200/70 dark:border-[#2E3240]/70 bg-stone-50/90 dark:bg-[#17191E]/90 backdrop-blur-sm shrink-0 transition-opacity duration-200 ${isImmersive ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+          {/* Center site title — shown on mobile, or on desktop when sidebar is hidden (devotional) */}
+          <div className={`absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none select-none leading-none ${mainView === 'devotional' ? '' : 'sm:hidden'}`}>
+            <span className="text-[11px] font-semibold tracking-[0.22em] text-stone-500 dark:text-[#A09890]">你的人生</span>
+            <span className="text-[10px] text-stone-300 dark:text-[#6B6460] mt-0.5" style={{ fontFamily: 'cursive', fontStyle: 'italic' }}>Your Life</span>
           </div>
-          <div className="flex items-center gap-3">
-            {/* Hamburger — mobile only, scripture/book-background mode */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            {/* Hamburger — mobile only, when sidebar is applicable */}
             {(mainView === 'scripture' || mainView === 'book-background' || mainView === 'book-courses') && (
               <button
                 onClick={() => setSidebarOpen(o => !o)}
-                className="sm:hidden w-9 h-9 inline-flex items-center justify-center rounded text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors"
+                className="sm:hidden w-9 h-9 inline-flex items-center justify-center rounded-lg text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors active:scale-[0.95]"
                 aria-label="開啟目錄"
+                aria-expanded={sidebarOpen}
               >
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
-                  <rect y="3" width="20" height="2" rx="1"/>
-                  <rect y="9" width="20" height="2" rx="1"/>
-                  <rect y="15" width="20" height="2" rx="1"/>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+                  <path d="M3 5.5h14M3 10h14M3 14.5h14" />
                 </svg>
               </button>
             )}
 
             {mainView === 'scripture' && (
-              <span className="hidden sm:inline text-sm font-medium text-stone-500 dark:text-[#E4DDD0] tracking-wide">
+              <span className="hidden sm:inline text-sm font-medium text-stone-500 dark:text-[#E4DDD0] tracking-wide truncate">
                 {source === 'ckjv' && activeBook
-                  ? `${activeBook.name} · ${activeChapter?.number ?? ''}`
+                  ? `${activeBook.name} · 第 ${activeChapter?.number ?? ''} 章`
                   : source === 'jasher' && activeChapter
-                  ? `雅煞珥書 · ${activeChapter.number}`
+                  ? `雅煞珥書 · 第 ${activeChapter.number} 章`
                   : ''}
               </span>
             )}
@@ -715,82 +762,74 @@ function App() {
           <div className="flex items-center gap-1.5">
             {mainView === 'scripture' && (
               <>
-            {/* 搜尋 */}
-            <button
-              onClick={() => setSearchOpen(o => !o)}
-              className="hidden sm:inline-flex h-8 items-center px-2.5 text-xs rounded border border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors"
-              title="搜尋經文（/）"
-            >
-              <svg width="13" height="13" viewBox="0 0 20 20" fill="none" style={{ display: 'inline', verticalAlign: 'middle' }}>
-                <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.5"/>
-                <path d="M13 13l3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-              </svg>
-            </button>
-            {/* 沈浸模式 */}
-            <button
-              onClick={() => setIsImmersive(v => !v)}
-              className="hidden sm:inline-flex h-8 items-center px-2.5 text-xs rounded border border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors"
-              title="沈浸閱讀（F）"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline', verticalAlign: 'middle' }}>
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-              </svg>
-            </button>
+                {/* 搜尋 */}
+                <button
+                  onClick={() => setSearchOpen(o => !o)}
+                  className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200/80 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] hover:text-stone-500 dark:hover:text-[#E4DDD0] transition-colors active:scale-[0.95]"
+                  title="搜尋經文（/ 或 ⌘K）"
+                  aria-label="搜尋經文"
+                >
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.5"/>
+                    <path d="M13 13l3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                  </svg>
+                </button>
+                {/* 沉浸模式 */}
+                <button
+                  onClick={() => setIsImmersive(v => !v)}
+                  className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200/80 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] hover:text-stone-500 dark:hover:text-[#E4DDD0] transition-colors active:scale-[0.95]"
+                  title="沉浸閱讀（F）"
+                  aria-label="沉浸閱讀"
+                >
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  </svg>
+                </button>
               </>
             )}
-            {/* 閱讀設定 — always visible in scripture & devotional */}
+            {/* 閱讀設定 — visible in scripture & devotional */}
             {(mainView === 'scripture' || mainView === 'devotional') && (
-            <button
-              onClick={() => setSettingsOpen(o => !o)}
-              className={`inline-flex h-8 items-center px-2.5 text-xs rounded border transition-colors ${
-                settingsOpen
-                  ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-stone-100 dark:bg-[#22242C]'
-                  : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C]'
-              }`}
-              title="閱讀設定"
-            >
-              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" style={{ display: 'inline', verticalAlign: 'middle' }}>
-                <circle cx="10" cy="10" r="3"/>
-                <path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.2 3.2l1.4 1.4M15.4 15.4l1.4 1.4M3.2 16.8l1.4-1.4M15.4 4.6l1.4-1.4"/>
-              </svg>
-            </button>
+              <button
+                onClick={() => setSettingsOpen(o => !o)}
+                aria-label="閱讀設定"
+                aria-expanded={settingsOpen}
+                className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors active:scale-[0.95] ${
+                  settingsOpen
+                    ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/12'
+                    : 'border-stone-200/80 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] hover:text-stone-500 dark:hover:text-[#E4DDD0]'
+                }`}
+                title="閱讀設定"
+              >
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                  <circle cx="10" cy="10" r="3"/>
+                  <path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M3.6 3.6l1.4 1.4M15 15l1.4 1.4M3.6 16.4L5 15M15 5l1.4-1.4"/>
+                </svg>
+              </button>
             )}
             {/* 更多 */}
             <button
               onClick={() => setMoreOpen(o => !o)}
-              className="inline-flex h-9 items-center px-3 text-xs rounded border border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors"
+              aria-label="更多功能"
+              aria-expanded={moreOpen}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200/80 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] hover:text-stone-500 dark:hover:text-[#E4DDD0] transition-colors active:scale-[0.95]"
               title="更多功能"
             >
-              ⋯
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <circle cx="4.5" cy="10" r="1.4"/>
+                <circle cx="10" cy="10" r="1.4"/>
+                <circle cx="15.5" cy="10" r="1.4"/>
+              </svg>
             </button>
           </div>
-          {/* G4: Scroll progress bar inside toolbar */}
-          <div
-            className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#4F7358] dark:bg-[#7AAF87] pointer-events-none transition-none"
-            style={{ width: `${scrollProgress * 100}%` }}
-          />
-        </div>
-
-        {/* CompletionBanner (Tiny Habits) */}
-        {mainView === 'scripture' && showBanner && activeChapter && (
-          <CompletionBanner
-            chapterLabel={
-              source === 'ckjv' && activeBook
-                ? `${activeBook.name} · 第 ${activeChapter.number} 章`
-                : `雅煞珥書 · 第 ${activeChapter.number} 章`
-            }
-            bookName={
-              source === 'ckjv' && activeBook &&
-              activeBook.chapters[activeBook.chapters.length - 1].number === activeChapter.number
-                ? activeBook.name
-                : undefined
-            }
-            hasNext={hasNext}
-            onContinue={() => { setShowBanner(false); navigateNextChapter() }}
-            onDismiss={() => setShowBanner(false)}
-          />
-        )}
+          {/* Scroll progress hairline — scripture mode only */}
+          {mainView === 'scripture' && (
+            <div
+              className="absolute bottom-0 left-0 h-[2px] bg-[#4F7358]/80 dark:bg-[#7AAF87]/80 pointer-events-none transition-[width] duration-75"
+              style={{ width: `${scrollProgress * 100}%` }}
+            />
+          )}
+        </header>
 
         {mainView === 'scripture' && (
           <>
@@ -834,32 +873,40 @@ function App() {
               currentBookId={activeBook?.id as number | undefined}
               verseNumStyle={verseNumStyle}
               lineSpacing={lineSpacing}
+              targetVerse={targetVerse}
+              onClearTargetVerse={() => setTargetVerse(null)}
             />
             {/* Mobile chapter nav — in-flow, above bottom nav */}
             {!isImmersive && (
-              <div className="sm:hidden shrink-0 flex flex-col bg-stone-50/95 dark:bg-[#17191E]/95 backdrop-blur-sm border-t border-stone-200 dark:border-[#2E3240]">
+              <div className="sm:hidden shrink-0 flex flex-col bg-stone-50/95 dark:bg-[#17191E]/95 backdrop-blur-sm border-t border-stone-200/80 dark:border-[#2E3240]">
                 <div className="flex items-center">
                   <button
                     onClick={handlePrevChapter}
                     disabled={!hasPrev}
-                    className={`flex items-center justify-center w-14 h-11 text-xl shrink-0 transition-colors
-                      ${hasPrev ? 'text-stone-400 dark:text-[#A09890]' : 'text-stone-200 dark:text-[#2E3240]'}`}
+                    aria-label="上一章"
+                    className={`flex items-center justify-center w-14 h-11 text-xl shrink-0 transition-colors active:scale-[0.95]
+                      ${hasPrev ? 'text-stone-400 dark:text-[#A09890]' : 'text-stone-200 dark:text-[#323645]'}`}
                   >
                     ‹
                   </button>
                   <button
                     onClick={() => setChapterGridOpen(true)}
-                    className="flex-1 h-11 flex items-center justify-center text-sm text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors"
+                    aria-label="切換章節"
+                    className="flex-1 h-11 flex items-center justify-center gap-1.5 text-sm font-medium text-stone-500 dark:text-[#D4CEC4] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors active:scale-[0.98]"
                   >
-                    {source === 'ckjv' && activeBook && activeChapter
-                      ? `${activeBook.name} · 第 ${activeChapter.number} 章`
-                      : activeChapter ? `雅煞珥 · 第 ${activeChapter.number} 章` : ''}
+                    <span>
+                      {source === 'ckjv' && activeBook && activeChapter
+                        ? `${activeBook.name} · 第 ${activeChapter.number} 章`
+                        : activeChapter ? `雅煞珥 · 第 ${activeChapter.number} 章` : ''}
+                    </span>
+                    <span className="text-[10px] text-stone-300 dark:text-[#78726B]" aria-hidden="true">▾</span>
                   </button>
                   <button
                     onClick={handleNextChapter}
                     disabled={!hasNext}
-                    className={`flex items-center justify-center w-14 h-11 text-xl shrink-0 transition-colors
-                      ${hasNext ? 'text-stone-400 dark:text-[#A09890]' : 'text-stone-200 dark:text-[#2E3240]'}`}
+                    aria-label="下一章"
+                    className={`flex items-center justify-center w-14 h-11 text-xl shrink-0 transition-colors active:scale-[0.95]
+                      ${hasNext ? 'text-stone-400 dark:text-[#A09890]' : 'text-stone-200 dark:text-[#323645]'}`}
                   >
                     ›
                   </button>
@@ -1023,24 +1070,31 @@ function App() {
         onLordsPrayer={() => { setMainView('lords-prayer'); setMoreOpen(false); setSidebarOpen(false) }}
         showScriptureTools={mainView === 'scripture'}
         showReadingSettings={mainView === 'devotional'}
+        activeView={mainView}
       />
 
-      {/* 閱讀設定 popover — fixed to avoid iOS touch-event clipping */}
+      {/* 閱讀設定 popover — fixed + origin-top-right to avoid iOS clipping */}
       {settingsOpen && (
         <>
-          <div className="fixed inset-0 z-40" onClick={() => setSettingsOpen(false)} />
-          <div className="fixed top-12 right-2 z-50 w-60 bg-stone-50 dark:bg-[#22242C] border border-stone-200 dark:border-[#2E3240] rounded-lg shadow-xl p-4 space-y-4">
+          <div className="fixed inset-0 z-40" onClick={() => setSettingsOpen(false)} aria-hidden="true" />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="閱讀設定"
+            className="fixed top-14 right-3 z-50 w-64 bg-stone-50 dark:bg-[#22242C] border border-stone-200 dark:border-[#2E3240] rounded-xl shadow-2xl p-4 space-y-4 origin-top-right animate-popoverIn"
+          >
             <div>
-              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#A09890] mb-2 uppercase tracking-widest">文字</div>
-              <div className="flex gap-1">
+              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E8780] mb-2 uppercase tracking-[0.18em]">文字大小</div>
+              <div className="flex gap-1.5">
                 {(['小', '中', '大'] as const).map((label, i) => (
                   <button
                     key={i}
-                    onClick={() => setFontSize(i)}
-                    className={`flex-1 py-1 text-xs rounded border transition-colors ${
+                    onClick={() => handleSetFontSize(i)}
+                    aria-pressed={fontSize === i}
+                    className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] ${
                       fontSize === i
-                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-stone-100 dark:bg-[#17191E]'
-                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#17191E]'
+                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/12'
+                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
                     }`}
                   >
                     {label}
@@ -1049,34 +1103,37 @@ function App() {
               </div>
             </div>
             <div>
-              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#A09890] mb-2 uppercase tracking-widest">主題</div>
-              <div className="flex gap-1">
+              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E8780] mb-2 uppercase tracking-[0.18em]">閱讀主題</div>
+              <div className="flex gap-1.5">
                 {([['紙白', false], ['夜讀', true]] as [string, boolean][]).map(([label, isDark]) => (
                   <button
                     key={label}
-                    onClick={() => setDark(isDark)}
-                    className={`flex-1 py-1 text-xs rounded border transition-colors ${
+                    onClick={() => handleSetDark(isDark)}
+                    aria-pressed={dark === isDark}
+                    className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] inline-flex items-center justify-center gap-1.5 ${
                       dark === isDark
-                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-stone-100 dark:bg-[#17191E]'
-                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#17191E]'
+                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/12'
+                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
                     }`}
                   >
-                    {label}
+                    <span className={`h-2.5 w-2.5 rounded-full border ${isDark ? 'bg-[#17191E] border-[#4A5064]' : 'bg-[#F5F2EC] border-stone-300'}`} aria-hidden="true" />
+                    <span>{label}</span>
                   </button>
                 ))}
               </div>
             </div>
             <div>
-              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#A09890] mb-2 uppercase tracking-widest">節號</div>
-              <div className="flex gap-1">
+              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E8780] mb-2 uppercase tracking-[0.18em]">節號顯示</div>
+              <div className="flex gap-1.5">
                 {(['show', 'fade', 'hide'] as const).map(v => (
                   <button
                     key={v}
-                    onClick={() => setVerseNumStyle(v)}
-                    className={`flex-1 py-1 text-xs rounded border transition-colors ${
+                    onClick={() => handleSetVerseNumStyle(v)}
+                    aria-pressed={verseNumStyle === v}
+                    className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] ${
                       verseNumStyle === v
-                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-stone-100 dark:bg-[#17191E]'
-                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#17191E]'
+                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/12'
+                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
                     }`}
                   >
                     {{ show: '顯示', fade: '淡化', hide: '隱藏' }[v]}
@@ -1085,16 +1142,17 @@ function App() {
               </div>
             </div>
             <div>
-              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#A09890] mb-2 uppercase tracking-widest">行距</div>
-              <div className="flex gap-1">
+              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E8780] mb-2 uppercase tracking-[0.18em]">行距</div>
+              <div className="flex gap-1.5">
                 {(['comfortable', 'loose'] as const).map(v => (
                   <button
                     key={v}
-                    onClick={() => setLineSpacing(v)}
-                    className={`flex-1 py-1 text-xs rounded border transition-colors ${
+                    onClick={() => handleSetLineSpacing(v)}
+                    aria-pressed={lineSpacing === v}
+                    className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] ${
                       lineSpacing === v
-                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-stone-100 dark:bg-[#17191E]'
-                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#17191E]'
+                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/12'
+                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
                     }`}
                   >
                     {{ comfortable: '舒適', loose: '寬鬆' }[v]}
@@ -1103,8 +1161,8 @@ function App() {
               </div>
             </div>
             <div>
-              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#A09890] mb-2 uppercase tracking-widest">預設頁面</div>
-              <div className="flex gap-1">
+              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E8780] mb-2 uppercase tracking-[0.18em]">開啟時預設頁面</div>
+              <div className="flex gap-1.5">
                 {(['scripture', 'devotional'] as const).map(v => (
                   <button
                     key={v}
@@ -1112,10 +1170,11 @@ function App() {
                       setDefaultView(v)
                       localStorage.setItem(DEFAULT_VIEW_KEY, v)
                     }}
-                    className={`flex-1 py-1 text-xs rounded border transition-colors ${
+                    aria-pressed={defaultView === v}
+                    className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] ${
                       defaultView === v
-                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-stone-100 dark:bg-[#17191E]'
-                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#17191E]'
+                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/12'
+                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
                     }`}
                   >
                     {{ scripture: '經文', devotional: '靈修' }[v]}

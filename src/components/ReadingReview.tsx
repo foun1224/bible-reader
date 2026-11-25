@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { CompletionRecord, BibleData, ReadingPlan } from '../types'
 
 interface Props {
@@ -43,6 +43,15 @@ export default function ReadingReview({
   const [choosingPlan, setChoosingPlan] = useState(false)
   const [showFullHeatmap, setShowFullHeatmap] = useState(false)
 
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, onClose])
+
   // --- Computed stats ---
   const ckjvCompletions = completions.filter(r => r.sourceId === 'ckjv')
 
@@ -65,8 +74,8 @@ export default function ReadingReview({
 
   const planName = readingPlan
     ? readingPlan.planId === 'yearly' ? '一年讀完聖經'
-    : readingPlan.planId === 'nt90'   ? '新約90天'
-    : '自訂計劃'
+    : readingPlan.planId === 'nt90'   ? '新約 90 天'
+    : '自訂節奏'
     : ''
 
   // Heatmap
@@ -108,113 +117,128 @@ export default function ReadingReview({
   return (
     <>
       {/* Backdrop */}
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/40"
-          onClick={onClose}
-        />
-      )}
+      <div
+        className={`fixed inset-0 z-40 bg-black/35 backdrop-blur-[1px] transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
 
       {/* Panel */}
-      <div
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="閱讀回顧"
+        aria-hidden={!isOpen}
         className={`fixed top-0 right-0 z-50 h-full overflow-y-auto
           bg-stone-50 dark:bg-[#22242C]
           border-l border-stone-200 dark:border-[#2E3240]
           shadow-2xl
-          transition-transform duration-300
+          transition-transform duration-200 ease-out
           ${isOpen ? 'translate-x-0' : 'translate-x-full'}
         `}
-        style={{ width: 'min(100vw, 420px)' }}
+        style={{
+          width: 'min(100vw, 420px)',
+          paddingTop: 'env(safe-area-inset-top)',
+          paddingBottom: 'env(safe-area-inset-bottom)',
+        }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-stone-200 dark:border-[#2E3240] sticky top-0 bg-stone-50 dark:bg-[#22242C] z-10">
-          <h2 className="text-base font-semibold text-stone-500 dark:text-[#E4DDD0]">
-            閱讀回顧
-          </h2>
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-stone-200/80 dark:border-[#2E3240] sticky top-0 bg-stone-50/95 dark:bg-[#22242C]/95 backdrop-blur-sm z-10">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#817B75]">Reading Review</p>
+            <h2 className="text-base font-semibold text-stone-500 dark:text-[#E4DDD0]">
+              閱讀回顧
+            </h2>
+          </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded text-stone-300 dark:text-[#6B6460] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors"
+            aria-label="關閉閱讀回顧"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors active:scale-[0.95]"
           >
             <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
-              <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+              <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
             </svg>
           </button>
         </div>
 
-        <div className="px-5 py-4 space-y-6">
+        <div className="px-5 py-5 space-y-7">
           {/* 1. Two-column summary */}
           <div className="grid grid-cols-2 gap-3">
             {[
-              { label: '已讀章數', value: `${completions.length}`, unit: '章' },
-              { label: '已完成書卷', value: `${completedBooksCount}`, unit: '本' },
+              { label: '已記錄章數', value: `${completions.length}`, unit: '章' },
+              { label: '已讀完書卷', value: `${completedBooksCount}`, unit: '卷' },
             ].map(({ label, value, unit }) => (
               <div
                 key={label}
-                className="flex flex-col items-center rounded-lg p-3 bg-stone-100 dark:bg-[#22242C]"
+                className="flex flex-col items-center rounded-xl border border-stone-200/70 dark:border-[#2E3240] p-3.5 bg-stone-100/70 dark:bg-[#1A1C23]"
               >
-                <span className="text-xl font-bold text-stone-500 dark:text-[#E4DDD0]">{value}</span>
-                <span className="text-[10px] text-stone-300 dark:text-[#6B6460] mt-0.5">{unit}</span>
-                <span className="text-[10px] text-stone-400 dark:text-[#A09890] mt-0.5">{label}</span>
+                <div className="flex items-baseline gap-1">
+                  <span className="text-2xl font-semibold text-stone-500 dark:text-[#E4DDD0] tabular-nums">{value}</span>
+                  <span className="text-xs text-stone-400 dark:text-[#817B75]">{unit}</span>
+                </div>
+                <span className="text-[11px] text-stone-400 dark:text-[#A09890] mt-1">{label}</span>
               </div>
             ))}
           </div>
 
           {/* 2. Heatmap */}
           <div>
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="text-xs font-semibold text-stone-400 dark:text-[#A09890] uppercase tracking-wide">
-                {showFullHeatmap ? '過去 52 週' : '最近 8 週'}
+            <div className="flex items-center justify-between mb-2.5">
+              <h3 className="text-xs font-semibold text-stone-400 dark:text-[#A09890] tracking-wide">
+                {showFullHeatmap ? '過去 52 週閱讀足跡' : '最近 8 週閱讀足跡'}
               </h3>
               <button
                 onClick={() => setShowFullHeatmap(v => !v)}
-                className="text-[10px] text-stone-300 dark:text-[#6B6460] hover:text-stone-400 dark:hover:text-[#A09890] transition-colors"
+                className="text-xs text-stone-400 dark:text-[#817B75] hover:text-[#4F7358] dark:hover:text-[#7AAF87] transition-colors px-1.5 py-0.5 rounded"
               >
-                {showFullHeatmap ? '收合 ↑' : '全年 ↓'}
+                {showFullHeatmap ? '收合' : '展開全年'}
               </button>
             </div>
-            <div className="flex gap-0.5 overflow-x-auto pb-1">
-              {(showFullHeatmap ? weeks : weeks.slice(-8)).map((week, wi) => (
-                <div key={wi} className="flex flex-col gap-0.5">
-                  {week.map((active, di) => (
-                    <div
-                      key={di}
-                      className={`w-2.5 h-2.5 rounded-sm ${
-                        active
-                          ? 'bg-[#4F7358] dark:bg-[#7AAF87]'
-                          : 'bg-stone-200 dark:bg-[#2E3240]'
-                      }`}
-                    />
-                  ))}
-                </div>
-              ))}
+            <div className="rounded-xl border border-stone-200/70 dark:border-[#2E3240] bg-stone-100/50 dark:bg-[#1A1C23] p-3 overflow-x-auto">
+              <div className="flex gap-1">
+                {(showFullHeatmap ? weeks : weeks.slice(-8)).map((week, wi) => (
+                  <div key={wi} className="flex flex-col gap-1">
+                    {week.map((active, di) => (
+                      <div
+                        key={di}
+                        className={`w-2.5 h-2.5 rounded-[2px] ${
+                          active
+                            ? 'bg-[#4F7358] dark:bg-[#7AAF87]'
+                            : 'bg-stone-200/80 dark:bg-[#2A2D38]'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
           {/* 3. Book grid */}
           {ckjv && (
             <div>
-              <h3 className="text-xs font-semibold text-stone-400 dark:text-[#A09890] mb-2 uppercase tracking-wide">
-                書卷進度
+              <h3 className="text-xs font-semibold text-stone-400 dark:text-[#A09890] mb-2.5 tracking-wide">
+                書卷足跡
               </h3>
               {[
                 { label: '舊約', books: otBooks },
                 { label: '新約', books: ntBooks },
               ].map(({ label, books }) => (
-                <div key={label} className="mb-3">
-                  <div className="text-[10px] text-stone-300 dark:text-[#6B6460] mb-1.5">{label}</div>
-                  <div className="flex flex-wrap gap-1">
+                <div key={label} className="mb-3.5 last:mb-0">
+                  <div className="text-[11px] text-stone-400 dark:text-[#817B75] mb-1.5">{label}</div>
+                  <div className="flex flex-wrap gap-1.5">
                     {books.map(book => {
                       const status = getBookStatus(book.id as number, book.chapters.length)
                       const displayName = book.name.length > 4 ? book.name.slice(0, 4) : book.name
                       return (
                         <div
                           key={book.id}
-                          className={`w-10 h-8 rounded text-[10px] flex items-center justify-center text-center leading-tight
+                          className={`w-11 h-8 rounded-md text-[10px] flex items-center justify-center text-center leading-tight transition-colors
                             ${status === 'done'
-                              ? 'bg-[#4F7358] dark:bg-[#7AAF87] text-white dark:text-[#17191E]'
+                              ? 'bg-[#4F7358] dark:bg-[#7AAF87] text-white dark:text-[#17191E] font-medium'
                               : status === 'partial'
-                              ? 'border-2 border-[#4F7358] dark:border-[#7AAF87] text-stone-400 dark:text-[#A09890] bg-stone-100 dark:bg-[#22242C]'
-                              : 'bg-stone-100 dark:bg-[#22242C] text-stone-300 dark:text-[#6B6460]'
+                              ? 'border border-[#4F7358]/60 dark:border-[#7AAF87]/60 text-stone-500 dark:text-[#D4CEC4] bg-[#4F7358]/10 dark:bg-[#7AAF87]/10'
+                              : 'bg-stone-100 dark:bg-[#1A1C23] text-stone-400/80 dark:text-[#6B6460]'
                             }`}
                           title={book.name}
                         >
@@ -230,30 +254,30 @@ export default function ReadingReview({
 
           {/* 4. Reading Plan */}
           <div>
-            <h3 className="text-xs font-semibold text-stone-400 dark:text-[#A09890] mb-2 uppercase tracking-wide">
-              我的計劃
+            <h3 className="text-xs font-semibold text-stone-400 dark:text-[#A09890] mb-2.5 tracking-wide">
+              閱讀節奏
             </h3>
 
             {(!readingPlan || choosingPlan) ? (
-              <div className="space-y-2">
-                <div className="flex gap-2 flex-wrap">
+              <div className="space-y-3">
+                <div className="grid grid-cols-3 gap-2">
                   {[
-                    { id: 'yearly' as const, label: '一年讀完聖經', sub: '約 3 章/天' },
-                    { id: 'nt90'   as const, label: '新約90天',     sub: '約 3 章/天' },
-                    { id: 'custom' as const, label: '自訂',          sub: '自訂章數' },
+                    { id: 'yearly' as const, label: '一年通讀', sub: '約 3 章/天' },
+                    { id: 'nt90'   as const, label: '新約 90 天', sub: '約 3 章/天' },
+                    { id: 'custom' as const, label: '自訂節奏', sub: '自由設定' },
                   ].map(({ id, label, sub }) => (
                     <button
                       key={id}
                       onClick={() => handleSetPlan(id)}
-                      className="flex flex-col items-start px-3 py-2 rounded-lg border border-stone-200 dark:border-[#2E3240] hover:border-[#4F7358] dark:hover:border-[#7AAF87] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors text-left"
+                      className="flex flex-col items-start px-3 py-2.5 rounded-xl border border-stone-200 dark:border-[#2E3240] bg-stone-100/50 dark:bg-[#1A1C23] hover:border-[#4F7358] dark:hover:border-[#7AAF87] transition-colors active:scale-[0.97] text-left"
                     >
                       <span className="text-xs font-medium text-stone-500 dark:text-[#E4DDD0]">{label}</span>
-                      <span className="text-[10px] text-stone-300 dark:text-[#6B6460]">{sub}</span>
+                      <span className="text-[10px] text-stone-400 dark:text-[#817B75] mt-0.5">{sub}</span>
                     </button>
                   ))}
                 </div>
                 {showCustom && (
-                  <div className="flex items-center gap-2 mt-2">
+                  <div className="flex items-center gap-2 pt-1">
                     <label className="text-xs text-stone-400 dark:text-[#A09890]">每天</label>
                     <input
                       type="number"
@@ -261,55 +285,60 @@ export default function ReadingReview({
                       max={50}
                       value={customInput}
                       onChange={e => setCustomInput(Math.max(1, parseInt(e.target.value) || 1))}
-                      className="w-16 px-2 py-1 text-xs rounded border border-stone-200 dark:border-[#2E3240] bg-stone-50 dark:bg-[#17191E] text-stone-500 dark:text-[#E4DDD0]"
+                      className="w-16 h-9 px-2.5 text-xs rounded-lg border border-stone-200 dark:border-[#2E3240] bg-stone-50 dark:bg-[#17191E] text-stone-500 dark:text-[#E4DDD0]"
                     />
                     <label className="text-xs text-stone-400 dark:text-[#A09890]">章</label>
                     <button
                       onClick={handleConfirmCustom}
-                      className="px-3 py-1 text-xs rounded bg-[#4F7358] dark:bg-[#7AAF87] text-white dark:text-[#17191E] font-medium hover:opacity-90 transition-opacity"
+                      className="h-9 px-3.5 text-xs rounded-lg bg-[#4F7358] dark:bg-[#7AAF87] text-white dark:text-[#17191E] font-medium hover:opacity-90 transition-opacity active:scale-[0.97]"
                     >
-                      確認
+                      套用
                     </button>
                   </div>
                 )}
                 {choosingPlan && readingPlan && (
                   <button
                     onClick={() => { setChoosingPlan(false); setShowCustom(false) }}
-                    className="text-[10px] text-stone-300 dark:text-[#6B6460] underline"
+                    className="text-xs text-stone-400 dark:text-[#817B75] hover:text-stone-500 dark:hover:text-[#A09890] transition-colors"
                   >
                     取消
                   </button>
                 )}
               </div>
             ) : (
-              <div className="rounded-lg border border-stone-200 dark:border-[#2E3240] p-3 space-y-2">
+              <div className="rounded-xl border border-stone-200/80 dark:border-[#2E3240] bg-stone-100/50 dark:bg-[#1A1C23] p-4 space-y-2.5">
                 <div className="text-sm font-medium text-stone-500 dark:text-[#E4DDD0]">{planName}</div>
                 <div className="flex justify-between text-xs text-stone-400 dark:text-[#A09890]">
-                  <span>今日目標：{planChaptersPerDay} 章</span>
-                  <span>今日完成：{todayCount} 章</span>
+                  <span>每日參考：{planChaptersPerDay} 章</span>
+                  <span>今日已讀：{todayCount} 章</span>
                 </div>
                 {/* Progress bar */}
                 <div className="relative h-1.5 rounded-full bg-stone-200 dark:bg-[#2E3240] overflow-hidden">
                   <div
-                    className="absolute inset-y-0 left-0 rounded-full bg-[#4F7358] dark:bg-[#7AAF87] transition-all"
+                    className="absolute inset-y-0 left-0 rounded-full bg-[#4F7358] dark:bg-[#7AAF87] transition-all duration-300"
                     style={{ width: `${Math.min(100, (todayCount / planChaptersPerDay) * 100)}%` }}
                   />
                 </div>
-                <div className="text-[10px] text-stone-300 dark:text-[#6B6460]">
-                  {todayCount} / {planChaptersPerDay} 章
+                <div className="flex items-center justify-between pt-1">
+                  <button
+                    onClick={() => { setChoosingPlan(true); setShowCustom(false) }}
+                    className="text-xs text-stone-400 dark:text-[#817B75] hover:text-[#4F7358] dark:hover:text-[#7AAF87] transition-colors"
+                  >
+                    調整節奏
+                  </button>
+                  <button
+                    onClick={onClearPlan}
+                    className="text-xs text-stone-300 dark:text-[#6B6460] hover:text-stone-500 dark:hover:text-[#A09890] transition-colors"
+                  >
+                    暫停參考
+                  </button>
                 </div>
-                <button
-                  onClick={() => { setChoosingPlan(true); setShowCustom(false) }}
-                  className="text-[10px] text-stone-300 dark:text-[#6B6460] underline"
-                >
-                  更改計劃
-                </button>
               </div>
             )}
           </div>
 
         </div>
-      </div>
+      </aside>
     </>
   )
 }

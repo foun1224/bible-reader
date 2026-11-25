@@ -6,6 +6,26 @@ body {
   font-family: 'TASA Orbiter', 'Noto Serif TC', serif;
   background-color: #F5F2EC;
   color: #2A2725;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgba(79, 115, 88, 0.18);
+}
+
+.dark ::selection {
+  background-color: rgba(122, 175, 135, 0.25);
+}
+
+:focus-visible {
+  outline: 2px solid rgba(79, 115, 88, 0.55);
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: rgba(122, 175, 135, 0.65);
 }
 
 body::before {
@@ -28,7 +48,18 @@ body::before {
   opacity: 0.04;
 }
 
-::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #D4CEC4; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #B8B0A4; }
 .dark ::-webkit-scrollbar-thumb { background: #2E3240; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #3D4254; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

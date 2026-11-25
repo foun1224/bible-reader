@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react'
+import { checkOfflineStatus, downloadOfflineBundle, type OfflineStatus } from '../lib/offlineCache'
+
 type MenuIcon = 'search' | 'settings' | 'book' | 'history' | 'list' | 'library' | 'timeline' | 'help' | 'church' | 'music' | 'creed' | 'prayer'
 
 function MenuIconGlyph({ icon }: { icon: MenuIcon }) {
@@ -111,6 +114,7 @@ interface Props {
   onLordsPrayer?: () => void
   showScriptureTools?: boolean
   showReadingSettings?: boolean
+  activeView?: string
 }
 
 export default function MoreMenu({
@@ -130,7 +134,17 @@ export default function MoreMenu({
   onLordsPrayer,
   showScriptureTools = false,
   showReadingSettings = false,
+  activeView,
 }: Props) {
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, onClose])
+
   const scriptureTools = [
     { label: '搜尋經文', icon: 'search' as MenuIcon, fn: onSearch },
     { label: '閱讀設定', icon: 'settings' as MenuIcon, fn: onSettings },
@@ -138,12 +152,12 @@ export default function MoreMenu({
   ].filter(item => Boolean(item.fn))
 
   const learningTools = [
-    { label: '線上教材', icon: 'library' as MenuIcon, fn: onCurriculum },
-    { label: '聖經時間軸', icon: 'timeline' as MenuIcon, fn: onTimeline },
-    { label: '教會歷史', icon: 'church' as MenuIcon, fn: onChurchHistory },
-    { label: '教會音樂歷史', icon: 'music' as MenuIcon, fn: onChurchMusicHistory },
-    { label: '使徒信經', icon: 'creed' as MenuIcon, fn: onApostlesCreed },
-    { label: '主禱文', icon: 'prayer' as MenuIcon, fn: onLordsPrayer },
+    { label: '線上教材', icon: 'library' as MenuIcon, fn: onCurriculum, views: ['curriculum', 'book-courses'] },
+    { label: '聖經時間軸', icon: 'timeline' as MenuIcon, fn: onTimeline, views: ['timeline', 'timeline-detail'] },
+    { label: '教會歷史', icon: 'church' as MenuIcon, fn: onChurchHistory, views: ['church-history', 'church-history-detail'] },
+    { label: '教會音樂歷史', icon: 'music' as MenuIcon, fn: onChurchMusicHistory, views: ['church-music-history', 'church-music-history-detail'] },
+    { label: '使徒信經', icon: 'creed' as MenuIcon, fn: onApostlesCreed, views: ['apostles-creed', 'apostles-creed-article'] },
+    { label: '主禱文', icon: 'prayer' as MenuIcon, fn: onLordsPrayer, views: ['lords-prayer', 'lords-prayer-petition'] },
   ].filter(item => Boolean(item.fn))
 
   const guideTools = [
@@ -157,92 +171,210 @@ export default function MoreMenu({
 
   return (
     <>
-      {isOpen && <div className="fixed inset-0 z-40 bg-black/30" onClick={onClose} />}
       <div
-        className={`fixed top-0 right-0 z-50 h-full flex flex-col w-56 bg-stone-50 dark:bg-[#22242C] border-l border-stone-200 dark:border-[#2E3240] shadow-xl transition-transform duration-250 ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
-        style={{ paddingTop: 'env(safe-area-inset-top)' }}
+        className={`fixed inset-0 z-40 bg-black/30 backdrop-blur-[1px] transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="更多功能"
+        aria-hidden={!isOpen}
+        className={`fixed top-0 right-0 z-50 h-full flex flex-col w-64 bg-stone-50 dark:bg-[#22242C] border-l border-stone-200 dark:border-[#2E3240] shadow-2xl transition-transform duration-200 ease-out ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
+        style={{
+          paddingTop: 'env(safe-area-inset-top)',
+          paddingBottom: 'env(safe-area-inset-bottom)',
+        }}
       >
-        <nav className="flex-1 overflow-y-auto pt-6 pb-2">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200/80 dark:border-[#2E3240] shrink-0">
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-400 dark:text-[#A09890]">更多</span>
+          <button
+            onClick={onClose}
+            aria-label="關閉選單"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors active:scale-[0.95]"
+          >
+            <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
+              <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <nav className="flex-1 overflow-y-auto py-3 px-2">
           {showScriptureTools && scriptureTools.length > 0 && (
-            <div className="sm:hidden pb-2 mb-2 border-b border-stone-200 dark:border-[#2E3240]">
-              <p className="px-4 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#6B6460]">經文工具</p>
+            <div className="sm:hidden pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#2E3240]">
+              <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#817B75]">經文工具</p>
               {scriptureTools.map(({ label, icon, fn }) => (
                 <button
                   key={label}
                   onClick={() => { fn?.(); onClose() }}
-                  className="w-full flex items-center gap-3 px-4 py-3 text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#17191E] transition-colors text-left"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#1A1C23] transition-colors active:scale-[0.98] text-left"
                 >
-                  <span className="w-5 shrink-0 text-stone-300 dark:text-[#6B6460]"><MenuIconGlyph icon={icon} /></span>
+                  <span className="w-5 shrink-0 text-stone-400 dark:text-[#817B75]"><MenuIconGlyph icon={icon} /></span>
                   <span>{label}</span>
                 </button>
               ))}
             </div>
           )}
           {!showScriptureTools && showReadingSettings && onSettings && (
-            <div className="sm:hidden pb-2 mb-2 border-b border-stone-200 dark:border-[#2E3240]">
+            <div className="sm:hidden pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#2E3240]">
               <button
                 onClick={() => { onSettings(); onClose() }}
-                className="w-full flex items-center gap-3 px-4 py-3 text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#17191E] transition-colors text-left"
+                className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#1A1C23] transition-colors active:scale-[0.98] text-left"
               >
-                <span className="w-5 shrink-0 text-stone-300 dark:text-[#6B6460]"><MenuIconGlyph icon="settings" /></span>
+                <span className="w-5 shrink-0 text-stone-400 dark:text-[#817B75]"><MenuIconGlyph icon="settings" /></span>
                 <span>閱讀設定</span>
               </button>
             </div>
           )}
 
           {learningTools.length > 0 && (
-            <div className="pb-2 mb-2 border-b border-stone-200 dark:border-[#2E3240]">
-              <p className="px-4 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#6B6460]">學習</p>
-              {learningTools.map(({ label, icon, fn }) => (
-                <button
-                  key={label}
-                  onClick={() => { fn?.(); onClose() }}
-                  className="w-full flex items-center gap-3 px-4 py-3 text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#17191E] transition-colors text-left"
-                >
-                  <span className="w-5 shrink-0 text-stone-300 dark:text-[#6B6460]"><MenuIconGlyph icon={icon} /></span>
-                  <span>{label}</span>
-                </button>
-              ))}
+            <div className="pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#2E3240]">
+              <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#817B75]">延伸學習</p>
+              {learningTools.map(({ label, icon, fn, views }) => {
+                const isActive = Boolean(activeView && views.includes(activeView))
+                return (
+                  <button
+                    key={label}
+                    onClick={() => { fn?.(); onClose() }}
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm transition-colors active:scale-[0.98] text-left ${
+                      isActive
+                        ? 'bg-[#4F7358]/10 dark:bg-[#7AAF87]/12 text-[#4F7358] dark:text-[#7AAF87] font-medium'
+                        : 'text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
+                    }`}
+                  >
+                    <span className={`w-5 shrink-0 ${isActive ? 'text-[#4F7358] dark:text-[#7AAF87]' : 'text-stone-400 dark:text-[#817B75]'}`}>
+                      <MenuIconGlyph icon={icon} />
+                    </span>
+                    <span>{label}</span>
+                  </button>
+                )
+              })}
             </div>
           )}
 
-          {guideTools.length > 0 && (
-            <div className="pb-2 mb-2 border-b border-stone-200 dark:border-[#2E3240]">
-              <p className="px-4 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#6B6460]">說明</p>
-              {guideTools.map(({ label, icon, fn }) => (
-                <button
-                  key={label}
-                  onClick={() => { fn?.(); onClose() }}
-                  className="w-full flex items-center gap-3 px-4 py-3 text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#17191E] transition-colors text-left"
-                >
-                  <span className="w-5 shrink-0 text-stone-300 dark:text-[#6B6460]"><MenuIconGlyph icon={icon} /></span>
-                  <span>{label}</span>
-                </button>
-              ))}
-            </div>
-          )}
-
-          <div>
-            <p className="px-4 pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#6B6460]">回顧</p>
+          <div className="pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#2E3240]">
+            <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#817B75]">回顧</p>
             {reviewTools.map(({ label, icon, fn }) => (
               <button
                 key={label}
                 onClick={() => { fn(); onClose() }}
-                className="w-full flex items-center gap-3 px-4 py-3 text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#17191E] transition-colors text-left"
+                className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#1A1C23] transition-colors active:scale-[0.98] text-left"
               >
-                <span className="w-5 shrink-0 text-stone-300 dark:text-[#6B6460]"><MenuIconGlyph icon={icon} /></span>
+                <span className="w-5 shrink-0 text-stone-400 dark:text-[#817B75]"><MenuIconGlyph icon={icon} /></span>
                 <span>{label}</span>
               </button>
             ))}
           </div>
+
+          {guideTools.length > 0 && (
+            <div className="pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#2E3240]">
+              <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#817B75]">說明</p>
+              {guideTools.map(({ label, icon, fn }) => (
+                <button
+                  key={label}
+                  onClick={() => { fn?.(); onClose() }}
+                  className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#1A1C23] transition-colors active:scale-[0.98] text-left"
+                >
+                  <span className="w-5 shrink-0 text-stone-400 dark:text-[#817B75]"><MenuIconGlyph icon={icon} /></span>
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Quiet offline reading status & download */}
+          <OfflineReadingSection isOpen={isOpen} />
         </nav>
-        <button
-          onClick={onClose}
-          className="shrink-0 mx-4 my-3 py-2 text-xs text-stone-300 dark:text-[#6B6460] hover:text-stone-400 dark:hover:text-[#A09890] transition-colors"
-        >
-          關閉
-        </button>
-      </div>
+      </aside>
     </>
+  )
+}
+
+function OfflineReadingSection({ isOpen }: { isOpen: boolean }) {
+  const [status, setStatus] = useState<OfflineStatus | null>(null)
+  const [downloading, setDownloading] = useState(false)
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null)
+  const [isOnline, setIsOnline] = useState(() => (typeof navigator !== 'undefined' ? navigator.onLine : true))
+
+  useEffect(() => {
+    const onOnline = () => setIsOnline(true)
+    const onOffline = () => setIsOnline(false)
+    window.addEventListener('online', onOnline)
+    window.addEventListener('offline', onOffline)
+    return () => {
+      window.removeEventListener('online', onOnline)
+      window.removeEventListener('offline', onOffline)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!isOpen) return
+    checkOfflineStatus().then(setStatus)
+  }, [isOpen])
+
+  async function handleDownload() {
+    if (downloading || !isOnline) return
+    setDownloading(true)
+    setProgress({ done: 0, total: status?.totalCount ?? 4 })
+    const next = await downloadOfflineBundle((done, total) => setProgress({ done, total }))
+    setStatus(next)
+    setDownloading(false)
+    setProgress(null)
+  }
+
+  if (status && !status.supported) return null
+
+  return (
+    <div className="px-3 pt-1 pb-2">
+      <div className="flex items-center justify-between gap-2 mb-1.5">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#817B75]">離線閱讀</p>
+        <span className={`inline-flex items-center gap-1.5 text-[11px] ${
+          status?.ready
+            ? 'text-[#4F7358] dark:text-[#7AAF87]'
+            : 'text-stone-400 dark:text-[#817B75]'
+        }`}>
+          <span
+            aria-hidden="true"
+            className={`h-1.5 w-1.5 rounded-full ${
+              status?.ready
+                ? 'bg-[#4F7358] dark:bg-[#7AAF87]'
+                : 'bg-stone-300 dark:bg-[#6B6460]'
+            }`}
+          />
+          {!isOnline
+            ? '目前離線'
+            : status?.ready
+            ? '已就緒'
+            : status
+            ? `${status.cachedCount}/${status.totalCount}`
+            : '檢查中…'}
+        </span>
+      </div>
+      <p className="text-[11px] leading-5 text-stone-400 dark:text-[#817B75] mb-2.5">
+        {status?.ready
+          ? '經文、雅煞珥書、每日靈修與書卷簡介已儲存在本機，無網路也能閱讀。'
+          : '將經文、靈修與書卷簡介存到本機，斷網時也能照常閱讀。'}
+      </p>
+      <button
+        onClick={handleDownload}
+        disabled={downloading || !isOnline}
+        className={`w-full h-9 rounded-lg border text-xs font-medium transition-colors active:scale-[0.98] ${
+          !isOnline
+            ? 'border-stone-200/70 dark:border-[#2E3240] text-stone-300 dark:text-[#6B6460] cursor-not-allowed'
+            : status?.ready
+            ? 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
+            : 'border-[#4F7358]/50 dark:border-[#7AAF87]/50 text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/[0.06] dark:bg-[#7AAF87]/[0.08] hover:bg-[#4F7358]/12 dark:hover:bg-[#7AAF87]/15'
+        }`}
+      >
+        {downloading
+          ? `下載中（${progress?.done ?? 0}/${progress?.total ?? 4}）…`
+          : !isOnline
+          ? '恢復連線後可更新'
+          : status?.ready
+          ? '更新離線資料'
+          : '下載全部離線資料'}
+      </button>
+    </div>
   )
 }

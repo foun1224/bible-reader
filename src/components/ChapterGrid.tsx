@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import type { Chapter } from '../types'
 
 interface Props {
@@ -11,29 +12,58 @@ interface Props {
 }
 
 export default function ChapterGrid({ isOpen, onClose, title, chapters, activeChapterNum, completedNums, onSelect }: Props) {
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, onClose])
+
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-[60] flex flex-col justify-end sm:hidden" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-[60] flex flex-col justify-end bg-black/35 backdrop-blur-[1px] sm:hidden"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} 章節選擇`}
+    >
       <div
-        className="bg-stone-50 dark:bg-[#22242C] rounded-t-2xl border-t border-stone-200 dark:border-[#2E3240] shadow-2xl"
-        style={{ maxHeight: '60vh' }}
+        className="flex flex-col bg-stone-50 dark:bg-[#22242C] rounded-t-2xl border-t border-stone-200 dark:border-[#2E3240] shadow-2xl animate-sheetUp"
+        style={{ maxHeight: '65vh' }}
         onClick={e => e.stopPropagation()}
       >
-        {/* Handle + title */}
-        <div className="flex items-center justify-between px-5 pt-4 pb-2 shrink-0">
-          <p className="text-sm font-semibold text-stone-500 dark:text-[#E4DDD0]">{title}</p>
+        {/* Drag handle */}
+        <div className="flex justify-center pt-2.5 pb-1 shrink-0" aria-hidden="true">
+          <div className="h-1 w-9 rounded-full bg-stone-200 dark:bg-[#3A3F50]" />
+        </div>
+
+        {/* Title */}
+        <div className="flex items-center justify-between px-5 pt-1 pb-3 shrink-0">
+          <div>
+            <p className="text-sm font-semibold text-stone-500 dark:text-[#E4DDD0]">{title}</p>
+            <p className="text-[11px] text-stone-300 dark:text-[#817B75]">共 {chapters.length} 章</p>
+          </div>
           <button
             onClick={onClose}
-            className="text-stone-300 dark:text-[#6B6460] text-lg leading-none px-1"
+            aria-label="關閉章節列表"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors active:scale-[0.95]"
           >
-            ×
+            <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
+              <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
           </button>
         </div>
 
         {/* Chapter grid */}
-        <div className="overflow-y-auto px-4 pb-6 pt-1">
-          <div className="flex flex-wrap gap-2">
+        <div
+          className="overflow-y-auto px-5 pt-1"
+          style={{ paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))' }}
+        >
+          <div className="grid grid-cols-6 gap-2">
             {chapters.map(ch => {
               const active = ch.number === activeChapterNum
               const done = completedNums.has(ch.number)
@@ -41,17 +71,18 @@ export default function ChapterGrid({ isOpen, onClose, title, chapters, activeCh
                 <button
                   key={ch.number}
                   onClick={() => { onSelect(ch); onClose() }}
-                  className={`relative w-10 h-10 rounded-lg text-sm font-medium transition-colors
+                  aria-current={active ? 'true' : undefined}
+                  className={`relative h-10 rounded-lg text-sm font-medium transition-all active:scale-[0.95]
                     ${active
-                      ? 'bg-sage dark:bg-sage-dark text-white dark:text-[#17191E]'
+                      ? 'bg-sage dark:bg-sage-dark text-white dark:text-[#17191E] shadow-sm'
                       : done
-                      ? 'bg-stone-100 dark:bg-[#2E3240] text-stone-400 dark:text-[#A09890] ring-1 ring-sage/40 dark:ring-sage-dark/40'
-                      : 'bg-stone-100 dark:bg-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-200 dark:hover:bg-[#17191E]'
+                      ? 'bg-stone-100/90 dark:bg-[#1B1D24] text-stone-400 dark:text-[#A09890] ring-1 ring-sage/35 dark:ring-sage-dark/35'
+                      : 'bg-stone-100 dark:bg-[#2A2D38] text-stone-500 dark:text-[#D4CEC4] hover:bg-stone-200 dark:hover:bg-[#323645]'
                     }`}
                 >
                   {ch.number}
                   {done && !active && (
-                    <span className="absolute bottom-0.5 right-0.5 text-[7px] text-sage dark:text-sage-dark leading-none">✓</span>
+                    <span className="absolute bottom-1 right-1.5 h-1 w-1 rounded-full bg-sage dark:bg-sage-dark" aria-hidden="true" />
                   )}
                 </button>
               )

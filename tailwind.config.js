@@ -36,6 +36,18 @@ export default {
         bounceOnce: { '0%': { transform: 'translateY(0)' }, '35%': { transform: 'translateY(-10px)' }, '60%': { transform: 'translateY(-5px)' }, '80%': { transform: 'translateY(-2px)' }, '100%': { transform: 'translateY(0)' } },
         slideUp: { '0%': { opacity: '0', transform: 'translateY(14px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
         streakPulse: { '0%,100%': { opacity: '1' }, '50%': { opacity: '0.55' } },
+        popoverIn: {
+          '0%': { opacity: '0', transform: 'scale(0.95) translateY(-4px)' },
+          '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+        },
+        sheetUp: {
+          '0%': { opacity: '0', transform: 'translateY(16px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        verseFocus: {
+          '0%': { backgroundColor: 'rgba(79, 115, 88, 0.22)' },
+          '100%': { backgroundColor: 'transparent' },
+        },
       },
       animation: {
         'pop-in': 'pop-in 0.4s ease-out forwards',
@@ -44,6 +56,9 @@ export default {
         bounceOnce: 'bounceOnce 0.55s ease-out',
         slideUp: 'slideUp 0.25s ease-out',
         streakPulse: 'streakPulse 2s ease-in-out infinite',
+        popoverIn: 'popoverIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        sheetUp: 'sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        verseFocus: 'verseFocus 2s ease-out forwards',
       },
     },
   },

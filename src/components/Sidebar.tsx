@@ -41,11 +41,22 @@ export default function Sidebar({
     if (activeBook?.id != null) setExpandedBook(activeBook.id)
   }, [activeBook?.id])
 
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, onClose])
+
   const oldTestament = ckjv?.books.filter(b => b.testament === '舊約') ?? []
   const newTestament = ckjv?.books.filter(b => b.testament === '新約') ?? []
 
   const isCkjvCompleted = (book: Book, chNum: number) =>
     completions.some(r => r.sourceId === 'ckjv' && r.bookId === (book.id as number) && r.chapter === chNum)
+  const getCkjvCompletedCount = (book: Book) =>
+    completions.filter(r => r.sourceId === 'ckjv' && r.bookId === (book.id as number)).length
   const isJasherCompleted = (chNum: number) =>
     completions.some(r => r.sourceId === 'jasher' && r.chapter === chNum)
 
@@ -68,6 +79,7 @@ export default function Sidebar({
         expandedBook={expandedBook}
         setExpandedBook={setExpandedBook}
         isCkjvCompleted={isCkjvCompleted}
+        getCkjvCompletedCount={getCkjvCompletedCount}
         isJasherCompleted={isJasherCompleted}
         onSelectCkjvChapter={onSelectCkjvChapter}
         onSelectJasherChapter={onSelectJasherChapter}
@@ -82,44 +94,48 @@ export default function Sidebar({
   return (
     <>
       {/* Desktop sidebar */}
-      <div className="hidden sm:flex w-72 shrink-0 flex-col border-r border-stone-200 dark:border-[#2E3240] bg-stone-100 dark:bg-[#22242C] overflow-hidden">
-        <div className="shrink-0 border-b border-stone-200 dark:border-[#2E3240] px-3 py-3">
+      <aside aria-label="書卷目錄" className="hidden sm:flex w-72 shrink-0 flex-col border-r border-stone-200/80 dark:border-[#2E3240] bg-stone-100/80 dark:bg-[#1E2028] overflow-hidden">
+        <div className="shrink-0 border-b border-stone-200/80 dark:border-[#2E3240] px-4 py-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#6B6460]">你的人生</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400 dark:text-[#A09890]">你的人生</p>
             <p className="text-[10px] italic text-stone-300 dark:text-[#6B6460]">Your Life</p>
           </div>
         </div>
         {sidebarContent}
-      </div>
+      </aside>
 
       {/* Mobile sidebar overlay */}
-      <div
+      <aside
+        role="dialog"
+        aria-modal="true"
+        aria-label="書卷目錄"
+        aria-hidden={!isOpen}
         className={`sm:hidden fixed top-0 left-0 z-30 h-dvh w-[85vw] max-w-xs flex flex-col
-          border-r border-stone-200 dark:border-[#2E3240] bg-stone-100 dark:bg-[#22242C]
-          transition-transform duration-200 ease-in-out
+          border-r border-stone-200 dark:border-[#2E3240] bg-stone-100 dark:bg-[#1E2028] shadow-2xl
+          transition-transform duration-200 ease-out
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
-        style={{ paddingTop: 'env(safe-area-inset-top)' }}
+        style={{
+          paddingTop: 'env(safe-area-inset-top)',
+          paddingBottom: 'env(safe-area-inset-bottom)',
+        }}
       >
-        <div className="flex items-center justify-between px-3 py-3 border-b border-stone-200 dark:border-[#2E3240] shrink-0">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200/80 dark:border-[#2E3240] shrink-0">
           <div>
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#6B6460]">你的人生</p>
-              <p className="text-[10px] italic text-stone-300 dark:text-[#6B6460]">Your Life</p>
-            </div>
-            <p className="mt-1 text-base font-medium text-stone-600 dark:text-[#E4DDD0]">目錄</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400 dark:text-[#A09890]">你的人生</p>
+            <p className="mt-0.5 text-base font-medium text-stone-500 dark:text-[#E4DDD0]">目錄</p>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded text-stone-300 dark:text-[#6B6460] hover:bg-stone-200 dark:hover:bg-[#2E3240] transition-colors"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-400 dark:text-[#A09890] hover:bg-stone-200 dark:hover:bg-[#2E3240] transition-colors active:scale-[0.95]"
             aria-label="關閉目錄"
           >
             <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
-              <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+              <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
             </svg>
           </button>
         </div>
         {sidebarContent}
-      </div>
+      </aside>
     </>
   )
 }
@@ -142,6 +158,7 @@ interface ScriptureProps {
   expandedBook: number | string | null
   setExpandedBook: (v: number | string | null) => void
   isCkjvCompleted: (book: Book, chNum: number) => boolean
+  getCkjvCompletedCount: (book: Book) => number
   isJasherCompleted: (chNum: number) => boolean
   onSelectCkjvChapter: (book: Book, chapter: Chapter) => void
   onSelectJasherChapter: (chapter: Chapter) => void
@@ -158,7 +175,7 @@ function ScriptureContent({
   newExpanded, setNewExpanded,
   jasher, source, activeBook, activeChapter,
   showJasher, setShowJasher, expandedBook, setExpandedBook,
-  isCkjvCompleted, isJasherCompleted,
+  isCkjvCompleted, getCkjvCompletedCount, isJasherCompleted,
   onSelectCkjvChapter, onSelectJasherChapter,
   onClose,
   currentChapterLabel,
@@ -171,6 +188,7 @@ function ScriptureContent({
   const q = searchQuery.trim().toLowerCase()
   const filteredOld = q ? oldTestament.filter(b => b.name.toLowerCase().includes(q)) : oldTestament
   const filteredNew = q ? newTestament.filter(b => b.name.toLowerCase().includes(q)) : newTestament
+  const jasherMatches = Boolean(jasher && (!q || '雅煞珥書'.includes(q) || '次經'.includes(q)))
   const allFiltered = [...filteredOld, ...filteredNew]
 
   useEffect(() => {
@@ -232,45 +250,60 @@ function ScriptureContent({
       if (!q && category && category !== lastCategory) {
         lastCategory = category
         items.push(
-          <p key={`cat-${category}-${book.name}`} className="px-6 pt-3 pb-1 text-[10px] font-semibold tracking-[0.16em] text-stone-300 dark:text-[#4A4840] uppercase">
+          <p key={`cat-${category}-${book.name}`} className="px-5 pt-3.5 pb-1 text-[10px] font-semibold tracking-[0.16em] text-stone-300 dark:text-[#6B6460] uppercase">
             {category}
           </p>
         )
       }
       const isExpanded = expandedBook === book.id
       const isActive = source === 'ckjv' && activeBook?.id === book.id
+      const completedCount = getCkjvCompletedCount(book)
       items.push(
-        <div key={book.id} data-book-id={book.id}>
+        <div key={book.id} data-book-id={book.id} className="px-2">
           <button
             onClick={() => {
               setExpandedBook(isExpanded ? null : book.id)
               setShowJasher(false)
             }}
             title={book.name}
-            className={`w-full text-left pl-6 pr-3 py-2.5 text-sm rounded-md transition-colors
+            aria-expanded={isExpanded}
+            className={`relative w-full text-left pl-4 pr-3 py-2 text-sm rounded-lg transition-colors active:scale-[0.99]
               ${isActive
-                ? 'bg-stone-200 dark:bg-[#2E3240] text-sage dark:text-sage-dark font-medium'
-                : 'text-stone-400 dark:text-[#A09890] hover:bg-stone-200 dark:hover:bg-[#2E3240]'
+                ? 'bg-stone-200/80 dark:bg-[#2A2D38] text-[#4F7358] dark:text-[#7AAF87] font-medium'
+                : 'text-stone-400 dark:text-[#B8B0A4] hover:bg-stone-200/60 dark:hover:bg-[#262934]'
               }`}
           >
-            <span className="flex items-center gap-2">
-              <span className="text-[10px] opacity-50">{isExpanded ? '▾' : '▸'}</span>
-              <span className="truncate leading-5">{book.name}</span>
+            {isActive && (
+              <span
+                aria-hidden="true"
+                className="absolute left-1.5 top-2 bottom-2 w-[2.5px] rounded-full bg-[#4F7358] dark:bg-[#7AAF87]"
+              />
+            )}
+            <span className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2 min-w-0">
+                <span className="text-[10px] opacity-50 shrink-0">{isExpanded ? '▾' : '▸'}</span>
+                <span className="truncate leading-5">{book.name}</span>
+              </span>
+              {completedCount > 0 && (
+                <span className="text-[10px] tabular-nums text-stone-300 dark:text-[#78726B] shrink-0">
+                  {completedCount}/{book.chapters.length}
+                </span>
+              )}
             </span>
           </button>
           {isExpanded && (
-            <div className="flex flex-wrap gap-1 pl-6 pr-3 py-1 pb-2">
+            <div className="flex flex-wrap gap-1.5 pl-4 pr-2 py-1.5 pb-2.5">
               {/* Context tiles — same weight, softer than chapter numbers */}
               <button
-                onClick={() => onSelectBookBackground(book.name)}
-                className="flex items-center justify-center w-9 h-9 rounded-md border border-[#4F7358]/20 bg-[#4F7358]/5 text-[10px] font-medium text-[#4F7358] transition-colors hover:border-[#4F7358]/35 hover:bg-[#4F7358]/10 dark:border-[#7AAF87]/20 dark:bg-[#7AAF87]/5 dark:text-[#7AAF87] dark:hover:border-[#7AAF87]/35 dark:hover:bg-[#7AAF87]/10"
+                onClick={() => { onSelectBookBackground(book.name); onClose() }}
+                className="flex items-center justify-center w-9 h-9 rounded-md border border-[#4F7358]/25 bg-[#4F7358]/6 text-[10px] font-medium text-[#4F7358] transition-all active:scale-[0.95] hover:border-[#4F7358]/40 hover:bg-[#4F7358]/12 dark:border-[#7AAF87]/25 dark:bg-[#7AAF87]/8 dark:text-[#7AAF87] dark:hover:border-[#7AAF87]/40 dark:hover:bg-[#7AAF87]/15"
               >
                 簡介
               </button>
               {BOOK_COURSES[book.name] && (
                 <button
-                  onClick={() => onSelectBookCourses(book.name)}
-                  className="flex items-center justify-center w-9 h-9 rounded-md border border-[#4F7358]/20 bg-[#4F7358]/5 text-[10px] font-medium text-[#4F7358] transition-colors hover:border-[#4F7358]/35 hover:bg-[#4F7358]/10 dark:border-[#7AAF87]/20 dark:bg-[#7AAF87]/5 dark:text-[#7AAF87] dark:hover:border-[#7AAF87]/35 dark:hover:bg-[#7AAF87]/10"
+                  onClick={() => { onSelectBookCourses(book.name); onClose() }}
+                  className="flex items-center justify-center w-9 h-9 rounded-md border border-[#4F7358]/25 bg-[#4F7358]/6 text-[10px] font-medium text-[#4F7358] transition-all active:scale-[0.95] hover:border-[#4F7358]/40 hover:bg-[#4F7358]/12 dark:border-[#7AAF87]/25 dark:bg-[#7AAF87]/8 dark:text-[#7AAF87] dark:hover:border-[#7AAF87]/40 dark:hover:bg-[#7AAF87]/15"
                 >
                   教材
                 </button>
@@ -282,14 +315,19 @@ function ScriptureContent({
                   <button
                     key={ch.number}
                     onClick={() => onSelectCkjvChapter(book, ch)}
-                    className={`flex items-center justify-center w-9 h-9 rounded-md text-xs transition-colors
+                    aria-current={active ? 'true' : undefined}
+                    className={`relative flex items-center justify-center w-9 h-9 rounded-md text-xs font-medium transition-all active:scale-[0.95]
                       ${active
-                        ? 'bg-sage text-white dark:bg-sage-dark dark:text-[#17191E]'
-                        : 'bg-stone-200 dark:bg-[#2E3240] hover:bg-stone-300 dark:hover:bg-[#3A3C42] ' +
-                          (completed ? 'text-stone-300 dark:text-[#4A4840]' : 'text-stone-500 dark:text-[#A09890]')
+                        ? 'bg-sage text-white dark:bg-sage-dark dark:text-[#17191E] shadow-sm'
+                        : completed
+                        ? 'bg-stone-200/70 dark:bg-[#252832] text-stone-400 dark:text-[#8A847C] hover:bg-stone-200 dark:hover:bg-[#323645]'
+                        : 'bg-stone-200/90 dark:bg-[#2A2D38] text-stone-500 dark:text-[#D4CEC4] hover:bg-stone-300/80 dark:hover:bg-[#343846]'
                       }`}
                   >
                     {ch.number}
+                    {completed && !active && (
+                      <span className="absolute bottom-1 right-1 h-1 w-1 rounded-full bg-sage/60 dark:bg-sage-dark/60" aria-hidden="true" />
+                    )}
                   </button>
                 )
               })}
@@ -304,24 +342,43 @@ function ScriptureContent({
   return (
     <div className="flex flex-col h-full overflow-hidden">
       {/* Search */}
-      <div className="px-3 py-2 shrink-0">
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={e => setSearchQuery(e.target.value)}
-          placeholder="搜尋書卷…"
-          className="w-full px-3 py-2 text-sm rounded border border-stone-200 dark:border-[#2E3240] bg-stone-50 dark:bg-[#17191E] text-stone-500 dark:text-[#E4DDD0] placeholder-stone-300 dark:placeholder-[#2E3240] focus:outline-none focus:border-[#4F7358] dark:focus:border-[#7AAF87] transition-colors"
-        />
+      <div className="px-3 pt-2.5 pb-2 shrink-0">
+        <div className="relative flex items-center">
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            placeholder="篩選書卷…"
+            aria-label="篩選書卷"
+            className="w-full h-9 pl-3 pr-8 text-sm rounded-lg border border-stone-200 dark:border-[#2E3240] bg-stone-50 dark:bg-[#17191E] text-stone-500 dark:text-[#E4DDD0] placeholder-stone-300 dark:placeholder-[#6B6460] focus:outline-none focus:border-[#4F7358] dark:focus:border-[#7AAF87] transition-colors"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery('')}
+              aria-label="清除篩選"
+              className="absolute right-1 inline-flex h-7 w-7 items-center justify-center rounded-md text-stone-400 dark:text-[#817B75] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors"
+            >
+              ×
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Scrollable content */}
-      <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto">
+      <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto pb-6">
         {/* 目前位置 */}
-        {currentChapterLabel && (
-          <div className="px-3 py-2">
-            <p className="text-[11px] font-semibold text-stone-300 dark:text-[#6B6460] uppercase tracking-widest mb-1">目前</p>
-            <p className="text-sm font-medium text-stone-500 dark:text-[#E4DDD0]">{currentChapterLabel}</p>
+        {currentChapterLabel && !q && (
+          <div className="mx-3 mb-2 rounded-lg bg-stone-50/80 dark:bg-[#17191E]/70 border border-stone-200/70 dark:border-[#2E3240]/80 px-3 py-2">
+            <p className="text-[10px] font-semibold text-stone-300 dark:text-[#78726B] uppercase tracking-[0.16em]">目前停留</p>
+            <p className="mt-0.5 text-sm font-medium text-stone-500 dark:text-[#E4DDD0] truncate">{currentChapterLabel}</p>
           </div>
+        )}
+
+        {/* Empty search state */}
+        {q && filteredOld.length === 0 && filteredNew.length === 0 && !jasherMatches && (
+          <p className="px-4 py-8 text-center text-xs text-stone-400 dark:text-[#817B75]">
+            找不到符合「{searchQuery}」的書卷
+          </p>
         )}
 
         {/* 書卷 */}
@@ -330,9 +387,10 @@ function ScriptureContent({
             <>
               <button
                 onClick={() => setOldExpanded(!oldExpanded)}
-                className="w-full flex items-center gap-1.5 px-3 py-2.5 text-[13px] font-semibold text-stone-300 dark:text-[#6B6460] hover:text-stone-400 dark:hover:text-[#A09890] uppercase tracking-widest transition-colors"
+                aria-expanded={oldExpanded}
+                className="w-full flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-stone-400 dark:text-[#817B75] hover:text-stone-500 dark:hover:text-[#A09890] tracking-[0.16em] transition-colors"
               >
-                <span>{oldExpanded ? '▾' : '▸'}</span>舊約
+                <span className="text-[10px]">{oldExpanded ? '▾' : '▸'}</span>舊約
               </button>
               {oldExpanded && <div className="pb-1">{renderBookList(filteredOld)}</div>}
             </>
@@ -341,27 +399,29 @@ function ScriptureContent({
             <>
               <button
                 onClick={() => setNewExpanded(!newExpanded)}
-                className="w-full flex items-center gap-1.5 px-3 py-2.5 mt-1 text-[13px] font-semibold text-stone-300 dark:text-[#6B6460] hover:text-stone-400 dark:hover:text-[#A09890] uppercase tracking-widest transition-colors"
+                aria-expanded={newExpanded}
+                className="w-full flex items-center gap-1.5 px-4 py-2 mt-1 text-xs font-semibold text-stone-400 dark:text-[#817B75] hover:text-stone-500 dark:hover:text-[#A09890] tracking-[0.16em] transition-colors"
               >
-                <span>{newExpanded ? '▾' : '▸'}</span>新約
+                <span className="text-[10px]">{newExpanded ? '▾' : '▸'}</span>新約
               </button>
               {newExpanded && <div className="pb-1">{renderBookList(filteredNew)}</div>}
             </>
           )}
-          {jasher && (
+          {jasher && jasherMatches && (
             <div className="mt-1">
               <button
                 onClick={() => setShowJasher(!showJasher)}
-                className={`w-full flex items-center gap-1.5 px-3 py-2.5 text-[13px] font-semibold uppercase tracking-widest transition-colors
+                aria-expanded={showJasher}
+                className={`w-full flex items-center gap-1.5 px-4 py-2 text-xs font-semibold tracking-[0.16em] transition-colors
                   ${source === 'jasher'
                     ? 'text-[#4F7358] dark:text-[#7AAF87]'
-                    : 'text-stone-300 dark:text-[#6B6460] hover:text-stone-400 dark:hover:text-[#A09890]'
+                    : 'text-stone-400 dark:text-[#817B75] hover:text-stone-500 dark:hover:text-[#A09890]'
                   }`}
               >
-                <span>{showJasher ? '▾' : '▸'}</span>次經 · 雅煞珥書
+                <span className="text-[10px]">{showJasher ? '▾' : '▸'}</span>次經 · 雅煞珥書
               </button>
               {showJasher && (
-                <div className="flex flex-wrap gap-1 pl-6 pr-3 pb-2 pt-1">
+                <div className="flex flex-wrap gap-1.5 pl-6 pr-3 pb-2 pt-1">
                   {jasher.chapters.map(ch => {
                     const completed = isJasherCompleted(ch.number)
                     const active = source === 'jasher' && activeChapter?.number === ch.number
@@ -369,14 +429,19 @@ function ScriptureContent({
                       <button
                         key={ch.number}
                         onClick={() => onSelectJasherChapter(ch)}
-                        className={`flex items-center justify-center w-9 h-9 rounded-md text-xs transition-colors
+                        aria-current={active ? 'true' : undefined}
+                        className={`relative flex items-center justify-center w-9 h-9 rounded-md text-xs font-medium transition-all active:scale-[0.95]
                           ${active
-                            ? 'bg-sage text-white dark:bg-sage-dark dark:text-[#17191E]'
-                            : 'bg-stone-200 dark:bg-[#2E3240] hover:bg-stone-300 dark:hover:bg-[#3A3C42] ' +
-                              (completed ? 'text-stone-300 dark:text-[#4A4840]' : 'text-stone-500 dark:text-[#A09890]')
+                            ? 'bg-sage text-white dark:bg-sage-dark dark:text-[#17191E] shadow-sm'
+                            : completed
+                            ? 'bg-stone-200/70 dark:bg-[#252832] text-stone-400 dark:text-[#8A847C] hover:bg-stone-200 dark:hover:bg-[#323645]'
+                            : 'bg-stone-200/90 dark:bg-[#2A2D38] text-stone-500 dark:text-[#D4CEC4] hover:bg-stone-300/80 dark:hover:bg-[#343846]'
                           }`}
                       >
                         {ch.number}
+                        {completed && !active && (
+                          <span className="absolute bottom-1 right-1 h-1 w-1 rounded-full bg-sage/60 dark:bg-sage-dark/60" aria-hidden="true" />
+                        )}
                       </button>
                     )
                   })}

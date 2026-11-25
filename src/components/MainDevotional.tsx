@@ -205,42 +205,65 @@ function Section({ title, children, muted = false }: {
 const DEVOTIONAL_NOTE_KEY = (mmdd: string) => `devotional-note-${mmdd}`
 
 function DevotionalReflection({ mmdd }: { mmdd: string }) {
-  const [draft, setDraft] = useState(() => {
+  const [savedContent, setSavedContent] = useState(() => {
     try { return localStorage.getItem(DEVOTIONAL_NOTE_KEY(mmdd)) ?? '' } catch { return '' }
   })
+  const [draft, setDraft] = useState(savedContent)
   const [saved, setSaved] = useState(false)
+  const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
-    try { setDraft(localStorage.getItem(DEVOTIONAL_NOTE_KEY(mmdd)) ?? '') } catch { setDraft('') }
+    let loaded = ''
+    try { loaded = localStorage.getItem(DEVOTIONAL_NOTE_KEY(mmdd)) ?? '' } catch { loaded = '' }
+    setSavedContent(loaded)
+    setDraft(loaded)
     setSaved(false)
+    return () => {
+      if (savedTimerRef.current) clearTimeout(savedTimerRef.current)
+    }
   }, [mmdd])
 
+  const isDirty = draft !== savedContent
+
   function save() {
+    const trimmed = draft.trim()
     try {
-      if (draft.trim()) localStorage.setItem(DEVOTIONAL_NOTE_KEY(mmdd), draft)
+      if (trimmed) localStorage.setItem(DEVOTIONAL_NOTE_KEY(mmdd), draft)
       else localStorage.removeItem(DEVOTIONAL_NOTE_KEY(mmdd))
     } catch { /* ignore */ }
+    setSavedContent(trimmed ? draft : '')
+    if (!trimmed) setDraft('')
     setSaved(true)
-    setTimeout(() => setSaved(false), 1500)
+    if (savedTimerRef.current) clearTimeout(savedTimerRef.current)
+    savedTimerRef.current = setTimeout(() => setSaved(false), 1800)
   }
 
   return (
     <Section title="默想筆記">
       <textarea
         value={draft}
-        onChange={e => setDraft(e.target.value)}
-        onKeyDown={e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') save() }}
+        onChange={e => { setDraft(e.target.value); setSaved(false) }}
+        onKeyDown={e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); save() } }}
         placeholder="記錄今天的感動、領受、或禱告…"
         rows={4}
-        className="w-full resize-none rounded-md border border-stone-200 dark:border-[#2E3240] bg-transparent px-3 py-2 text-sm leading-7 text-stone-600 dark:text-[#D4CEC4] placeholder:text-stone-300 dark:placeholder:text-[#6B6460] focus:outline-none focus:border-[#4F7358] dark:focus:border-[#7AAF87] transition-colors"
+        className="w-full resize-y rounded-xl border border-stone-200/70 dark:border-[#2E3240]/80 bg-stone-100/45 dark:bg-[#1E2028]/55 px-4 py-3.5 text-sm leading-7 text-stone-500 dark:text-[#E4DDD0] placeholder:text-stone-300 dark:placeholder:text-[#6B6460] focus:outline-none focus:bg-stone-50 dark:focus:bg-[#17191E] focus:border-[#4F7358]/60 dark:focus:border-[#7AAF87]/60 transition-colors"
       />
-      <div className="mt-2 flex items-center justify-end gap-3">
-        {saved && <span className="text-xs text-[#4F7358] dark:text-[#7AAF87]">已儲存</span>}
+      <div className="mt-2.5 flex items-center justify-between gap-3">
+        <span className="hidden sm:inline text-[11px] text-stone-300 dark:text-[#6B6460]">
+          ⌘ / Ctrl + Enter 儲存
+        </span>
         <button
           onClick={save}
-          className="rounded-md border border-[#4F7358] dark:border-[#7AAF87] px-3 py-1.5 text-xs font-medium text-[#4F7358] dark:text-[#7AAF87] hover:bg-[#4F7358]/10 dark:hover:bg-[#7AAF87]/10 transition-colors"
+          disabled={!isDirty && !saved}
+          className={`ml-auto rounded-lg px-3.5 py-1.5 min-h-[36px] text-xs font-medium transition-all active:scale-[0.97] ${
+            saved
+              ? 'text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/10'
+              : isDirty
+              ? 'border border-[#4F7358]/50 dark:border-[#7AAF87]/50 text-[#4F7358] dark:text-[#7AAF87] hover:bg-[#4F7358]/10 dark:hover:bg-[#7AAF87]/10'
+              : 'text-stone-300 dark:text-[#6B6460] cursor-default'
+          }`}
         >
-          儲存
+          {saved ? '✓ 已儲存' : '儲存筆記'}
         </button>
       </div>
     </Section>
@@ -263,6 +286,8 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
   const [highlights, setHighlights] = useState<DevotionalHighlight[]>(loadHighlights)
   const [picker, setPicker] = useState<{ verseRef: string; text: string } | null>(null)
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const pressOrigin = useRef<{ x: number; y: number } | null>(null)
+  const mainRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     if (plan) return
@@ -274,6 +299,19 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
       .catch(() => { setError(true); setLoading(false) })
   }, [plan])
 
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [mmdd])
+
+  useEffect(() => {
+    if (!picker) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPicker(null)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [picker])
+
   const day = plan?.[mmdd]
 
   const todayHighlights = highlights.filter(h => h.mmdd === mmdd)
@@ -282,11 +320,13 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
     return highlights.find(h => h.mmdd === mmdd && h.verseRef === verseRef)?.color ?? null
   }
 
-  function startLongPress(verseRef: string, text: string) {
+  function startLongPress(verseRef: string, text: string, x: number, y: number) {
     if (longPressTimer.current) clearTimeout(longPressTimer.current)
+    pressOrigin.current = { x, y }
     longPressTimer.current = setTimeout(() => {
+      pressOrigin.current = null
       setPicker({ verseRef, text })
-    }, 500)
+    }, 480)
   }
 
   function cancelLongPress() {
@@ -294,6 +334,7 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
       clearTimeout(longPressTimer.current)
       longPressTimer.current = null
     }
+    pressOrigin.current = null
   }
 
   function applyHighlight(color: DevHighlightColor) {
@@ -325,28 +366,39 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
 
   return (
     <>
-      <main className="flex-1 min-h-0 overflow-y-auto px-5 pb-24 pt-8 sm:px-8 sm:pb-12">
-        <div className="mx-auto w-full max-w-3xl">
+      <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto px-5 pb-16 pt-8 sm:px-8 sm:pb-16">
+        <div className="mx-auto w-full max-w-[680px]">
           <div className="mb-8 flex items-center justify-between gap-3">
             <button
               onClick={() => setMmdd(shiftMMDD(mmdd, -1))}
-              className="h-9 w-9 rounded-full border border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors active:scale-[0.95]"
               aria-label="前一天"
             >
               ←
             </button>
-            <div className="text-center">
-              <p className="text-[11px] font-semibold tracking-[0.2em] text-stone-300 dark:text-[#6B6460] uppercase">靈修</p>
-              <p className="mt-1 text-sm text-stone-500 dark:text-[#E4DDD0]">
-                {mmdd.slice(0, 2)}月{mmdd.slice(2, 4)}日
-                {mmdd === todayKey && (
-                  <span className="ml-2 rounded-full bg-[#4F7358]/10 px-2 py-0.5 text-[10px] text-[#4F7358] dark:bg-[#7AAF87]/10 dark:text-[#7AAF87]">今天</span>
+            <div className="flex flex-col items-center text-center">
+              <p className="text-[10px] font-semibold tracking-[0.22em] text-stone-300 dark:text-[#78726B] uppercase">每日靈修</p>
+              <div className="mt-1 flex items-center justify-center gap-2">
+                <p className="text-sm font-medium text-stone-500 dark:text-[#E4DDD0] tabular-nums">
+                  {parseInt(mmdd.slice(0, 2), 10)} 月 {parseInt(mmdd.slice(2, 4), 10)} 日
+                </p>
+                {mmdd === todayKey ? (
+                  <span className="rounded-full bg-[#4F7358]/10 px-2 py-0.5 text-[10px] font-medium text-[#4F7358] dark:bg-[#7AAF87]/12 dark:text-[#7AAF87]">
+                    今天
+                  </span>
+                ) : (
+                  <button
+                    onClick={() => setMmdd(todayKey)}
+                    className="rounded-full border border-[#4F7358]/30 dark:border-[#7AAF87]/35 px-2.5 py-0.5 text-[10px] font-medium text-[#4F7358] dark:text-[#7AAF87] hover:bg-[#4F7358]/10 dark:hover:bg-[#7AAF87]/10 transition-colors active:scale-[0.96]"
+                  >
+                    回到今天
+                  </button>
                 )}
-              </p>
+              </div>
             </div>
             <button
               onClick={() => setMmdd(shiftMMDD(mmdd, 1))}
-              className="h-9 w-9 rounded-full border border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors active:scale-[0.95]"
               aria-label="後一天"
             >
               →
@@ -354,28 +406,28 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
           </div>
 
           {loading && (
-            <div className="flex h-40 items-center justify-center text-sm text-stone-300 dark:text-[#6B6460]">
-              <div className="mr-3 h-5 w-5 animate-spin rounded-full border-2 border-stone-200 border-t-[#4F7358]" />
+            <div className="flex h-40 items-center justify-center text-sm text-stone-400 dark:text-[#817B75]">
+              <div className="mr-3 h-4 w-4 animate-spin rounded-full border-2 border-stone-200 border-t-[#4F7358] dark:border-[#2E3240] dark:border-t-[#7AAF87]" />
               載入靈修內容…
             </div>
           )}
 
           {error && (
-            <p className="py-16 text-center text-sm text-stone-300 dark:text-[#6B6460]">無法載入靈修資料</p>
+            <p className="py-16 text-center text-sm text-stone-400 dark:text-[#817B75]">無法載入靈修資料</p>
           )}
 
           {plan && !day && (
-            <p className="py-16 text-center text-sm text-stone-300 dark:text-[#6B6460]">此日期暫無資料</p>
+            <p className="py-16 text-center text-sm text-stone-400 dark:text-[#817B75]">此日期暫無資料</p>
           )}
 
           {day && (
-            <article key={mmdd} className="space-y-7">
+            <article key={mmdd} className="space-y-8">
               <header className="space-y-4">
-                <p className="text-xs font-medium tracking-[0.18em] text-[#4F7358] dark:text-[#7AAF87] uppercase">{day.title}</p>
+                <p className="text-xs font-medium tracking-[0.18em] text-[#4F7358] dark:text-[#7AAF87]">{day.title}</p>
                 <div>
-                  <h1 className="text-2xl font-semibold leading-tight text-stone-700 dark:text-[#E4DDD0] sm:text-3xl">{day.ref}</h1>
+                  <h1 className="text-2xl font-medium leading-tight text-stone-500 dark:text-[#E4DDD0] sm:text-[1.75rem]">{day.ref}</h1>
                   {day.verseText && (
-                    <div className="mt-4 border-l-2 border-[#4F7358]/60 pl-4 space-y-1">
+                    <div className="mt-4 border-l-2 border-[#4F7358]/50 dark:border-[#7AAF87]/50 pl-4 space-y-1">
                       {parseVerseText(day.verseText, ckjv?.books ?? []).map(({ num, text, book }, i) => {
                         if (book) {
                           return (
@@ -391,20 +443,27 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                         return (
                           <p
                             key={i}
-                            onPointerDown={() => startLongPress(num, text)}
+                            onPointerDown={e => startLongPress(num, text, e.clientX, e.clientY)}
+                            onPointerMove={e => {
+                              if (!pressOrigin.current) return
+                              if (Math.abs(e.clientX - pressOrigin.current.x) > 8 || Math.abs(e.clientY - pressOrigin.current.y) > 8) {
+                                cancelLongPress()
+                              }
+                            }}
                             onPointerUp={cancelLongPress}
+                            onPointerCancel={cancelLongPress}
                             onPointerLeave={cancelLongPress}
-                            className={`${fontSize} text-stone-700 dark:text-[#E4DDD0] select-none cursor-default rounded px-1 -mx-1 transition-colors ${hl ? DEV_COLOR_BG[hl] : ''}`}
+                            className={`${fontSize} text-stone-500 dark:text-[#E4DDD0] select-none cursor-default rounded-md px-1.5 -mx-1.5 transition-colors hover:bg-stone-100/70 dark:hover:bg-[#22242C]/45 ${hl ? DEV_COLOR_BG[hl] : ''}`}
                             style={{ lineHeight: lineSpacing === 'loose' ? '2.4' : '1.9' }}
                           >
                             {num && (
                               <sup
-                                className={`text-[#4F7358] dark:text-[#7AAF87] select-none mr-0.5 transition-opacity duration-150 ${
+                                className={`text-[#4F7358] dark:text-[#7AAF87] select-none mr-1 transition-opacity duration-150 tabular-nums ${
                                   verseNumStyle === 'hide' ? 'opacity-0'
                                   : verseNumStyle === 'fade' ? 'opacity-20'
-                                  : 'opacity-60'
+                                  : 'opacity-55'
                                 }`}
-                                style={{ fontSize: '9px', fontWeight: 400 }}
+                                style={{ fontSize: '0.58em', fontWeight: 500 }}
                               >
                                 {num}
                               </sup>
@@ -416,20 +475,20 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                     </div>
                   )}
                 </div>
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="flex flex-wrap gap-2.5 pt-1">
                   {ckjv && (
                     <button
                       onClick={handleNavigate}
-                      className="rounded-md border border-[#4F7358] px-3 py-2 text-xs font-medium text-[#4F7358] transition-colors hover:bg-[#4F7358]/10 dark:border-[#7AAF87] dark:text-[#7AAF87] dark:hover:bg-[#7AAF87]/10"
+                      className="inline-flex items-center min-h-[38px] rounded-lg border border-[#4F7358]/60 bg-[#4F7358]/[0.06] px-3.5 py-2 text-xs font-medium text-[#4F7358] transition-all active:scale-[0.97] hover:bg-[#4F7358]/12 dark:border-[#7AAF87]/50 dark:bg-[#7AAF87]/[0.08] dark:text-[#7AAF87] dark:hover:bg-[#7AAF87]/15"
                     >
-                      閱讀原文
+                      閱讀原文 →
                     </button>
                   )}
                   <a
                     href={`https://letsfollowjesus.org/main/daily/${mmdd}.html`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-md border border-stone-300 px-3 py-2 text-xs text-stone-400 transition-colors hover:bg-stone-100 dark:border-[#3A3C42] dark:text-[#A09890] dark:hover:bg-[#22242C]"
+                    className="inline-flex items-center min-h-[38px] rounded-lg border border-stone-200 px-3.5 py-2 text-xs text-stone-400 transition-all active:scale-[0.97] hover:bg-stone-100 dark:border-[#2E3240] dark:text-[#A09890] dark:hover:bg-[#22242C]"
                   >
                     完整靈修 ↗
                   </a>
@@ -591,37 +650,46 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
       {/* Long-press highlight color picker */}
       {picker && (
         <div
-          className="fixed inset-0 z-50"
+          className="fixed inset-0 z-50 bg-black/35 backdrop-blur-[1px]"
           onPointerDown={() => setPicker(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="標記靈修經文"
         >
           <div
-            className="fixed bottom-0 left-0 right-0 rounded-t-2xl bg-white dark:bg-[#22242C] border-t border-stone-200 dark:border-[#2E3240] px-6 pt-5 pb-10 shadow-2xl"
+            className="fixed bottom-0 left-0 right-0 rounded-t-2xl bg-stone-50 dark:bg-[#22242C] border-t border-stone-200 dark:border-[#2E3240] px-6 pt-2.5 shadow-2xl animate-sheetUp"
+            style={{ paddingBottom: 'calc(1.75rem + env(safe-area-inset-bottom))' }}
             onPointerDown={e => e.stopPropagation()}
           >
-            <p className="mb-1 text-[11px] font-semibold tracking-[0.18em] text-stone-300 dark:text-[#6B6460] uppercase text-center">標記經文</p>
-            <p className="mb-5 text-xs text-stone-500 dark:text-[#A09890] text-center line-clamp-1">{picker.text}</p>
-            <div className="flex justify-center gap-6">
-              {HL_COLORS.map(color => (
-                <button
-                  key={color}
-                  onClick={() => applyHighlight(color)}
-                  className="flex flex-col items-center gap-2 group"
-                >
-                  <span className={`w-10 h-10 rounded-full ${DEV_COLOR_DOT[color]} group-hover:scale-110 transition-transform`} />
-                  <span className="text-xs text-stone-500 dark:text-[#A09890]">{DEV_COLOR_LABEL[color]}</span>
-                </button>
-              ))}
-            </div>
-            {getVerseHL(picker.verseRef) && (
-              <div className="mt-5 flex justify-center">
-                <button
-                  onClick={() => { removeHighlight(picker.verseRef); setPicker(null) }}
-                  className="text-xs text-stone-400 dark:text-[#6B6460] hover:text-stone-600 dark:hover:text-[#A09890] transition-colors"
-                >
-                  移除劃線
-                </button>
+            <div className="mx-auto max-w-md">
+              <div className="flex justify-center pb-3" aria-hidden="true">
+                <div className="h-1 w-9 rounded-full bg-stone-200 dark:bg-[#3A3F50]" />
               </div>
-            )}
+              <p className="mb-1 text-[10px] font-semibold tracking-[0.2em] text-stone-300 dark:text-[#78726B] uppercase text-center">標記經文</p>
+              <p className="mb-5 text-xs text-stone-500 dark:text-[#A09890] text-center line-clamp-2 leading-relaxed">{picker.text}</p>
+              <div className="flex justify-center gap-6">
+                {HL_COLORS.map(color => (
+                  <button
+                    key={color}
+                    onClick={() => applyHighlight(color)}
+                    className="flex flex-col items-center gap-2 group active:scale-[0.95] transition-transform"
+                  >
+                    <span className={`w-10 h-10 rounded-full ${DEV_COLOR_DOT[color]} group-hover:scale-105 transition-transform`} />
+                    <span className="text-xs text-stone-500 dark:text-[#A09890]">{DEV_COLOR_LABEL[color]}</span>
+                  </button>
+                ))}
+              </div>
+              {getVerseHL(picker.verseRef) && (
+                <div className="mt-5 flex justify-center">
+                  <button
+                    onClick={() => { removeHighlight(picker.verseRef); setPicker(null) }}
+                    className="px-3 py-1.5 min-h-[36px] rounded-lg text-xs text-rose-500 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                  >
+                    移除劃線
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}

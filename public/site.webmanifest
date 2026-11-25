@@ -1,11 +1,11 @@
 {
-  "name": "你的人生",
+  "name": "你的人生 · 聖經閱讀與靈修",
   "short_name": "你的人生",
-  "description": "聖經閱讀 app — CKJV",
+  "description": "支援離線閱讀的繁體中文聖經、每日靈修與史料學習空間",
   "start_url": "/bible-reader/",
   "scope": "/bible-reader/",
   "display": "standalone",
-  "background_color": "#17191E",
+  "background_color": "#F5F2EC",
   "theme_color": "#4F7358",
   "orientation": "portrait-primary",
   "icons": [
