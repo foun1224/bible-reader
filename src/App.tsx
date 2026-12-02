@@ -286,7 +286,7 @@ function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
     const meta = document.getElementById('theme-color-meta')
-    if (meta) meta.setAttribute('content', dark ? '#17191E' : '#F5F2EC')
+    if (meta) meta.setAttribute('content', dark ? '#161513' : '#F7F4EE')
   }, [dark])
 
   // Close settings or history popover on Escape
@@ -582,21 +582,21 @@ function App() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center gap-3 h-dvh bg-stone-50 dark:bg-[#17191E] text-stone-400 dark:text-[#A09890]">
-        <p className="text-xs font-semibold tracking-[0.24em] text-stone-400 dark:text-[#A09890]">你的人生</p>
-        <div className="h-4 w-4 animate-spin rounded-full border-2 border-stone-200 border-t-[#4F7358] dark:border-[#2E3240] dark:border-t-[#7AAF87]" />
+      <div className="flex flex-col items-center justify-center gap-3 h-dvh bg-stone-50 dark:bg-[#161513] text-stone-400 dark:text-[#B3ABA0]">
+        <p className="text-xs font-semibold tracking-[0.24em] text-stone-400 dark:text-[#B3ABA0]">你的人生</p>
+        <div className="h-4 w-4 animate-spin rounded-full border-2 border-stone-200 border-t-[#3D6147] dark:border-[#312D28] dark:border-t-[#82B68F]" />
       </div>
     )
   }
 
   return (
-    <div className="flex flex-col h-dvh overflow-hidden bg-stone-50 dark:bg-[#17191E]" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+    <div className="flex flex-col h-dvh overflow-hidden bg-stone-50 dark:bg-[#161513]" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
       {/* Book complete toast — quiet sage/stone pill */}
       {bookCompleteMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-[70] px-4 py-2.5 rounded-xl border border-[#4F7358]/30 dark:border-[#7AAF87]/30 bg-stone-50/95 dark:bg-[#22242C]/95 backdrop-blur-sm text-[#4F7358] dark:text-[#7AAF87] text-xs font-medium shadow-lg animate-slideUp pointer-events-none"
+          className="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-[70] px-4 py-2.5 rounded-xl border border-[#3D6147]/30 dark:border-[#82B68F]/30 bg-stone-50/95 dark:bg-[#26231F]/95 backdrop-blur-sm text-[#3D6147] dark:text-[#82B68F] text-xs font-medium shadow-lg animate-slideUp pointer-events-none"
         >
           {bookCompleteMessage}
         </div>
@@ -677,13 +677,13 @@ function App() {
           role="dialog"
           aria-modal="true"
           aria-label="已讀記錄"
-          className="fixed top-14 right-3 z-50 w-[min(calc(100vw-1.5rem),21rem)] max-h-[70vh] flex flex-col rounded-xl shadow-2xl border border-stone-200 dark:border-[#2E3240] bg-stone-50 dark:bg-[#22242C] overflow-hidden origin-top-right animate-popoverIn"
+          className="fixed top-14 right-3 z-50 w-[min(calc(100vw-1.5rem),21rem)] max-h-[70vh] flex flex-col rounded-2xl shadow-editorial dark:shadow-editorial-dark border border-stone-200 dark:border-[#312D28] bg-paper dark:bg-[#26231F] overflow-hidden origin-top-right animate-popoverIn"
         >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200/80 dark:border-[#2E3240] shrink-0">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200/80 dark:border-[#312D28] shrink-0">
             <div>
-              <span className="text-sm font-medium text-stone-500 dark:text-[#E4DDD0]">已讀記錄</span>
+              <span className="text-sm font-medium text-stone-500 dark:text-[#EAE4D8]">已讀記錄</span>
               {sortedCompletions.length > 0 && (
-                <span className="ml-2 text-[11px] text-stone-400 dark:text-[#817B75] tabular-nums">
+                <span className="ml-2 text-[11px] text-stone-400 dark:text-[#8E867B] tabular-nums">
                   {sortedCompletions.length} 章
                 </span>
               )}
@@ -691,7 +691,7 @@ function App() {
             <button
               onClick={() => setHistoryOpen(false)}
               aria-label="關閉已讀記錄"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors active:scale-[0.95]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#312D28] transition-colors active:scale-[0.95]"
             >
               <svg width="13" height="13" viewBox="0 0 18 18" fill="none">
                 <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
@@ -700,7 +700,7 @@ function App() {
           </div>
           <div className="flex-1 overflow-y-auto py-1.5">
             {sortedCompletions.length === 0 ? (
-              <p className="px-4 py-8 text-sm text-stone-400 dark:text-[#817B75] text-center">尚無已讀記錄</p>
+              <p className="px-4 py-8 text-sm text-stone-400 dark:text-[#8E867B] text-center">尚無已讀記錄</p>
             ) : (
               sortedCompletions.map((r, i) => {
                 const { bookLabel, dateStr } = formatCompletion(r)
@@ -711,12 +711,12 @@ function App() {
                       handleJumpTo(r.sourceId, r.bookId, r.chapter)
                       setHistoryOpen(false)
                     }}
-                    className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-stone-100 dark:hover:bg-[#1A1C23] transition-colors"
+                    className="w-full flex items-center justify-between px-4 py-2.5 text-left hover:bg-stone-100 dark:hover:bg-[#1A1815] transition-colors"
                   >
-                    <span className="text-sm text-stone-500 dark:text-[#E4DDD0]">
+                    <span className="text-sm text-stone-500 dark:text-[#EAE4D8]">
                       {bookLabel} · 第 {r.chapter} 章
                     </span>
-                    <span className="text-[11px] text-stone-400 dark:text-[#817B75] ml-2 shrink-0 tabular-nums">{dateStr}</span>
+                    <span className="text-[11px] text-stone-400 dark:text-[#8E867B] ml-2 shrink-0 tabular-nums">{dateStr}</span>
                   </button>
                 )
               })
@@ -728,18 +728,18 @@ function App() {
       {/* Main area */}
       <div className="flex flex-col flex-1 min-w-0">
         {/* Toolbar */}
-        <header className={`relative flex items-center justify-between px-3 sm:px-4 h-12 border-b border-stone-200/70 dark:border-[#2E3240]/70 bg-stone-50/90 dark:bg-[#17191E]/90 backdrop-blur-sm shrink-0 transition-opacity duration-200 ${isImmersive ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
+        <header className={`relative flex items-center justify-between px-3 sm:px-4 h-12 border-b border-stone-200/70 dark:border-[#312D28]/70 bg-stone-50/90 dark:bg-[#161513]/90 backdrop-blur-sm shrink-0 transition-opacity duration-200 ${isImmersive ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
           {/* Center site title — shown on mobile, or on desktop when sidebar is hidden (devotional) */}
           <div className={`absolute left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none select-none leading-none ${mainView === 'devotional' ? '' : 'sm:hidden'}`}>
-            <span className="text-[11px] font-semibold tracking-[0.22em] text-stone-500 dark:text-[#A09890]">你的人生</span>
-            <span className="text-[10px] text-stone-300 dark:text-[#6B6460] mt-0.5" style={{ fontFamily: 'cursive', fontStyle: 'italic' }}>Your Life</span>
+            <span className="text-[11px] font-semibold tracking-[0.22em] text-stone-500 dark:text-[#B3ABA0]">你的人生</span>
+            <span className="text-[10px] text-[#6E675E] dark:text-[#8E867B] mt-0.5" style={{ fontFamily: 'cursive', fontStyle: 'italic' }}>Your Life</span>
           </div>
           <div className="flex items-center gap-2.5 min-w-0">
             {/* Hamburger — mobile only, when sidebar is applicable */}
             {(mainView === 'scripture' || mainView === 'book-background' || mainView === 'book-courses') && (
               <button
                 onClick={() => setSidebarOpen(o => !o)}
-                className="sm:hidden w-9 h-9 inline-flex items-center justify-center rounded-lg text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors active:scale-[0.95]"
+                className="sm:hidden w-9 h-9 inline-flex items-center justify-center rounded-lg text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#26231F] transition-colors active:scale-[0.95]"
                 aria-label="開啟目錄"
                 aria-expanded={sidebarOpen}
               >
@@ -750,7 +750,7 @@ function App() {
             )}
 
             {mainView === 'scripture' && (
-              <span className="hidden sm:inline text-sm font-medium text-stone-500 dark:text-[#E4DDD0] tracking-wide truncate">
+              <span className="hidden sm:inline text-sm font-medium text-stone-500 dark:text-[#EAE4D8] tracking-wide truncate">
                 {source === 'ckjv' && activeBook
                   ? `${activeBook.name} · 第 ${activeChapter?.number ?? ''} 章`
                   : source === 'jasher' && activeChapter
@@ -765,7 +765,7 @@ function App() {
                 {/* 搜尋 */}
                 <button
                   onClick={() => setSearchOpen(o => !o)}
-                  className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200/80 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] hover:text-stone-500 dark:hover:text-[#E4DDD0] transition-colors active:scale-[0.95]"
+                  className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200/80 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#26231F] hover:text-stone-500 dark:hover:text-[#EAE4D8] transition-colors active:scale-[0.95]"
                   title="搜尋經文（/ 或 ⌘K）"
                   aria-label="搜尋經文"
                 >
@@ -777,7 +777,7 @@ function App() {
                 {/* 沉浸模式 */}
                 <button
                   onClick={() => setIsImmersive(v => !v)}
-                  className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200/80 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] hover:text-stone-500 dark:hover:text-[#E4DDD0] transition-colors active:scale-[0.95]"
+                  className="hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200/80 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#26231F] hover:text-stone-500 dark:hover:text-[#EAE4D8] transition-colors active:scale-[0.95]"
                   title="沉浸閱讀（F）"
                   aria-label="沉浸閱讀"
                 >
@@ -796,8 +796,8 @@ function App() {
                 aria-expanded={settingsOpen}
                 className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors active:scale-[0.95] ${
                   settingsOpen
-                    ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/12'
-                    : 'border-stone-200/80 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] hover:text-stone-500 dark:hover:text-[#E4DDD0]'
+                    ? 'border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/12'
+                    : 'border-stone-200/80 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#26231F] hover:text-stone-500 dark:hover:text-[#EAE4D8]'
                 }`}
                 title="閱讀設定"
               >
@@ -812,7 +812,7 @@ function App() {
               onClick={() => setMoreOpen(o => !o)}
               aria-label="更多功能"
               aria-expanded={moreOpen}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200/80 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] hover:text-stone-500 dark:hover:text-[#E4DDD0] transition-colors active:scale-[0.95]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-stone-200/80 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#26231F] hover:text-stone-500 dark:hover:text-[#EAE4D8] transition-colors active:scale-[0.95]"
               title="更多功能"
             >
               <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -825,7 +825,7 @@ function App() {
           {/* Scroll progress hairline — scripture mode only */}
           {mainView === 'scripture' && (
             <div
-              className="absolute bottom-0 left-0 h-[2px] bg-[#4F7358]/80 dark:bg-[#7AAF87]/80 pointer-events-none transition-[width] duration-75"
+              className="absolute bottom-0 left-0 h-[2px] bg-[#3D6147]/80 dark:bg-[#82B68F]/80 pointer-events-none transition-[width] duration-75"
               style={{ width: `${scrollProgress * 100}%` }}
             />
           )}
@@ -878,35 +878,35 @@ function App() {
             />
             {/* Mobile chapter nav — in-flow, above bottom nav */}
             {!isImmersive && (
-              <div className="sm:hidden shrink-0 flex flex-col bg-stone-50/95 dark:bg-[#17191E]/95 backdrop-blur-sm border-t border-stone-200/80 dark:border-[#2E3240]">
+              <div className="sm:hidden shrink-0 flex flex-col bg-stone-50/95 dark:bg-[#161513]/95 backdrop-blur-sm border-t border-stone-200/80 dark:border-[#312D28]">
                 <div className="flex items-center">
                   <button
                     onClick={handlePrevChapter}
                     disabled={!hasPrev}
                     aria-label="上一章"
                     className={`flex items-center justify-center w-14 h-11 text-xl shrink-0 transition-colors active:scale-[0.95]
-                      ${hasPrev ? 'text-stone-400 dark:text-[#A09890]' : 'text-stone-200 dark:text-[#323645]'}`}
+                      ${hasPrev ? 'text-stone-400 dark:text-[#B3ABA0]' : 'text-stone-200 dark:text-[#3B3630]'}`}
                   >
                     ‹
                   </button>
                   <button
                     onClick={() => setChapterGridOpen(true)}
                     aria-label="切換章節"
-                    className="flex-1 h-11 flex items-center justify-center gap-1.5 text-sm font-medium text-stone-500 dark:text-[#D4CEC4] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors active:scale-[0.98]"
+                    className="flex-1 h-11 flex items-center justify-center gap-1.5 text-sm font-medium text-stone-500 dark:text-[#D6CFC4] hover:bg-stone-100 dark:hover:bg-[#26231F] transition-colors active:scale-[0.98]"
                   >
                     <span>
                       {source === 'ckjv' && activeBook && activeChapter
                         ? `${activeBook.name} · 第 ${activeChapter.number} 章`
                         : activeChapter ? `雅煞珥 · 第 ${activeChapter.number} 章` : ''}
                     </span>
-                    <span className="text-[10px] text-stone-300 dark:text-[#78726B]" aria-hidden="true">▾</span>
+                    <span className="text-[10px] text-[#6E675E] dark:text-[#8E867B]" aria-hidden="true">▾</span>
                   </button>
                   <button
                     onClick={handleNextChapter}
                     disabled={!hasNext}
                     aria-label="下一章"
                     className={`flex items-center justify-center w-14 h-11 text-xl shrink-0 transition-colors active:scale-[0.95]
-                      ${hasNext ? 'text-stone-400 dark:text-[#A09890]' : 'text-stone-200 dark:text-[#323645]'}`}
+                      ${hasNext ? 'text-stone-400 dark:text-[#B3ABA0]' : 'text-stone-200 dark:text-[#3B3630]'}`}
                   >
                     ›
                   </button>
@@ -1081,10 +1081,10 @@ function App() {
             role="dialog"
             aria-modal="true"
             aria-label="閱讀設定"
-            className="fixed top-14 right-3 z-50 w-64 bg-stone-50 dark:bg-[#22242C] border border-stone-200 dark:border-[#2E3240] rounded-xl shadow-2xl p-4 space-y-4 origin-top-right animate-popoverIn"
+            className="fixed top-14 right-3 z-50 w-64 bg-paper dark:bg-[#26231F] border border-stone-200 dark:border-[#312D28] rounded-2xl shadow-editorial dark:shadow-editorial-dark p-4 space-y-4 origin-top-right animate-popoverIn"
           >
             <div>
-              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E8780] mb-2 uppercase tracking-[0.18em]">文字大小</div>
+              <div className="text-[11px] font-semibold text-[#6E675E] dark:text-[#8E867B] mb-2 uppercase tracking-[0.16em]">文字大小</div>
               <div className="flex gap-1.5">
                 {(['小', '中', '大'] as const).map((label, i) => (
                   <button
@@ -1093,8 +1093,8 @@ function App() {
                     aria-pressed={fontSize === i}
                     className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] ${
                       fontSize === i
-                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/12'
-                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
+                        ? 'border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] bg-[#E7EFE8]/80 dark:bg-[#82B68F]/14'
+                        : 'border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#1E1C19]'
                     }`}
                   >
                     {label}
@@ -1103,27 +1103,27 @@ function App() {
               </div>
             </div>
             <div>
-              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E8780] mb-2 uppercase tracking-[0.18em]">閱讀主題</div>
+              <div className="text-[11px] font-semibold text-[#6E675E] dark:text-[#8E867B] mb-2 uppercase tracking-[0.16em]">閱讀主題</div>
               <div className="flex gap-1.5">
-                {([['紙白', false], ['夜讀', true]] as [string, boolean][]).map(([label, isDark]) => (
+                {([['暖紙', false], ['燭光', true]] as [string, boolean][]).map(([label, isDark]) => (
                   <button
                     key={label}
                     onClick={() => handleSetDark(isDark)}
                     aria-pressed={dark === isDark}
                     className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] inline-flex items-center justify-center gap-1.5 ${
                       dark === isDark
-                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/12'
-                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
+                        ? 'border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] bg-[#E7EFE8]/80 dark:bg-[#82B68F]/14'
+                        : 'border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#1E1C19]'
                     }`}
                   >
-                    <span className={`h-2.5 w-2.5 rounded-full border ${isDark ? 'bg-[#17191E] border-[#4A5064]' : 'bg-[#F5F2EC] border-stone-300'}`} aria-hidden="true" />
+                    <span className={`h-2.5 w-2.5 rounded-full border ${isDark ? 'bg-[#161513] border-[#474139]' : 'bg-[#F7F4EE] border-stone-300'}`} aria-hidden="true" />
                     <span>{label}</span>
                   </button>
                 ))}
               </div>
             </div>
             <div>
-              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E8780] mb-2 uppercase tracking-[0.18em]">節號顯示</div>
+              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E867B] mb-2 uppercase tracking-[0.18em]">節號顯示</div>
               <div className="flex gap-1.5">
                 {(['show', 'fade', 'hide'] as const).map(v => (
                   <button
@@ -1132,8 +1132,8 @@ function App() {
                     aria-pressed={verseNumStyle === v}
                     className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] ${
                       verseNumStyle === v
-                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/12'
-                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
+                        ? 'border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/12'
+                        : 'border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#1A1815]'
                     }`}
                   >
                     {{ show: '顯示', fade: '淡化', hide: '隱藏' }[v]}
@@ -1142,7 +1142,7 @@ function App() {
               </div>
             </div>
             <div>
-              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E8780] mb-2 uppercase tracking-[0.18em]">行距</div>
+              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E867B] mb-2 uppercase tracking-[0.18em]">行距</div>
               <div className="flex gap-1.5">
                 {(['comfortable', 'loose'] as const).map(v => (
                   <button
@@ -1151,8 +1151,8 @@ function App() {
                     aria-pressed={lineSpacing === v}
                     className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] ${
                       lineSpacing === v
-                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/12'
-                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
+                        ? 'border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/12'
+                        : 'border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#1A1815]'
                     }`}
                   >
                     {{ comfortable: '舒適', loose: '寬鬆' }[v]}
@@ -1161,7 +1161,7 @@ function App() {
               </div>
             </div>
             <div>
-              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E8780] mb-2 uppercase tracking-[0.18em]">開啟時預設頁面</div>
+              <div className="text-[10px] font-semibold text-stone-400 dark:text-[#8E867B] mb-2 uppercase tracking-[0.18em]">開啟時預設頁面</div>
               <div className="flex gap-1.5">
                 {(['scripture', 'devotional'] as const).map(v => (
                   <button
@@ -1173,8 +1173,8 @@ function App() {
                     aria-pressed={defaultView === v}
                     className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] ${
                       defaultView === v
-                        ? 'border-[#4F7358] dark:border-[#7AAF87] text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/12'
-                        : 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
+                        ? 'border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/12'
+                        : 'border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#1A1815]'
                     }`}
                   >
                     {{ scripture: '經文', devotional: '靈修' }[v]}

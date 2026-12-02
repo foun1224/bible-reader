@@ -130,9 +130,9 @@ export default function ReadingReview({
         aria-label="閱讀回顧"
         aria-hidden={!isOpen}
         className={`fixed top-0 right-0 z-50 h-full overflow-y-auto
-          bg-stone-50 dark:bg-[#22242C]
-          border-l border-stone-200 dark:border-[#2E3240]
-          shadow-2xl
+          bg-paper dark:bg-[#26231F]
+          border-l border-stone-200 dark:border-[#312D28]
+          shadow-editorial dark:shadow-editorial-dark
           transition-transform duration-200 ease-out
           ${isOpen ? 'translate-x-0' : 'translate-x-full'}
         `}
@@ -143,17 +143,17 @@ export default function ReadingReview({
         }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-stone-200/80 dark:border-[#2E3240] sticky top-0 bg-stone-50/95 dark:bg-[#22242C]/95 backdrop-blur-sm z-10">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-stone-200/80 dark:border-[#312D28] sticky top-0 bg-stone-50/95 dark:bg-[#26231F]/95 backdrop-blur-sm z-10">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#817B75]">Reading Review</p>
-            <h2 className="text-base font-semibold text-stone-500 dark:text-[#E4DDD0]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6E675E] dark:text-[#8E867B]">Reading Review</p>
+            <h2 className="text-base font-semibold text-stone-500 dark:text-[#EAE4D8]">
               閱讀回顧
             </h2>
           </div>
           <button
             onClick={onClose}
             aria-label="關閉閱讀回顧"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors active:scale-[0.95]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#312D28] transition-colors active:scale-[0.95]"
           >
             <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
               <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
@@ -170,13 +170,13 @@ export default function ReadingReview({
             ].map(({ label, value, unit }) => (
               <div
                 key={label}
-                className="flex flex-col items-center rounded-xl border border-stone-200/70 dark:border-[#2E3240] p-3.5 bg-stone-100/70 dark:bg-[#1A1C23]"
+                className="flex flex-col items-center rounded-xl border border-stone-200/70 dark:border-[#312D28] p-3.5 bg-stone-100/70 dark:bg-[#1A1815]"
               >
                 <div className="flex items-baseline gap-1">
-                  <span className="text-2xl font-semibold text-stone-500 dark:text-[#E4DDD0] tabular-nums">{value}</span>
-                  <span className="text-xs text-stone-400 dark:text-[#817B75]">{unit}</span>
+                  <span className="text-2xl font-semibold text-stone-500 dark:text-[#EAE4D8] tabular-nums">{value}</span>
+                  <span className="text-xs text-stone-400 dark:text-[#8E867B]">{unit}</span>
                 </div>
-                <span className="text-[11px] text-stone-400 dark:text-[#A09890] mt-1">{label}</span>
+                <span className="text-[11px] text-stone-400 dark:text-[#B3ABA0] mt-1">{label}</span>
               </div>
             ))}
           </div>
@@ -184,17 +184,17 @@ export default function ReadingReview({
           {/* 2. Heatmap */}
           <div>
             <div className="flex items-center justify-between mb-2.5">
-              <h3 className="text-xs font-semibold text-stone-400 dark:text-[#A09890] tracking-wide">
+              <h3 className="text-xs font-semibold text-stone-400 dark:text-[#B3ABA0] tracking-wide">
                 {showFullHeatmap ? '過去 52 週閱讀足跡' : '最近 8 週閱讀足跡'}
               </h3>
               <button
                 onClick={() => setShowFullHeatmap(v => !v)}
-                className="text-xs text-stone-400 dark:text-[#817B75] hover:text-[#4F7358] dark:hover:text-[#7AAF87] transition-colors px-1.5 py-0.5 rounded"
+                className="text-xs text-stone-400 dark:text-[#8E867B] hover:text-[#3D6147] dark:hover:text-[#82B68F] transition-colors px-1.5 py-0.5 rounded"
               >
                 {showFullHeatmap ? '收合' : '展開全年'}
               </button>
             </div>
-            <div className="rounded-xl border border-stone-200/70 dark:border-[#2E3240] bg-stone-100/50 dark:bg-[#1A1C23] p-3 overflow-x-auto">
+            <div className="rounded-xl border border-stone-200/70 dark:border-[#312D28] bg-stone-100/50 dark:bg-[#1A1815] p-3 overflow-x-auto">
               <div className="flex gap-1">
                 {(showFullHeatmap ? weeks : weeks.slice(-8)).map((week, wi) => (
                   <div key={wi} className="flex flex-col gap-1">
@@ -203,8 +203,8 @@ export default function ReadingReview({
                         key={di}
                         className={`w-2.5 h-2.5 rounded-[2px] ${
                           active
-                            ? 'bg-[#4F7358] dark:bg-[#7AAF87]'
-                            : 'bg-stone-200/80 dark:bg-[#2A2D38]'
+                            ? 'bg-[#3D6147] dark:bg-[#82B68F]'
+                            : 'bg-stone-200/80 dark:bg-[#312D28]'
                         }`}
                       />
                     ))}
@@ -217,7 +217,7 @@ export default function ReadingReview({
           {/* 3. Book grid */}
           {ckjv && (
             <div>
-              <h3 className="text-xs font-semibold text-stone-400 dark:text-[#A09890] mb-2.5 tracking-wide">
+              <h3 className="text-xs font-semibold text-stone-400 dark:text-[#B3ABA0] mb-2.5 tracking-wide">
                 書卷足跡
               </h3>
               {[
@@ -225,7 +225,7 @@ export default function ReadingReview({
                 { label: '新約', books: ntBooks },
               ].map(({ label, books }) => (
                 <div key={label} className="mb-3.5 last:mb-0">
-                  <div className="text-[11px] text-stone-400 dark:text-[#817B75] mb-1.5">{label}</div>
+                  <div className="text-[11px] text-stone-400 dark:text-[#8E867B] mb-1.5">{label}</div>
                   <div className="flex flex-wrap gap-1.5">
                     {books.map(book => {
                       const status = getBookStatus(book.id as number, book.chapters.length)
@@ -235,10 +235,10 @@ export default function ReadingReview({
                           key={book.id}
                           className={`w-11 h-8 rounded-md text-[10px] flex items-center justify-center text-center leading-tight transition-colors
                             ${status === 'done'
-                              ? 'bg-[#4F7358] dark:bg-[#7AAF87] text-white dark:text-[#17191E] font-medium'
+                              ? 'bg-[#3D6147] dark:bg-[#82B68F] text-white dark:text-[#161513] font-medium'
                               : status === 'partial'
-                              ? 'border border-[#4F7358]/60 dark:border-[#7AAF87]/60 text-stone-500 dark:text-[#D4CEC4] bg-[#4F7358]/10 dark:bg-[#7AAF87]/10'
-                              : 'bg-stone-100 dark:bg-[#1A1C23] text-stone-400/80 dark:text-[#6B6460]'
+                              ? 'border border-[#3D6147]/60 dark:border-[#82B68F]/60 text-stone-500 dark:text-[#D6CFC4] bg-[#3D6147]/10 dark:bg-[#82B68F]/10'
+                              : 'bg-stone-100 dark:bg-[#1A1815] text-stone-400/80 dark:text-[#8E867B]'
                             }`}
                           title={book.name}
                         >
@@ -254,7 +254,7 @@ export default function ReadingReview({
 
           {/* 4. Reading Plan */}
           <div>
-            <h3 className="text-xs font-semibold text-stone-400 dark:text-[#A09890] mb-2.5 tracking-wide">
+            <h3 className="text-xs font-semibold text-stone-400 dark:text-[#B3ABA0] mb-2.5 tracking-wide">
               閱讀節奏
             </h3>
 
@@ -269,28 +269,28 @@ export default function ReadingReview({
                     <button
                       key={id}
                       onClick={() => handleSetPlan(id)}
-                      className="flex flex-col items-start px-3 py-2.5 rounded-xl border border-stone-200 dark:border-[#2E3240] bg-stone-100/50 dark:bg-[#1A1C23] hover:border-[#4F7358] dark:hover:border-[#7AAF87] transition-colors active:scale-[0.97] text-left"
+                      className="flex flex-col items-start px-3 py-2.5 rounded-xl border border-stone-200 dark:border-[#312D28] bg-stone-100/50 dark:bg-[#1A1815] hover:border-[#3D6147] dark:hover:border-[#82B68F] transition-colors active:scale-[0.97] text-left"
                     >
-                      <span className="text-xs font-medium text-stone-500 dark:text-[#E4DDD0]">{label}</span>
-                      <span className="text-[10px] text-stone-400 dark:text-[#817B75] mt-0.5">{sub}</span>
+                      <span className="text-xs font-medium text-stone-500 dark:text-[#EAE4D8]">{label}</span>
+                      <span className="text-[10px] text-stone-400 dark:text-[#8E867B] mt-0.5">{sub}</span>
                     </button>
                   ))}
                 </div>
                 {showCustom && (
                   <div className="flex items-center gap-2 pt-1">
-                    <label className="text-xs text-stone-400 dark:text-[#A09890]">每天</label>
+                    <label className="text-xs text-stone-400 dark:text-[#B3ABA0]">每天</label>
                     <input
                       type="number"
                       min={1}
                       max={50}
                       value={customInput}
                       onChange={e => setCustomInput(Math.max(1, parseInt(e.target.value) || 1))}
-                      className="w-16 h-9 px-2.5 text-xs rounded-lg border border-stone-200 dark:border-[#2E3240] bg-stone-50 dark:bg-[#17191E] text-stone-500 dark:text-[#E4DDD0]"
+                      className="w-16 h-9 px-2.5 text-xs rounded-lg border border-stone-200 dark:border-[#312D28] bg-stone-50 dark:bg-[#161513] text-stone-500 dark:text-[#EAE4D8]"
                     />
-                    <label className="text-xs text-stone-400 dark:text-[#A09890]">章</label>
+                    <label className="text-xs text-stone-400 dark:text-[#B3ABA0]">章</label>
                     <button
                       onClick={handleConfirmCustom}
-                      className="h-9 px-3.5 text-xs rounded-lg bg-[#4F7358] dark:bg-[#7AAF87] text-white dark:text-[#17191E] font-medium hover:opacity-90 transition-opacity active:scale-[0.97]"
+                      className="h-9 px-3.5 text-xs rounded-lg bg-[#3D6147] dark:bg-[#82B68F] text-white dark:text-[#161513] font-medium hover:opacity-90 transition-opacity active:scale-[0.97]"
                     >
                       套用
                     </button>
@@ -299,36 +299,36 @@ export default function ReadingReview({
                 {choosingPlan && readingPlan && (
                   <button
                     onClick={() => { setChoosingPlan(false); setShowCustom(false) }}
-                    className="text-xs text-stone-400 dark:text-[#817B75] hover:text-stone-500 dark:hover:text-[#A09890] transition-colors"
+                    className="text-xs text-stone-400 dark:text-[#8E867B] hover:text-stone-500 dark:hover:text-[#B3ABA0] transition-colors"
                   >
                     取消
                   </button>
                 )}
               </div>
             ) : (
-              <div className="rounded-xl border border-stone-200/80 dark:border-[#2E3240] bg-stone-100/50 dark:bg-[#1A1C23] p-4 space-y-2.5">
-                <div className="text-sm font-medium text-stone-500 dark:text-[#E4DDD0]">{planName}</div>
-                <div className="flex justify-between text-xs text-stone-400 dark:text-[#A09890]">
+              <div className="rounded-xl border border-stone-200/80 dark:border-[#312D28] bg-stone-100/50 dark:bg-[#1A1815] p-4 space-y-2.5">
+                <div className="text-sm font-medium text-stone-500 dark:text-[#EAE4D8]">{planName}</div>
+                <div className="flex justify-between text-xs text-stone-400 dark:text-[#B3ABA0]">
                   <span>每日參考：{planChaptersPerDay} 章</span>
                   <span>今日已讀：{todayCount} 章</span>
                 </div>
                 {/* Progress bar */}
-                <div className="relative h-1.5 rounded-full bg-stone-200 dark:bg-[#2E3240] overflow-hidden">
+                <div className="relative h-1.5 rounded-full bg-stone-200 dark:bg-[#312D28] overflow-hidden">
                   <div
-                    className="absolute inset-y-0 left-0 rounded-full bg-[#4F7358] dark:bg-[#7AAF87] transition-all duration-300"
+                    className="absolute inset-y-0 left-0 rounded-full bg-[#3D6147] dark:bg-[#82B68F] transition-all duration-300"
                     style={{ width: `${Math.min(100, (todayCount / planChaptersPerDay) * 100)}%` }}
                   />
                 </div>
                 <div className="flex items-center justify-between pt-1">
                   <button
                     onClick={() => { setChoosingPlan(true); setShowCustom(false) }}
-                    className="text-xs text-stone-400 dark:text-[#817B75] hover:text-[#4F7358] dark:hover:text-[#7AAF87] transition-colors"
+                    className="text-xs text-stone-400 dark:text-[#8E867B] hover:text-[#3D6147] dark:hover:text-[#82B68F] transition-colors"
                   >
                     調整節奏
                   </button>
                   <button
                     onClick={onClearPlan}
-                    className="text-xs text-stone-300 dark:text-[#6B6460] hover:text-stone-500 dark:hover:text-[#A09890] transition-colors"
+                    className="text-xs text-[#6E675E] dark:text-[#8E867B] hover:text-stone-500 dark:hover:text-[#B3ABA0] transition-colors"
                   >
                     暫停參考
                   </button>

@@ -7,7 +7,7 @@ export default function BottomNav({ mainView, onMainViewChange }: Props) {
   return (
     <nav
       aria-label="主要模式"
-      className="shrink-0 flex border-t border-stone-200/80 dark:border-[#2E3240] bg-stone-50/95 dark:bg-[#17191E]/95 backdrop-blur-sm"
+      className="shrink-0 flex border-t border-stone-200/80 dark:border-[#312D28] bg-stone-50/95 dark:bg-[#161513]/95 backdrop-blur-sm"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       {(['scripture', 'devotional'] as const).map(view => {
@@ -19,14 +19,14 @@ export default function BottomNav({ mainView, onMainViewChange }: Props) {
             aria-current={active ? 'page' : undefined}
             className={`relative flex-1 flex items-center justify-center gap-2 min-h-[48px] py-2.5 text-sm font-medium transition-colors active:scale-[0.98]
               ${active
-                ? 'text-[#4F7358] dark:text-[#7AAF87]'
-                : 'text-stone-400 dark:text-[#817B75] hover:text-stone-500 dark:hover:text-[#B8B0A4]'
+                ? 'text-[#3D6147] dark:text-[#82B68F]'
+                : 'text-stone-400 dark:text-[#8E867B] hover:text-stone-500 dark:hover:text-[#B3ABA0]'
               }`}
           >
             {active && (
               <span
                 aria-hidden="true"
-                className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] w-10 rounded-full bg-[#4F7358] dark:bg-[#7AAF87]"
+                className="absolute top-0 left-1/2 -translate-x-1/2 h-[2px] w-10 rounded-full bg-[#3D6147] dark:bg-[#82B68F]"
               />
             )}
             {view === 'scripture' ? (

@@ -5,26 +5,47 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"TASA Orbiter"', '"Noto Serif TC"', 'serif'],
+        sans: ['"Noto Sans TC"', '"TASA Orbiter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
       },
       colors: {
+        paper: {
+          DEFAULT: '#FDFBF7',
+          canvas: '#F7F4EE',
+          surface: '#EFECE4',
+        },
         stone: {
-          50:  '#F5F2EC',
-          100: '#E8E4DB',
-          200: '#D4CEC4',
-          300: '#A09890',
-          400: '#6B6460',
-          500: '#2A2725',
+          50:  '#F7F4EE',
+          100: '#EFECE4',
+          200: '#E2DCD2',
+          300: '#C9C0B3',
+          400: '#59534C',
+          500: '#262320',
+          600: '#3D3833',
+          700: '#262320',
+          800: '#1D1B18',
         },
         sage: {
-          DEFAULT: '#4F7358',
-          dark: '#7AAF87',
+          DEFAULT: '#3D6147',
+          hover: '#32523B',
+          soft: '#E7EFE8',
+          dark: '#82B68F',
+          'dark-hover': '#96C7A2',
+        },
+        ochre: {
+          DEFAULT: '#8C5A2B',
+          soft: '#F4E8D8',
+          dark: '#D6A16B',
         },
         celebration: {
-          DEFAULT: '#C17D3A',
-          dark: '#D4935C',
+          DEFAULT: '#8C5A2B',
+          dark: '#D6A16B',
         },
-        read: { DEFAULT: '#D8CEC2', dark: '#3A3026' },
+        read: { DEFAULT: '#D8CEC0', dark: '#3B342B' },
+      },
+      boxShadow: {
+        'editorial': '0 12px 32px -8px rgba(38, 35, 32, 0.12)',
+        'editorial-dark': '0 16px 36px -8px rgba(0, 0, 0, 0.45)',
       },
       keyframes: {
         'pop-in': {
@@ -45,7 +66,7 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         verseFocus: {
-          '0%': { backgroundColor: 'rgba(79, 115, 88, 0.22)' },
+          '0%': { backgroundColor: 'rgba(61, 97, 71, 0.18)' },
           '100%': { backgroundColor: 'transparent' },
         },
       },
@@ -58,7 +79,7 @@ export default {
         streakPulse: 'streakPulse 2s ease-in-out infinite',
         popoverIn: 'popoverIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards',
         sheetUp: 'sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards',
-        verseFocus: 'verseFocus 2s ease-out forwards',
+        verseFocus: 'verseFocus 1.8s ease-out forwards',
       },
     },
   },

@@ -94,11 +94,11 @@ export default function Sidebar({
   return (
     <>
       {/* Desktop sidebar */}
-      <aside aria-label="書卷目錄" className="hidden sm:flex w-72 shrink-0 flex-col border-r border-stone-200/80 dark:border-[#2E3240] bg-stone-100/80 dark:bg-[#1E2028] overflow-hidden">
-        <div className="shrink-0 border-b border-stone-200/80 dark:border-[#2E3240] px-4 py-3">
+      <aside aria-label="書卷目錄" className="hidden sm:flex w-72 shrink-0 flex-col border-r border-stone-200/80 dark:border-[#312D28] bg-stone-100/80 dark:bg-[#1E1C19] overflow-hidden">
+        <div className="shrink-0 border-b border-stone-200/80 dark:border-[#312D28] px-4 py-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400 dark:text-[#A09890]">你的人生</p>
-            <p className="text-[10px] italic text-stone-300 dark:text-[#6B6460]">Your Life</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400 dark:text-[#B3ABA0]">你的人生</p>
+            <p className="text-[10px] italic text-[#6E675E] dark:text-[#8E867B]">Your Life</p>
           </div>
         </div>
         {sidebarContent}
@@ -111,7 +111,7 @@ export default function Sidebar({
         aria-label="書卷目錄"
         aria-hidden={!isOpen}
         className={`sm:hidden fixed top-0 left-0 z-30 h-dvh w-[85vw] max-w-xs flex flex-col
-          border-r border-stone-200 dark:border-[#2E3240] bg-stone-100 dark:bg-[#1E2028] shadow-2xl
+          border-r border-stone-200 dark:border-[#312D28] bg-stone-100 dark:bg-[#1E1C19] shadow-2xl
           transition-transform duration-200 ease-out
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
         style={{
@@ -119,14 +119,14 @@ export default function Sidebar({
           paddingBottom: 'env(safe-area-inset-bottom)',
         }}
       >
-        <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200/80 dark:border-[#2E3240] shrink-0">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200/80 dark:border-[#312D28] shrink-0">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400 dark:text-[#A09890]">你的人生</p>
-            <p className="mt-0.5 text-base font-medium text-stone-500 dark:text-[#E4DDD0]">目錄</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400 dark:text-[#B3ABA0]">你的人生</p>
+            <p className="mt-0.5 text-base font-medium text-stone-500 dark:text-[#EAE4D8]">目錄</p>
           </div>
           <button
             onClick={onClose}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-400 dark:text-[#A09890] hover:bg-stone-200 dark:hover:bg-[#2E3240] transition-colors active:scale-[0.95]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-200 dark:hover:bg-[#312D28] transition-colors active:scale-[0.95]"
             aria-label="關閉目錄"
           >
             <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
@@ -250,7 +250,7 @@ function ScriptureContent({
       if (!q && category && category !== lastCategory) {
         lastCategory = category
         items.push(
-          <p key={`cat-${category}-${book.name}`} className="px-5 pt-3.5 pb-1 text-[10px] font-semibold tracking-[0.16em] text-stone-300 dark:text-[#6B6460] uppercase">
+          <p key={`cat-${category}-${book.name}`} className="px-5 pt-3.5 pb-1 text-[10px] font-semibold tracking-[0.16em] text-[#6E675E] dark:text-[#8E867B] uppercase">
             {category}
           </p>
         )
@@ -269,14 +269,14 @@ function ScriptureContent({
             aria-expanded={isExpanded}
             className={`relative w-full text-left pl-4 pr-3 py-2 text-sm rounded-lg transition-colors active:scale-[0.99]
               ${isActive
-                ? 'bg-stone-200/80 dark:bg-[#2A2D38] text-[#4F7358] dark:text-[#7AAF87] font-medium'
-                : 'text-stone-400 dark:text-[#B8B0A4] hover:bg-stone-200/60 dark:hover:bg-[#262934]'
+                ? 'bg-stone-200/80 dark:bg-[#312D28] text-[#3D6147] dark:text-[#82B68F] font-medium'
+                : 'text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-200/60 dark:hover:bg-[#26231F]'
               }`}
           >
             {isActive && (
               <span
                 aria-hidden="true"
-                className="absolute left-1.5 top-2 bottom-2 w-[2.5px] rounded-full bg-[#4F7358] dark:bg-[#7AAF87]"
+                className="absolute left-1.5 top-2 bottom-2 w-[2.5px] rounded-full bg-[#3D6147] dark:bg-[#82B68F]"
               />
             )}
             <span className="flex items-center justify-between gap-2">
@@ -285,7 +285,7 @@ function ScriptureContent({
                 <span className="truncate leading-5">{book.name}</span>
               </span>
               {completedCount > 0 && (
-                <span className="text-[10px] tabular-nums text-stone-300 dark:text-[#78726B] shrink-0">
+                <span className="text-[10px] tabular-nums text-[#6E675E] dark:text-[#8E867B] shrink-0">
                   {completedCount}/{book.chapters.length}
                 </span>
               )}
@@ -296,14 +296,14 @@ function ScriptureContent({
               {/* Context tiles — same weight, softer than chapter numbers */}
               <button
                 onClick={() => { onSelectBookBackground(book.name); onClose() }}
-                className="flex items-center justify-center w-9 h-9 rounded-md border border-[#4F7358]/25 bg-[#4F7358]/6 text-[10px] font-medium text-[#4F7358] transition-all active:scale-[0.95] hover:border-[#4F7358]/40 hover:bg-[#4F7358]/12 dark:border-[#7AAF87]/25 dark:bg-[#7AAF87]/8 dark:text-[#7AAF87] dark:hover:border-[#7AAF87]/40 dark:hover:bg-[#7AAF87]/15"
+                className="flex items-center justify-center w-9 h-9 rounded-md border border-[#3D6147]/25 bg-[#3D6147]/6 text-[10px] font-medium text-[#3D6147] transition-all active:scale-[0.95] hover:border-[#3D6147]/40 hover:bg-[#3D6147]/12 dark:border-[#82B68F]/25 dark:bg-[#82B68F]/8 dark:text-[#82B68F] dark:hover:border-[#82B68F]/40 dark:hover:bg-[#82B68F]/15"
               >
                 簡介
               </button>
               {BOOK_COURSES[book.name] && (
                 <button
                   onClick={() => { onSelectBookCourses(book.name); onClose() }}
-                  className="flex items-center justify-center w-9 h-9 rounded-md border border-[#4F7358]/25 bg-[#4F7358]/6 text-[10px] font-medium text-[#4F7358] transition-all active:scale-[0.95] hover:border-[#4F7358]/40 hover:bg-[#4F7358]/12 dark:border-[#7AAF87]/25 dark:bg-[#7AAF87]/8 dark:text-[#7AAF87] dark:hover:border-[#7AAF87]/40 dark:hover:bg-[#7AAF87]/15"
+                  className="flex items-center justify-center w-9 h-9 rounded-md border border-[#3D6147]/25 bg-[#3D6147]/6 text-[10px] font-medium text-[#3D6147] transition-all active:scale-[0.95] hover:border-[#3D6147]/40 hover:bg-[#3D6147]/12 dark:border-[#82B68F]/25 dark:bg-[#82B68F]/8 dark:text-[#82B68F] dark:hover:border-[#82B68F]/40 dark:hover:bg-[#82B68F]/15"
                 >
                   教材
                 </button>
@@ -318,10 +318,10 @@ function ScriptureContent({
                     aria-current={active ? 'true' : undefined}
                     className={`relative flex items-center justify-center w-9 h-9 rounded-md text-xs font-medium transition-all active:scale-[0.95]
                       ${active
-                        ? 'bg-sage text-white dark:bg-sage-dark dark:text-[#17191E] shadow-sm'
+                        ? 'bg-sage text-white dark:bg-sage-dark dark:text-[#161513] shadow-sm'
                         : completed
-                        ? 'bg-stone-200/70 dark:bg-[#252832] text-stone-400 dark:text-[#8A847C] hover:bg-stone-200 dark:hover:bg-[#323645]'
-                        : 'bg-stone-200/90 dark:bg-[#2A2D38] text-stone-500 dark:text-[#D4CEC4] hover:bg-stone-300/80 dark:hover:bg-[#343846]'
+                        ? 'bg-stone-200/70 dark:bg-[#26231F] text-stone-400 dark:text-[#8E867B] hover:bg-stone-200 dark:hover:bg-[#3B3630]'
+                        : 'bg-stone-200/90 dark:bg-[#312D28] text-stone-500 dark:text-[#D6CFC4] hover:bg-stone-300/80 dark:hover:bg-[#3B3630]'
                       }`}
                   >
                     {ch.number}
@@ -350,13 +350,13 @@ function ScriptureContent({
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="篩選書卷…"
             aria-label="篩選書卷"
-            className="w-full h-9 pl-3 pr-8 text-sm rounded-lg border border-stone-200 dark:border-[#2E3240] bg-stone-50 dark:bg-[#17191E] text-stone-500 dark:text-[#E4DDD0] placeholder-stone-300 dark:placeholder-[#6B6460] focus:outline-none focus:border-[#4F7358] dark:focus:border-[#7AAF87] transition-colors"
+            className="w-full h-9 pl-3 pr-8 text-sm rounded-lg border border-stone-200 dark:border-[#312D28] bg-stone-50 dark:bg-[#161513] text-stone-500 dark:text-[#EAE4D8] placeholder-[#6E675E]/70 dark:placeholder-[#8E867B] focus:outline-none focus:border-[#3D6147] dark:focus:border-[#82B68F] transition-colors"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
               aria-label="清除篩選"
-              className="absolute right-1 inline-flex h-7 w-7 items-center justify-center rounded-md text-stone-400 dark:text-[#817B75] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors"
+              className="absolute right-1 inline-flex h-7 w-7 items-center justify-center rounded-md text-stone-400 dark:text-[#8E867B] hover:bg-stone-100 dark:hover:bg-[#26231F] transition-colors"
             >
               ×
             </button>
@@ -368,15 +368,15 @@ function ScriptureContent({
       <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto pb-6">
         {/* 目前位置 */}
         {currentChapterLabel && !q && (
-          <div className="mx-3 mb-2 rounded-lg bg-stone-50/80 dark:bg-[#17191E]/70 border border-stone-200/70 dark:border-[#2E3240]/80 px-3 py-2">
-            <p className="text-[10px] font-semibold text-stone-300 dark:text-[#78726B] uppercase tracking-[0.16em]">目前停留</p>
-            <p className="mt-0.5 text-sm font-medium text-stone-500 dark:text-[#E4DDD0] truncate">{currentChapterLabel}</p>
+          <div className="mx-3 mb-2 rounded-lg bg-stone-50/80 dark:bg-[#161513]/70 border border-stone-200/70 dark:border-[#312D28]/80 px-3 py-2">
+            <p className="text-[10px] font-semibold text-[#6E675E] dark:text-[#8E867B] uppercase tracking-[0.16em]">目前停留</p>
+            <p className="mt-0.5 text-sm font-medium text-stone-500 dark:text-[#EAE4D8] truncate">{currentChapterLabel}</p>
           </div>
         )}
 
         {/* Empty search state */}
         {q && filteredOld.length === 0 && filteredNew.length === 0 && !jasherMatches && (
-          <p className="px-4 py-8 text-center text-xs text-stone-400 dark:text-[#817B75]">
+          <p className="px-4 py-8 text-center text-xs text-stone-400 dark:text-[#8E867B]">
             找不到符合「{searchQuery}」的書卷
           </p>
         )}
@@ -388,7 +388,7 @@ function ScriptureContent({
               <button
                 onClick={() => setOldExpanded(!oldExpanded)}
                 aria-expanded={oldExpanded}
-                className="w-full flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-stone-400 dark:text-[#817B75] hover:text-stone-500 dark:hover:text-[#A09890] tracking-[0.16em] transition-colors"
+                className="w-full flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-stone-400 dark:text-[#8E867B] hover:text-stone-500 dark:hover:text-[#B3ABA0] tracking-[0.16em] transition-colors"
               >
                 <span className="text-[10px]">{oldExpanded ? '▾' : '▸'}</span>舊約
               </button>
@@ -400,7 +400,7 @@ function ScriptureContent({
               <button
                 onClick={() => setNewExpanded(!newExpanded)}
                 aria-expanded={newExpanded}
-                className="w-full flex items-center gap-1.5 px-4 py-2 mt-1 text-xs font-semibold text-stone-400 dark:text-[#817B75] hover:text-stone-500 dark:hover:text-[#A09890] tracking-[0.16em] transition-colors"
+                className="w-full flex items-center gap-1.5 px-4 py-2 mt-1 text-xs font-semibold text-stone-400 dark:text-[#8E867B] hover:text-stone-500 dark:hover:text-[#B3ABA0] tracking-[0.16em] transition-colors"
               >
                 <span className="text-[10px]">{newExpanded ? '▾' : '▸'}</span>新約
               </button>
@@ -414,8 +414,8 @@ function ScriptureContent({
                 aria-expanded={showJasher}
                 className={`w-full flex items-center gap-1.5 px-4 py-2 text-xs font-semibold tracking-[0.16em] transition-colors
                   ${source === 'jasher'
-                    ? 'text-[#4F7358] dark:text-[#7AAF87]'
-                    : 'text-stone-400 dark:text-[#817B75] hover:text-stone-500 dark:hover:text-[#A09890]'
+                    ? 'text-[#3D6147] dark:text-[#82B68F]'
+                    : 'text-stone-400 dark:text-[#8E867B] hover:text-stone-500 dark:hover:text-[#B3ABA0]'
                   }`}
               >
                 <span className="text-[10px]">{showJasher ? '▾' : '▸'}</span>次經 · 雅煞珥書
@@ -432,10 +432,10 @@ function ScriptureContent({
                         aria-current={active ? 'true' : undefined}
                         className={`relative flex items-center justify-center w-9 h-9 rounded-md text-xs font-medium transition-all active:scale-[0.95]
                           ${active
-                            ? 'bg-sage text-white dark:bg-sage-dark dark:text-[#17191E] shadow-sm'
+                            ? 'bg-sage text-white dark:bg-sage-dark dark:text-[#161513] shadow-sm'
                             : completed
-                            ? 'bg-stone-200/70 dark:bg-[#252832] text-stone-400 dark:text-[#8A847C] hover:bg-stone-200 dark:hover:bg-[#323645]'
-                            : 'bg-stone-200/90 dark:bg-[#2A2D38] text-stone-500 dark:text-[#D4CEC4] hover:bg-stone-300/80 dark:hover:bg-[#343846]'
+                            ? 'bg-stone-200/70 dark:bg-[#26231F] text-stone-400 dark:text-[#8E867B] hover:bg-stone-200 dark:hover:bg-[#3B3630]'
+                            : 'bg-stone-200/90 dark:bg-[#312D28] text-stone-500 dark:text-[#D6CFC4] hover:bg-stone-300/80 dark:hover:bg-[#3B3630]'
                           }`}
                       >
                         {ch.number}
