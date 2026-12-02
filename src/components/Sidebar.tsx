@@ -296,14 +296,14 @@ function ScriptureContent({
               {/* Context tiles — same weight, softer than chapter numbers */}
               <button
                 onClick={() => { onSelectBookBackground(book.name); onClose() }}
-                className="flex items-center justify-center w-9 h-9 rounded-md border border-[#3D6147]/25 bg-[#3D6147]/6 text-[10px] font-medium text-[#3D6147] transition-all active:scale-[0.95] hover:border-[#3D6147]/40 hover:bg-[#3D6147]/12 dark:border-[#82B68F]/25 dark:bg-[#82B68F]/8 dark:text-[#82B68F] dark:hover:border-[#82B68F]/40 dark:hover:bg-[#82B68F]/15"
+                className="flex items-center justify-center w-9 h-9 rounded-md border border-[#3D6147]/25 bg-[#3D6147]/10 text-[10px] font-medium text-[#3D6147] transition-all active:scale-[0.95] hover:border-[#3D6147]/40 hover:bg-[#3D6147]/15 dark:border-[#82B68F]/25 dark:bg-[#82B68F]/10 dark:text-[#82B68F] dark:hover:border-[#82B68F]/40 dark:hover:bg-[#82B68F]/15"
               >
                 簡介
               </button>
               {BOOK_COURSES[book.name] && (
                 <button
                   onClick={() => { onSelectBookCourses(book.name); onClose() }}
-                  className="flex items-center justify-center w-9 h-9 rounded-md border border-[#3D6147]/25 bg-[#3D6147]/6 text-[10px] font-medium text-[#3D6147] transition-all active:scale-[0.95] hover:border-[#3D6147]/40 hover:bg-[#3D6147]/12 dark:border-[#82B68F]/25 dark:bg-[#82B68F]/8 dark:text-[#82B68F] dark:hover:border-[#82B68F]/40 dark:hover:bg-[#82B68F]/15"
+                  className="flex items-center justify-center w-9 h-9 rounded-md border border-[#3D6147]/25 bg-[#3D6147]/10 text-[10px] font-medium text-[#3D6147] transition-all active:scale-[0.95] hover:border-[#3D6147]/40 hover:bg-[#3D6147]/15 dark:border-[#82B68F]/25 dark:bg-[#82B68F]/10 dark:text-[#82B68F] dark:hover:border-[#82B68F]/40 dark:hover:bg-[#82B68F]/15"
                 >
                   教材
                 </button>
