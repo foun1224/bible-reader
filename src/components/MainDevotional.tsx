@@ -36,17 +36,17 @@ interface DevotionalHighlight {
 }
 
 const DEV_COLOR_BG: Record<DevHighlightColor, string> = {
-  important: 'bg-amber-200/70 dark:bg-amber-300/25',
-  comfort:   'bg-green-200/70 dark:bg-green-400/25',
-  question:  'bg-blue-200/70 dark:bg-blue-400/25',
-  prayer:    'bg-red-200/70 dark:bg-red-400/25',
+  important: 'bg-[#F3E5C3] dark:bg-[#3B311E]',
+  comfort:   'bg-[#DCEAD9] dark:bg-[#223326]',
+  question:  'bg-[#DCE7F0] dark:bg-[#202F3B]',
+  prayer:    'bg-[#F2DFE0] dark:bg-[#3A2629]',
 }
 
 const DEV_COLOR_DOT: Record<DevHighlightColor, string> = {
-  important: 'bg-amber-300',
-  comfort:   'bg-green-400',
-  question:  'bg-blue-400',
-  prayer:    'bg-red-400',
+  important: 'bg-[#DFBE72] dark:bg-[#D8A955]',
+  comfort:   'bg-[#84B390] dark:bg-[#82B68F]',
+  question:  'bg-[#84AAC8] dark:bg-[#82B3D6]',
+  prayer:    'bg-[#CE9298] dark:bg-[#D88D96]',
 }
 
 const DEV_COLOR_LABEL: Record<DevHighlightColor, string> = {
@@ -173,11 +173,11 @@ function parseRelatedVerseText(raw: string, books: Book[] = []): ParsedVersePart
 function SuppLink({ item, tag }: { item: { title: string; excerpt: string; url?: string }; tag: string }) {
   const inner = (
     <div className="flex gap-2 items-start">
-      <span className="shrink-0 mt-0.5 text-[10px] font-semibold tracking-wide text-stone-300 dark:text-[#6B6460] uppercase pt-0.5">{tag}</span>
+      <span className="shrink-0 mt-0.5 text-[10px] font-semibold tracking-wide text-[#6E675E] dark:text-[#8E867B] uppercase pt-0.5">{tag}</span>
       <div>
-        <span className="text-sm text-stone-500 dark:text-[#A09890]">{item.title}</span>
+        <span className="text-sm text-stone-500 dark:text-[#B3ABA0]">{item.title}</span>
         {item.excerpt && (
-          <p className="text-xs leading-6 text-stone-400 dark:text-[#6B6460] line-clamp-2">{item.excerpt}</p>
+          <p className="text-xs leading-6 text-stone-400 dark:text-[#8E867B] line-clamp-2">{item.excerpt}</p>
         )}
       </div>
     </div>
@@ -193,9 +193,9 @@ function Section({ title, children, muted = false }: {
   muted?: boolean
 }) {
   return (
-    <section className="border-t border-stone-200/70 dark:border-[#2E3240] pt-5">
-      <h3 className="mb-3 text-xs font-semibold tracking-[0.18em] text-stone-400 dark:text-[#A09890] uppercase">{title}</h3>
-      <div className={muted ? 'text-stone-500 dark:text-[#A09890]' : 'text-stone-600 dark:text-[#D4CEC4]'}>
+    <section className="border-t border-stone-200/70 dark:border-[#312D28] pt-5">
+      <h3 className="mb-3 text-xs font-semibold tracking-[0.18em] text-stone-400 dark:text-[#B3ABA0] uppercase">{title}</h3>
+      <div className={muted ? 'text-stone-500 dark:text-[#B3ABA0]' : 'text-stone-600 dark:text-[#D6CFC4]'}>
         {children}
       </div>
     </section>
@@ -246,10 +246,10 @@ function DevotionalReflection({ mmdd }: { mmdd: string }) {
         onKeyDown={e => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); save() } }}
         placeholder="記錄今天的感動、領受、或禱告…"
         rows={4}
-        className="w-full resize-y rounded-xl border border-stone-200/70 dark:border-[#2E3240]/80 bg-stone-100/45 dark:bg-[#1E2028]/55 px-4 py-3.5 text-sm leading-7 text-stone-500 dark:text-[#E4DDD0] placeholder:text-stone-300 dark:placeholder:text-[#6B6460] focus:outline-none focus:bg-stone-50 dark:focus:bg-[#17191E] focus:border-[#4F7358]/60 dark:focus:border-[#7AAF87]/60 transition-colors"
+        className="w-full resize-y rounded-xl border border-stone-200/70 dark:border-[#312D28]/80 bg-stone-100/45 dark:bg-[#1E1C19]/55 px-4 py-3.5 text-sm leading-7 text-stone-500 dark:text-[#EAE4D8] placeholder:text-[#6E675E] dark:placeholder:text-[#8E867B] focus:outline-none focus:bg-stone-50 dark:focus:bg-[#161513] focus:border-[#3D6147]/60 dark:focus:border-[#82B68F]/60 transition-colors"
       />
       <div className="mt-2.5 flex items-center justify-between gap-3">
-        <span className="hidden sm:inline text-[11px] text-stone-300 dark:text-[#6B6460]">
+        <span className="hidden sm:inline text-[11px] text-[#6E675E] dark:text-[#8E867B]">
           ⌘ / Ctrl + Enter 儲存
         </span>
         <button
@@ -257,10 +257,10 @@ function DevotionalReflection({ mmdd }: { mmdd: string }) {
           disabled={!isDirty && !saved}
           className={`ml-auto rounded-lg px-3.5 py-1.5 min-h-[36px] text-xs font-medium transition-all active:scale-[0.97] ${
             saved
-              ? 'text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/10'
+              ? 'text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/10'
               : isDirty
-              ? 'border border-[#4F7358]/50 dark:border-[#7AAF87]/50 text-[#4F7358] dark:text-[#7AAF87] hover:bg-[#4F7358]/10 dark:hover:bg-[#7AAF87]/10'
-              : 'text-stone-300 dark:text-[#6B6460] cursor-default'
+              ? 'border border-[#3D6147]/50 dark:border-[#82B68F]/50 text-[#3D6147] dark:text-[#82B68F] hover:bg-[#3D6147]/10 dark:hover:bg-[#82B68F]/10'
+              : 'text-[#6E675E] dark:text-[#8E867B] cursor-default'
           }`}
         >
           {saved ? '✓ 已儲存' : '儲存筆記'}
@@ -371,25 +371,25 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
           <div className="mb-8 flex items-center justify-between gap-3">
             <button
               onClick={() => setMmdd(shiftMMDD(mmdd, -1))}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors active:scale-[0.95]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#26231F] transition-colors active:scale-[0.95]"
               aria-label="前一天"
             >
               ←
             </button>
             <div className="flex flex-col items-center text-center">
-              <p className="text-[10px] font-semibold tracking-[0.22em] text-stone-300 dark:text-[#78726B] uppercase">每日靈修</p>
+              <p className="text-[11px] font-semibold tracking-[0.2em] text-ochre dark:text-ochre-dark uppercase">每日靈修</p>
               <div className="mt-1 flex items-center justify-center gap-2">
-                <p className="text-sm font-medium text-stone-500 dark:text-[#E4DDD0] tabular-nums">
+                <p className="text-sm font-medium text-stone-500 dark:text-[#EAE4D8] tabular-nums">
                   {parseInt(mmdd.slice(0, 2), 10)} 月 {parseInt(mmdd.slice(2, 4), 10)} 日
                 </p>
                 {mmdd === todayKey ? (
-                  <span className="rounded-full bg-[#4F7358]/10 px-2 py-0.5 text-[10px] font-medium text-[#4F7358] dark:bg-[#7AAF87]/12 dark:text-[#7AAF87]">
+                  <span className="rounded-full bg-[#E7EFE8] px-2.5 py-0.5 text-[11px] font-medium text-[#3D6147] dark:bg-[#82B68F]/14 dark:text-[#82B68F]">
                     今天
                   </span>
                 ) : (
                   <button
                     onClick={() => setMmdd(todayKey)}
-                    className="rounded-full border border-[#4F7358]/30 dark:border-[#7AAF87]/35 px-2.5 py-0.5 text-[10px] font-medium text-[#4F7358] dark:text-[#7AAF87] hover:bg-[#4F7358]/10 dark:hover:bg-[#7AAF87]/10 transition-colors active:scale-[0.96]"
+                    className="rounded-full border border-[#3D6147]/30 dark:border-[#82B68F]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#3D6147] dark:text-[#82B68F] hover:bg-[#E7EFE8] dark:hover:bg-[#82B68F]/12 transition-colors active:scale-[0.96]"
                   >
                     回到今天
                   </button>
@@ -398,7 +398,7 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
             </div>
             <button
               onClick={() => setMmdd(shiftMMDD(mmdd, 1))}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#22242C] transition-colors active:scale-[0.95]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#26231F] transition-colors active:scale-[0.95]"
               aria-label="後一天"
             >
               →
@@ -406,34 +406,34 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
           </div>
 
           {loading && (
-            <div className="flex h-40 items-center justify-center text-sm text-stone-400 dark:text-[#817B75]">
-              <div className="mr-3 h-4 w-4 animate-spin rounded-full border-2 border-stone-200 border-t-[#4F7358] dark:border-[#2E3240] dark:border-t-[#7AAF87]" />
+            <div className="flex h-40 items-center justify-center text-sm text-stone-400 dark:text-[#8E867B]">
+              <div className="mr-3 h-4 w-4 animate-spin rounded-full border-2 border-stone-200 border-t-[#3D6147] dark:border-[#312D28] dark:border-t-[#82B68F]" />
               載入靈修內容…
             </div>
           )}
 
           {error && (
-            <p className="py-16 text-center text-sm text-stone-400 dark:text-[#817B75]">無法載入靈修資料</p>
+            <p className="py-16 text-center text-sm text-stone-400 dark:text-[#8E867B]">無法載入靈修資料</p>
           )}
 
           {plan && !day && (
-            <p className="py-16 text-center text-sm text-stone-400 dark:text-[#817B75]">此日期暫無資料</p>
+            <p className="py-16 text-center text-sm text-stone-400 dark:text-[#8E867B]">此日期暫無資料</p>
           )}
 
           {day && (
             <article key={mmdd} className="space-y-8">
               <header className="space-y-4">
-                <p className="text-xs font-medium tracking-[0.18em] text-[#4F7358] dark:text-[#7AAF87]">{day.title}</p>
+                <p className="text-xs font-medium tracking-[0.16em] text-ochre dark:text-ochre-dark">{day.title}</p>
                 <div>
-                  <h1 className="text-2xl font-medium leading-tight text-stone-500 dark:text-[#E4DDD0] sm:text-[1.75rem]">{day.ref}</h1>
+                  <h1 className="font-serif text-[1.65rem] font-medium leading-snug text-stone-500 dark:text-[#EAE4D8] sm:text-[1.85rem]">{day.ref}</h1>
                   {day.verseText && (
-                    <div className="mt-4 border-l-2 border-[#4F7358]/50 dark:border-[#7AAF87]/50 pl-4 space-y-1">
+                    <div className="mt-4 rounded-2xl border border-stone-200/80 dark:border-[#312D28] border-l-[3px] border-l-[#3D6147] dark:border-l-[#82B68F] bg-paper dark:bg-[#26231F] px-5 py-4 space-y-1">
                       {parseVerseText(day.verseText, ckjv?.books ?? []).map(({ num, text, book }, i) => {
                         if (book) {
                           return (
                             <h2
                               key={`${book}-${i}`}
-                              className="pb-1 pt-5 text-sm font-semibold tracking-[0.08em] text-[#4F7358] first:pt-1 dark:text-[#8FC79D]"
+                              className="pb-1 pt-5 text-sm font-semibold tracking-[0.08em] text-[#3D6147] first:pt-1 dark:text-[#96C7A2]"
                             >
                               {book}
                             </h2>
@@ -453,14 +453,14 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                             onPointerUp={cancelLongPress}
                             onPointerCancel={cancelLongPress}
                             onPointerLeave={cancelLongPress}
-                            className={`${fontSize} text-stone-500 dark:text-[#E4DDD0] select-none cursor-default rounded-md px-1.5 -mx-1.5 transition-colors hover:bg-stone-100/70 dark:hover:bg-[#22242C]/45 ${hl ? DEV_COLOR_BG[hl] : ''}`}
-                            style={{ lineHeight: lineSpacing === 'loose' ? '2.4' : '1.9' }}
+                            className={`font-serif ${fontSize} text-stone-500 dark:text-[#EAE4D8] select-none cursor-default rounded-md px-1.5 -mx-1.5 transition-colors hover:bg-stone-100/70 dark:hover:bg-[#1E1C19]/60 ${hl ? DEV_COLOR_BG[hl] : ''}`}
+                            style={{ letterSpacing: '0.015em', lineHeight: lineSpacing === 'loose' ? '2.4' : '1.95' }}
                           >
                             {num && (
                               <sup
-                                className={`text-[#4F7358] dark:text-[#7AAF87] select-none mr-1 transition-opacity duration-150 tabular-nums ${
+                                className={`font-sans text-[#3D6147] dark:text-[#82B68F] select-none mr-1 transition-opacity duration-150 tabular-nums ${
                                   verseNumStyle === 'hide' ? 'opacity-0'
-                                  : verseNumStyle === 'fade' ? 'opacity-20'
+                                  : verseNumStyle === 'fade' ? 'opacity-25'
                                   : 'opacity-55'
                                 }`}
                                 style={{ fontSize: '0.58em', fontWeight: 500 }}
@@ -479,7 +479,7 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                   {ckjv && (
                     <button
                       onClick={handleNavigate}
-                      className="inline-flex items-center min-h-[38px] rounded-lg border border-[#4F7358]/60 bg-[#4F7358]/[0.06] px-3.5 py-2 text-xs font-medium text-[#4F7358] transition-all active:scale-[0.97] hover:bg-[#4F7358]/12 dark:border-[#7AAF87]/50 dark:bg-[#7AAF87]/[0.08] dark:text-[#7AAF87] dark:hover:bg-[#7AAF87]/15"
+                      className="inline-flex items-center min-h-[40px] rounded-full bg-[#3D6147] px-5 py-2 text-xs font-medium text-paper transition-all active:scale-[0.97] hover:bg-[#32523B] dark:bg-[#82B68F] dark:text-[#141D16] dark:hover:bg-[#96C7A2]"
                     >
                       閱讀原文 →
                     </button>
@@ -488,7 +488,7 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                     href={`https://letsfollowjesus.org/main/daily/${mmdd}.html`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center min-h-[38px] rounded-lg border border-stone-200 px-3.5 py-2 text-xs text-stone-400 transition-all active:scale-[0.97] hover:bg-stone-100 dark:border-[#2E3240] dark:text-[#A09890] dark:hover:bg-[#22242C]"
+                    className="inline-flex items-center min-h-[40px] rounded-full border border-stone-200 px-4 py-2 text-xs text-stone-400 transition-all active:scale-[0.97] hover:bg-stone-100 dark:border-[#312D28] dark:text-[#B3ABA0] dark:hover:bg-[#26231F]"
                   >
                     完整靈修 ↗
                   </a>
@@ -497,16 +497,16 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
 
               {day.relatedVerse && (
                 <Section title="相關經文" muted>
-                  <div className="border-l border-stone-200 dark:border-[#2E3240] pl-4 space-y-1">
+                  <div className="border-l border-stone-200 dark:border-[#312D28] pl-4 space-y-1">
                     {parseRelatedVerseText(day.relatedVerse, ckjv?.books ?? []).map(({ num, text, book, reference }, i) => book ? (
-                      <h3 key={`${book}-${i}`} className="pb-1 pt-4 text-xs font-semibold tracking-[0.08em] text-[#4F7358] first:pt-0 dark:text-[#8FC79D]">
-                        {book}<span className="ml-1.5 font-normal tracking-normal text-stone-400 dark:text-[#817B75]">{reference}</span>
+                      <h3 key={`${book}-${i}`} className="pb-1 pt-4 text-xs font-semibold tracking-[0.08em] text-[#3D6147] first:pt-0 dark:text-[#96C7A2]">
+                        {book}<span className="ml-1.5 font-normal tracking-normal text-stone-400 dark:text-[#8E867B]">{reference}</span>
                       </h3>
                     ) : (
-                      <p key={`${num}-${i}`} className="text-sm leading-7 text-stone-500 dark:text-[#A09890]">
+                      <p key={`${num}-${i}`} className="font-serif text-[15px] leading-[1.85] text-stone-500 dark:text-[#B3ABA0]">
                         {num && (
                           <sup
-                            className={`text-[#4F7358] dark:text-[#7AAF87] select-none mr-0.5 transition-opacity duration-150 ${
+                            className={`font-sans text-[#3D6147] dark:text-[#82B68F] select-none mr-0.5 transition-opacity duration-150 tabular-nums ${
                               verseNumStyle === 'hide' ? 'opacity-0'
                               : verseNumStyle === 'fade' ? 'opacity-20'
                               : 'opacity-60'
@@ -527,8 +527,8 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                 <Section title="觀察默想">
                   <ol className="space-y-3">
                     {day.meditation.map((q, i) => (
-                      <li key={i} className="flex gap-3 text-sm leading-7 sm:text-base">
-                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#4F7358]/10 text-xs font-semibold text-[#4F7358] dark:bg-[#7AAF87]/10 dark:text-[#7AAF87]">{i + 1}</span>
+                      <li key={i} className="flex gap-3 font-serif text-[15px] leading-[1.85] sm:text-base">
+                        <span className="font-sans mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E7EFE8] text-xs font-semibold tabular-nums text-[#3D6147] dark:bg-[#82B68F]/14 dark:text-[#82B68F]">{i + 1}</span>
                         <span>{q}</span>
                       </li>
                     ))}
@@ -540,8 +540,8 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                 <Section title="靈修回應">
                   <ol className="space-y-3">
                     {day.responses.map((q, i) => (
-                      <li key={i} className="flex gap-3 text-sm leading-7 sm:text-base">
-                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#4F7358]/10 text-xs font-semibold text-[#4F7358] dark:bg-[#7AAF87]/10 dark:text-[#7AAF87]">{i + 1}</span>
+                      <li key={i} className="flex gap-3 font-serif text-[15px] leading-[1.85] sm:text-base">
+                        <span className="font-sans mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F4E8D8] text-xs font-semibold tabular-nums text-ochre dark:bg-[#D6A16B]/14 dark:text-ochre-dark">{i + 1}</span>
                         <span>{q}</span>
                       </li>
                     ))}
@@ -559,12 +559,12 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                           src={src}
                           alt="經文亮光插圖"
                           loading="lazy"
-                          className="max-h-72 w-auto max-w-full rounded-lg border border-stone-200 bg-white p-1 dark:border-[#2E3240]"
+                          className="max-h-72 w-auto max-w-full rounded-xl border border-stone-200 bg-paper p-1 dark:border-[#312D28] dark:bg-[#26231F]"
                         />
                       ))}
                     </div>
                   )}
-                  <div className="space-y-3 text-sm leading-7 sm:text-base">
+                  <div className="space-y-3 font-serif text-[15px] leading-[1.9] sm:text-base">
                     {day.hints.map((p, i) => <p key={i}>{p}</p>)}
                   </div>
                 </Section>
@@ -572,7 +572,7 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
 
               {day.prayer && (
                 <Section title="禱告文">
-                  <p className="rounded-md bg-[#4F7358]/10 px-4 py-5 text-base italic leading-8 text-stone-600 dark:bg-[#7AAF87]/8 dark:text-[#D4CEC4]">
+                  <p className="rounded-2xl border border-stone-200 dark:border-[#312D28] bg-stone-100/80 dark:bg-[#1E1C19] px-5 py-5 font-serif text-base leading-[1.9] text-stone-500 dark:text-[#EAE4D8]">
                     {day.prayer}
                   </p>
                 </Section>
@@ -580,11 +580,11 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
 
               {day.hymn && (
                 <Section title="詩歌欣賞" muted>
-                  <p className="text-sm leading-7 text-stone-500 dark:text-[#A09890]">
+                  <p className="text-sm leading-7 text-stone-500 dark:text-[#B3ABA0]">
                     {day.hymn.title}
                   </p>
                   {day.hymn.description && (
-                    <p className="mt-1 text-sm leading-7 text-stone-400 dark:text-[#6B6460]">
+                    <p className="mt-1 text-sm leading-7 text-stone-400 dark:text-[#8E867B]">
                       {day.hymn.description}
                     </p>
                   )}
@@ -614,13 +614,13 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                       <div key={h.verseRef} className="flex items-start gap-2">
                         <span className={`mt-1.5 shrink-0 w-2.5 h-2.5 rounded-full ${DEV_COLOR_DOT[h.color]}`} />
                         <div className="flex-1 min-w-0">
-                          <p className="text-[11px] text-stone-400 dark:text-[#6B6460] mb-0.5">{h.verseRef} 節・{DEV_COLOR_LABEL[h.color]}</p>
-                          <p className="text-sm leading-6 text-stone-600 dark:text-[#D4CEC4] line-clamp-2">{h.verseText}</p>
+                          <p className="text-[11px] text-stone-400 dark:text-[#8E867B] mb-0.5">{h.verseRef} 節・{DEV_COLOR_LABEL[h.color]}</p>
+                          <p className="text-sm leading-6 text-stone-600 dark:text-[#D6CFC4] line-clamp-2">{h.verseText}</p>
                         </div>
                         <button
                           onClick={() => removeHighlight(h.verseRef)}
                           aria-label="移除劃線"
-                          className="shrink-0 mt-1 text-stone-300 dark:text-[#6B6460] hover:text-stone-500 dark:hover:text-[#A09890] transition-colors text-xs leading-none"
+                          className="shrink-0 mt-1 text-[#6E675E] dark:text-[#8E867B] hover:text-stone-500 dark:hover:text-[#B3ABA0] transition-colors text-xs leading-none"
                         >
                           ✕
                         </button>
@@ -637,7 +637,7 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                   href="https://letsfollowjesus.org"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[11px] text-stone-300 transition-colors hover:text-stone-400 dark:text-[#6B6460] dark:hover:text-[#A09890]"
+                  className="text-[11px] text-[#6E675E] transition-colors hover:text-stone-400 dark:text-[#8E867B] dark:hover:text-[#B3ABA0]"
                 >
                   內容來源：跟隨耶穌 letsfollowjesus.org
                 </a>
@@ -657,16 +657,16 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
           aria-label="標記靈修經文"
         >
           <div
-            className="fixed bottom-0 left-0 right-0 rounded-t-2xl bg-stone-50 dark:bg-[#22242C] border-t border-stone-200 dark:border-[#2E3240] px-6 pt-2.5 shadow-2xl animate-sheetUp"
+            className="fixed bottom-0 left-0 right-0 rounded-t-2xl bg-stone-50 dark:bg-[#26231F] border-t border-stone-200 dark:border-[#312D28] px-6 pt-2.5 shadow-2xl animate-sheetUp"
             style={{ paddingBottom: 'calc(1.75rem + env(safe-area-inset-bottom))' }}
             onPointerDown={e => e.stopPropagation()}
           >
             <div className="mx-auto max-w-md">
               <div className="flex justify-center pb-3" aria-hidden="true">
-                <div className="h-1 w-9 rounded-full bg-stone-200 dark:bg-[#3A3F50]" />
+                <div className="h-1 w-9 rounded-full bg-stone-200 dark:bg-[#474139]" />
               </div>
-              <p className="mb-1 text-[10px] font-semibold tracking-[0.2em] text-stone-300 dark:text-[#78726B] uppercase text-center">標記經文</p>
-              <p className="mb-5 text-xs text-stone-500 dark:text-[#A09890] text-center line-clamp-2 leading-relaxed">{picker.text}</p>
+              <p className="mb-1 text-[10px] font-semibold tracking-[0.2em] text-[#6E675E] dark:text-[#8E867B] uppercase text-center">標記經文</p>
+              <p className="mb-5 text-xs text-stone-500 dark:text-[#B3ABA0] text-center line-clamp-2 leading-relaxed">{picker.text}</p>
               <div className="flex justify-center gap-6">
                 {HL_COLORS.map(color => (
                   <button
@@ -675,7 +675,7 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                     className="flex flex-col items-center gap-2 group active:scale-[0.95] transition-transform"
                   >
                     <span className={`w-10 h-10 rounded-full ${DEV_COLOR_DOT[color]} group-hover:scale-105 transition-transform`} />
-                    <span className="text-xs text-stone-500 dark:text-[#A09890]">{DEV_COLOR_LABEL[color]}</span>
+                    <span className="text-xs text-stone-500 dark:text-[#B3ABA0]">{DEV_COLOR_LABEL[color]}</span>
                   </button>
                 ))}
               </div>

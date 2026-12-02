@@ -43,22 +43,22 @@ export default function CompletionBanner({ chapterLabel, bookName, hasNext, onCo
   return (
     <div className="fixed bottom-0 left-0 right-0 z-[80] sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-sm pointer-events-none px-0 sm:px-0">
       <div
-        className={`pointer-events-auto mx-3 mb-3 sm:mx-0 sm:mb-0 rounded-2xl shadow-2xl border border-stone-200 dark:border-[#2E3240] bg-stone-50 dark:bg-[#22242C] overflow-hidden transition-all duration-500 ${expanded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+        className={`pointer-events-auto mx-3 mb-3 sm:mx-0 sm:mb-0 rounded-2xl shadow-2xl border border-stone-200 dark:border-[#312D28] bg-stone-50 dark:bg-[#26231F] overflow-hidden transition-all duration-500 ${expanded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
       >
         {/* Top row */}
         <div className="flex items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2.5">
             <span className="text-lg">{bookName ? '🎉' : '✅'}</span>
             <div>
-              <p className="text-sm font-medium text-stone-600 dark:text-[#E4DDD0]">
+              <p className="text-sm font-medium text-stone-600 dark:text-[#EAE4D8]">
                 {bookName ? `${bookName} 讀完了！` : '已記錄'}
               </p>
-              <p className="text-[11px] text-stone-300 dark:text-[#6B6460]">{chapterLabel}</p>
+              <p className="text-[11px] text-[#6E675E] dark:text-[#8E867B]">{chapterLabel}</p>
             </div>
           </div>
           <button
             onClick={dismiss}
-            className="p-1.5 rounded-full text-stone-300 dark:text-[#6B6460] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors"
+            className="p-1.5 rounded-full text-[#6E675E] dark:text-[#8E867B] hover:bg-stone-100 dark:hover:bg-[#312D28] transition-colors"
           >
             <svg width="12" height="12" viewBox="0 0 18 18" fill="none">
               <path d="M2 2l14 14M16 2L2 16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
@@ -67,9 +67,9 @@ export default function CompletionBanner({ chapterLabel, bookName, hasNext, onCo
         </div>
 
         {/* Closing verse */}
-        <div className="px-4 pb-3 border-t border-stone-100 dark:border-[#2E3240] pt-3">
-          <p className="text-xs text-stone-400 dark:text-[#A09890] leading-relaxed italic">「{closingVerse.text}」</p>
-          <p className="text-[10px] text-stone-300 dark:text-[#6B6460] mt-0.5">— {closingVerse.ref}</p>
+        <div className="px-4 pb-3 border-t border-stone-100 dark:border-[#312D28] pt-3">
+          <p className="text-xs text-stone-400 dark:text-[#B3ABA0] leading-relaxed italic">「{closingVerse.text}」</p>
+          <p className="text-[10px] text-[#6E675E] dark:text-[#8E867B] mt-0.5">— {closingVerse.ref}</p>
         </div>
 
         {/* Actions */}
@@ -77,7 +77,7 @@ export default function CompletionBanner({ chapterLabel, bookName, hasNext, onCo
           <div className="px-4 pb-4">
             <button
               onClick={() => { dismiss(); onContinue() }}
-              className="w-full py-2 rounded-lg text-sm font-medium bg-sage dark:bg-sage-dark text-white dark:text-[#17191E] hover:opacity-90 transition-opacity"
+              className="w-full py-2 rounded-lg text-sm font-medium bg-sage dark:bg-sage-dark text-white dark:text-[#161513] hover:opacity-90 transition-opacity"
             >
               繼續下一章 →
             </button>

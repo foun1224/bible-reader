@@ -108,13 +108,13 @@ export default function SearchModal({ isOpen, onClose, ckjv, onJumpTo }: Props) 
       aria-label="搜尋經文"
     >
       <div
-        className="w-full max-w-xl bg-stone-50 dark:bg-[#22242C] rounded-2xl shadow-2xl border border-stone-200 dark:border-[#2E3240] flex flex-col overflow-hidden animate-popoverIn"
+        className="w-full max-w-xl bg-paper dark:bg-[#26231F] rounded-2xl shadow-editorial dark:shadow-editorial-dark border border-stone-200 dark:border-[#312D28] flex flex-col overflow-hidden animate-popoverIn"
         style={{ maxHeight: '72vh' }}
         onClick={e => e.stopPropagation()}
       >
         {/* Input */}
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-stone-200 dark:border-[#2E3240] shrink-0">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="text-stone-400 dark:text-[#A09890] shrink-0" aria-hidden="true">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-stone-200 dark:border-[#312D28] shrink-0">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="text-stone-400 dark:text-[#B3ABA0] shrink-0" aria-hidden="true">
             <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.5"/>
             <path d="M13 13l3.5 3.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
           </svg>
@@ -123,18 +123,18 @@ export default function SearchModal({ isOpen, onClose, ckjv, onJumpTo }: Props) 
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="輸入關鍵字搜尋經文…"
-            className="flex-1 text-sm bg-transparent text-stone-500 dark:text-[#E4DDD0] placeholder-stone-300 dark:placeholder-[#817B75] outline-none"
+            className="flex-1 text-sm bg-transparent text-stone-500 dark:text-[#EAE4D8] placeholder-[#6E675E]/70 dark:placeholder-[#8E867B] outline-none"
           />
           {query && (
             <button
               onClick={() => { setQuery(''); inputRef.current?.focus() }}
               aria-label="清除搜尋"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-stone-400 dark:text-[#817B75] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-stone-400 dark:text-[#8E867B] hover:bg-stone-100 dark:hover:bg-[#312D28] transition-colors"
             >
               ×
             </button>
           )}
-          <kbd className="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded border border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#817B75]">
+          <kbd className="hidden sm:inline text-[10px] px-1.5 py-0.5 rounded border border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#8E867B]">
             Esc
           </kbd>
         </div>
@@ -142,20 +142,20 @@ export default function SearchModal({ isOpen, onClose, ckjv, onJumpTo }: Props) 
         {/* Results */}
         <div className="flex-1 overflow-y-auto">
           {query.trim().length < 2 && (
-            <p className="px-5 py-8 text-sm text-stone-400 dark:text-[#817B75] text-center">
+            <p className="px-5 py-8 text-sm text-stone-400 dark:text-[#8E867B] text-center">
               輸入至少 2 個字開始搜尋
             </p>
           )}
 
           {query.trim().length >= 2 && hits.length === 0 && (
-            <p className="px-5 py-8 text-sm text-stone-400 dark:text-[#817B75] text-center">
+            <p className="px-5 py-8 text-sm text-stone-400 dark:text-[#8E867B] text-center">
               找不到符合「{query}」的經文
             </p>
           )}
 
           {hits.length > 0 && (
             <>
-              <p className="px-4 pt-3 pb-1.5 text-[10px] font-semibold text-stone-300 dark:text-[#817B75] tracking-[0.16em] uppercase">
+              <p className="px-4 pt-3 pb-1.5 text-[10px] font-semibold text-[#6E675E] dark:text-[#8E867B] tracking-[0.16em] uppercase">
                 {hits.length < MAX_RESULTS ? `${hits.length} 筆結果` : `顯示前 ${MAX_RESULTS} 筆結果`}
               </p>
               <ul ref={listRef} role="listbox">
@@ -168,14 +168,14 @@ export default function SearchModal({ isOpen, onClose, ckjv, onJumpTo }: Props) 
                         onMouseEnter={() => setSelectedIndex(i)}
                         className={`w-full text-left px-4 py-3 transition-colors flex flex-col gap-0.5 ${
                           isSelected
-                            ? 'bg-stone-100 dark:bg-[#1A1C23]'
-                            : 'hover:bg-stone-100/70 dark:hover:bg-[#1A1C23]/70'
+                            ? 'bg-stone-100 dark:bg-[#1A1815]'
+                            : 'hover:bg-stone-100/70 dark:hover:bg-[#1A1815]/70'
                         }`}
                       >
-                        <span className="text-[11px] font-medium text-[#4F7358] dark:text-[#7AAF87]">
+                        <span className="text-[11px] font-medium text-[#3D6147] dark:text-[#82B68F]">
                           {h.bookName} {h.chapter}:{h.verse}
                         </span>
-                        <span className="text-sm text-stone-500 dark:text-[#E4DDD0] leading-relaxed">
+                        <span className="text-sm text-stone-500 dark:text-[#EAE4D8] leading-relaxed">
                           {highlight(h.text, query.trim())}
                         </span>
                       </button>
@@ -189,7 +189,7 @@ export default function SearchModal({ isOpen, onClose, ckjv, onJumpTo }: Props) 
         </div>
 
         {hits.length > 0 && (
-          <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-stone-200/70 dark:border-[#2E3240] text-[11px] text-stone-300 dark:text-[#817B75] shrink-0">
+          <div className="hidden sm:flex items-center justify-between px-4 py-2 border-t border-stone-200/70 dark:border-[#312D28] text-[11px] text-[#6E675E] dark:text-[#8E867B] shrink-0">
             <span>↑↓ 切換結果 · Enter 前往該節</span>
             <span>點擊直接跳至經文</span>
           </div>

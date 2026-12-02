@@ -87,25 +87,25 @@ export default function FeatureGuide({ isOpen, onClose }: {
         role="dialog"
         aria-modal="true"
         aria-label="功能說明"
-        className={`fixed top-0 right-0 z-[80] flex h-full w-full max-w-md flex-col border-l border-stone-200 bg-stone-50 shadow-2xl transition-transform duration-200 ease-out dark:border-[#2E3240] dark:bg-[#22242C] ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
+        className={`fixed top-0 right-0 z-[80] flex h-full w-full max-w-md flex-col border-l border-stone-200 bg-paper shadow-editorial dark:shadow-editorial-dark transition-transform duration-200 ease-out dark:border-[#312D28] dark:bg-[#26231F] ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
         style={{
           paddingTop: 'env(safe-area-inset-top)',
           paddingBottom: 'env(safe-area-inset-bottom)',
         }}
         aria-hidden={!isOpen}
       >
-        <header className="shrink-0 border-b border-stone-200/80 px-5 py-4 dark:border-[#2E3240]">
+        <header className="shrink-0 border-b border-stone-200/80 px-5 py-4 dark:border-[#312D28]">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-300 dark:text-[#78726B]">Feature guide</p>
-              <h2 className="mt-1 text-lg font-semibold text-stone-500 dark:text-[#E4DDD0]">功能說明</h2>
-              <p className="mt-1.5 text-sm leading-7 text-stone-400 dark:text-[#A09890]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#6E675E] dark:text-[#8E867B]">Feature guide</p>
+              <h2 className="mt-1 text-lg font-semibold text-stone-500 dark:text-[#EAE4D8]">功能說明</h2>
+              <p className="mt-1.5 text-sm leading-7 text-stone-400 dark:text-[#B3ABA0]">
                 這份導引只會自動出現一次；之後可從右上角「⋯」再次打開。
               </p>
             </div>
             <button
               onClick={onClose}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-200 text-stone-400 transition-colors active:scale-[0.95] hover:bg-stone-100 dark:border-[#2E3240] dark:text-[#A09890] dark:hover:bg-[#17191E]"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-stone-200 text-stone-400 transition-colors active:scale-[0.95] hover:bg-stone-100 dark:border-[#312D28] dark:text-[#B3ABA0] dark:hover:bg-[#161513]"
               aria-label="關閉功能說明"
             >
               ×
@@ -116,14 +116,14 @@ export default function FeatureGuide({ isOpen, onClose }: {
         <div className="flex-1 overflow-y-auto px-5 py-4">
           <div className="space-y-4">
             {GUIDE_SECTIONS.map(section => (
-              <section key={section.title} className="rounded-xl border border-stone-200/80 bg-stone-100/45 p-4 dark:border-[#2E3240] dark:bg-[#1A1C23]">
-                <h3 className="text-sm font-semibold text-stone-500 dark:text-[#E4DDD0]">{section.title}</h3>
-                <p className="mt-1 text-xs leading-6 text-stone-400 dark:text-[#A09890]">{section.description}</p>
-                <div className="mt-3 divide-y divide-stone-200/70 dark:divide-[#2E3240]">
+              <section key={section.title} className="rounded-xl border border-stone-200/80 bg-stone-100/45 p-4 dark:border-[#312D28] dark:bg-[#1A1815]">
+                <h3 className="text-sm font-semibold text-stone-500 dark:text-[#EAE4D8]">{section.title}</h3>
+                <p className="mt-1 text-xs leading-6 text-stone-400 dark:text-[#B3ABA0]">{section.description}</p>
+                <div className="mt-3 divide-y divide-stone-200/70 dark:divide-[#312D28]">
                   {section.items.map(item => (
                     <div key={item.action} className="py-3 first:pt-0 last:pb-0">
-                      <p className="text-sm font-medium text-[#4F7358] dark:text-[#7AAF87]">{item.action}</p>
-                      <p className="mt-1 text-sm leading-7 text-stone-500 dark:text-[#B8B0A4]">{item.result}</p>
+                      <p className="text-sm font-medium text-[#3D6147] dark:text-[#82B68F]">{item.action}</p>
+                      <p className="mt-1 text-sm leading-7 text-stone-500 dark:text-[#B3ABA0]">{item.result}</p>
                     </div>
                   ))}
                 </div>
@@ -132,10 +132,10 @@ export default function FeatureGuide({ isOpen, onClose }: {
           </div>
         </div>
 
-        <footer className="shrink-0 border-t border-stone-200/80 p-4 dark:border-[#2E3240]">
+        <footer className="shrink-0 border-t border-stone-200/80 p-4 dark:border-[#312D28]">
           <button
             onClick={onClose}
-            className="h-10 w-full rounded-lg bg-[#4F7358] text-sm font-semibold text-white transition-all active:scale-[0.98] hover:bg-[#42664B] dark:bg-[#7AAF87] dark:text-[#17191E] dark:hover:bg-[#8CBD96]"
+            className="h-10 w-full rounded-lg bg-[#3D6147] text-sm font-semibold text-white transition-all active:scale-[0.98] hover:bg-[#32523B] dark:bg-[#82B68F] dark:text-[#161513] dark:hover:bg-[#96C7A2]"
           >
             開始閱讀
           </button>

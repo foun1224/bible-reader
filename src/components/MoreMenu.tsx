@@ -181,18 +181,18 @@ export default function MoreMenu({
         aria-modal="true"
         aria-label="更多功能"
         aria-hidden={!isOpen}
-        className={`fixed top-0 right-0 z-50 h-full flex flex-col w-64 bg-stone-50 dark:bg-[#22242C] border-l border-stone-200 dark:border-[#2E3240] shadow-2xl transition-transform duration-200 ease-out ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
+        className={`fixed top-0 right-0 z-50 h-full flex flex-col w-64 bg-paper dark:bg-[#26231F] border-l border-stone-200 dark:border-[#312D28] shadow-editorial dark:shadow-editorial-dark transition-transform duration-200 ease-out ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
         style={{
           paddingTop: 'env(safe-area-inset-top)',
           paddingBottom: 'env(safe-area-inset-bottom)',
         }}
       >
-        <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200/80 dark:border-[#2E3240] shrink-0">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-400 dark:text-[#A09890]">更多</span>
+        <div className="flex items-center justify-between px-4 py-3 border-b border-stone-200/80 dark:border-[#312D28] shrink-0">
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-400 dark:text-[#B3ABA0]">更多</span>
           <button
             onClick={onClose}
             aria-label="關閉選單"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors active:scale-[0.95]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#312D28] transition-colors active:scale-[0.95]"
           >
             <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
               <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -202,35 +202,35 @@ export default function MoreMenu({
 
         <nav className="flex-1 overflow-y-auto py-3 px-2">
           {showScriptureTools && scriptureTools.length > 0 && (
-            <div className="sm:hidden pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#2E3240]">
-              <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#817B75]">經文工具</p>
+            <div className="sm:hidden pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#312D28]">
+              <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6E675E] dark:text-[#8E867B]">經文工具</p>
               {scriptureTools.map(({ label, icon, fn }) => (
                 <button
                   key={label}
                   onClick={() => { fn?.(); onClose() }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#1A1C23] transition-colors active:scale-[0.98] text-left"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm text-stone-500 dark:text-[#EAE4D8] hover:bg-stone-100 dark:hover:bg-[#1A1815] transition-colors active:scale-[0.98] text-left"
                 >
-                  <span className="w-5 shrink-0 text-stone-400 dark:text-[#817B75]"><MenuIconGlyph icon={icon} /></span>
+                  <span className="w-5 shrink-0 text-stone-400 dark:text-[#8E867B]"><MenuIconGlyph icon={icon} /></span>
                   <span>{label}</span>
                 </button>
               ))}
             </div>
           )}
           {!showScriptureTools && showReadingSettings && onSettings && (
-            <div className="sm:hidden pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#2E3240]">
+            <div className="sm:hidden pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#312D28]">
               <button
                 onClick={() => { onSettings(); onClose() }}
-                className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#1A1C23] transition-colors active:scale-[0.98] text-left"
+                className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm text-stone-500 dark:text-[#EAE4D8] hover:bg-stone-100 dark:hover:bg-[#1A1815] transition-colors active:scale-[0.98] text-left"
               >
-                <span className="w-5 shrink-0 text-stone-400 dark:text-[#817B75]"><MenuIconGlyph icon="settings" /></span>
+                <span className="w-5 shrink-0 text-stone-400 dark:text-[#8E867B]"><MenuIconGlyph icon="settings" /></span>
                 <span>閱讀設定</span>
               </button>
             </div>
           )}
 
           {learningTools.length > 0 && (
-            <div className="pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#2E3240]">
-              <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#817B75]">延伸學習</p>
+            <div className="pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#312D28]">
+              <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6E675E] dark:text-[#8E867B]">延伸學習</p>
               {learningTools.map(({ label, icon, fn, views }) => {
                 const isActive = Boolean(activeView && views.includes(activeView))
                 return (
@@ -239,11 +239,11 @@ export default function MoreMenu({
                     onClick={() => { fn?.(); onClose() }}
                     className={`w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm transition-colors active:scale-[0.98] text-left ${
                       isActive
-                        ? 'bg-[#4F7358]/10 dark:bg-[#7AAF87]/12 text-[#4F7358] dark:text-[#7AAF87] font-medium'
-                        : 'text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
+                        ? 'bg-[#3D6147]/10 dark:bg-[#82B68F]/12 text-[#3D6147] dark:text-[#82B68F] font-medium'
+                        : 'text-stone-500 dark:text-[#EAE4D8] hover:bg-stone-100 dark:hover:bg-[#1A1815]'
                     }`}
                   >
-                    <span className={`w-5 shrink-0 ${isActive ? 'text-[#4F7358] dark:text-[#7AAF87]' : 'text-stone-400 dark:text-[#817B75]'}`}>
+                    <span className={`w-5 shrink-0 ${isActive ? 'text-[#3D6147] dark:text-[#82B68F]' : 'text-stone-400 dark:text-[#8E867B]'}`}>
                       <MenuIconGlyph icon={icon} />
                     </span>
                     <span>{label}</span>
@@ -253,30 +253,30 @@ export default function MoreMenu({
             </div>
           )}
 
-          <div className="pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#2E3240]">
-            <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#817B75]">回顧</p>
+          <div className="pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#312D28]">
+            <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6E675E] dark:text-[#8E867B]">回顧</p>
             {reviewTools.map(({ label, icon, fn }) => (
               <button
                 key={label}
                 onClick={() => { fn(); onClose() }}
-                className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#1A1C23] transition-colors active:scale-[0.98] text-left"
+                className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm text-stone-500 dark:text-[#EAE4D8] hover:bg-stone-100 dark:hover:bg-[#1A1815] transition-colors active:scale-[0.98] text-left"
               >
-                <span className="w-5 shrink-0 text-stone-400 dark:text-[#817B75]"><MenuIconGlyph icon={icon} /></span>
+                <span className="w-5 shrink-0 text-stone-400 dark:text-[#8E867B]"><MenuIconGlyph icon={icon} /></span>
                 <span>{label}</span>
               </button>
             ))}
           </div>
 
           {guideTools.length > 0 && (
-            <div className="pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#2E3240]">
-              <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#817B75]">說明</p>
+            <div className="pb-2.5 mb-2.5 border-b border-stone-200/70 dark:border-[#312D28]">
+              <p className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6E675E] dark:text-[#8E867B]">說明</p>
               {guideTools.map(({ label, icon, fn }) => (
                 <button
                   key={label}
                   onClick={() => { fn?.(); onClose() }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm text-stone-500 dark:text-[#E4DDD0] hover:bg-stone-100 dark:hover:bg-[#1A1C23] transition-colors active:scale-[0.98] text-left"
+                  className="w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm text-stone-500 dark:text-[#EAE4D8] hover:bg-stone-100 dark:hover:bg-[#1A1815] transition-colors active:scale-[0.98] text-left"
                 >
-                  <span className="w-5 shrink-0 text-stone-400 dark:text-[#817B75]"><MenuIconGlyph icon={icon} /></span>
+                  <span className="w-5 shrink-0 text-stone-400 dark:text-[#8E867B]"><MenuIconGlyph icon={icon} /></span>
                   <span>{label}</span>
                 </button>
               ))}
@@ -328,18 +328,18 @@ function OfflineReadingSection({ isOpen }: { isOpen: boolean }) {
   return (
     <div className="px-3 pt-1 pb-2">
       <div className="flex items-center justify-between gap-2 mb-1.5">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-stone-300 dark:text-[#817B75]">離線閱讀</p>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6E675E] dark:text-[#8E867B]">離線閱讀</p>
         <span className={`inline-flex items-center gap-1.5 text-[11px] ${
           status?.ready
-            ? 'text-[#4F7358] dark:text-[#7AAF87]'
-            : 'text-stone-400 dark:text-[#817B75]'
+            ? 'text-[#3D6147] dark:text-[#82B68F]'
+            : 'text-stone-400 dark:text-[#8E867B]'
         }`}>
           <span
             aria-hidden="true"
             className={`h-1.5 w-1.5 rounded-full ${
               status?.ready
-                ? 'bg-[#4F7358] dark:bg-[#7AAF87]'
-                : 'bg-stone-300 dark:bg-[#6B6460]'
+                ? 'bg-[#3D6147] dark:bg-[#82B68F]'
+                : 'bg-stone-300 dark:bg-[#8E867B]'
             }`}
           />
           {!isOnline
@@ -351,7 +351,7 @@ function OfflineReadingSection({ isOpen }: { isOpen: boolean }) {
             : '檢查中…'}
         </span>
       </div>
-      <p className="text-[11px] leading-5 text-stone-400 dark:text-[#817B75] mb-2.5">
+      <p className="text-[11px] leading-5 text-stone-400 dark:text-[#8E867B] mb-2.5">
         {status?.ready
           ? '經文、雅煞珥書、每日靈修與書卷簡介已儲存在本機，無網路也能閱讀。'
           : '將經文、靈修與書卷簡介存到本機，斷網時也能照常閱讀。'}
@@ -361,10 +361,10 @@ function OfflineReadingSection({ isOpen }: { isOpen: boolean }) {
         disabled={downloading || !isOnline}
         className={`w-full h-9 rounded-lg border text-xs font-medium transition-colors active:scale-[0.98] ${
           !isOnline
-            ? 'border-stone-200/70 dark:border-[#2E3240] text-stone-300 dark:text-[#6B6460] cursor-not-allowed'
+            ? 'border-stone-200/70 dark:border-[#312D28] text-[#6E675E] dark:text-[#8E867B] cursor-not-allowed'
             : status?.ready
-            ? 'border-stone-200 dark:border-[#2E3240] text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
-            : 'border-[#4F7358]/50 dark:border-[#7AAF87]/50 text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/[0.06] dark:bg-[#7AAF87]/[0.08] hover:bg-[#4F7358]/12 dark:hover:bg-[#7AAF87]/15'
+            ? 'border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#1A1815]'
+            : 'border-[#3D6147]/50 dark:border-[#82B68F]/50 text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/[0.06] dark:bg-[#82B68F]/[0.08] hover:bg-[#3D6147]/12 dark:hover:bg-[#82B68F]/15'
         }`}
       >
         {downloading

@@ -31,15 +31,15 @@ export default function NotesPanel({ isOpen, onClose, highlights, ckjv, onJumpTo
 
   return (
     <div
-      className={`fixed top-0 right-0 z-50 h-full overflow-y-auto bg-stone-50 dark:bg-[#22242C] border-l border-stone-200 dark:border-[#2E3240] transition-transform duration-300 ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
+      className={`fixed top-0 right-0 z-50 h-full overflow-y-auto bg-stone-50 dark:bg-[#26231F] border-l border-stone-200 dark:border-[#312D28] transition-transform duration-300 ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
       style={{ width: 'min(100vw, 420px)' }}
     >
       {/* Header */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-stone-200 dark:border-[#2E3240] sticky top-0 bg-stone-50 dark:bg-[#22242C] z-10">
-        <span className="text-sm font-semibold text-stone-600 dark:text-[#E4DDD0]">📝 我的筆記</span>
+      <div className="flex items-center justify-between px-5 py-4 border-b border-stone-200 dark:border-[#312D28] sticky top-0 bg-stone-50 dark:bg-[#26231F] z-10">
+        <span className="text-sm font-semibold text-stone-600 dark:text-[#EAE4D8]">📝 我的筆記</span>
         <button
           onClick={onClose}
-          className="p-1.5 rounded-full text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors"
+          className="p-1.5 rounded-full text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#312D28] transition-colors"
           aria-label="關閉"
         >
           <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
@@ -51,7 +51,7 @@ export default function NotesPanel({ isOpen, onClose, highlights, ckjv, onJumpTo
       {/* Content */}
       <div className="px-4 py-4 space-y-3">
         {sorted.length === 0 ? (
-          <p className="text-center text-sm text-stone-300 dark:text-[#6B6460] py-12">尚無劃線記錄</p>
+          <p className="text-center text-sm text-[#6E675E] dark:text-[#8E867B] py-12">尚無劃線記錄</p>
         ) : (
           sorted.map(h => {
             const bookName =
@@ -63,13 +63,13 @@ export default function NotesPanel({ isOpen, onClose, highlights, ckjv, onJumpTo
             return (
               <div
                 key={h.id}
-                className="rounded-xl border border-stone-200 dark:border-[#2E3240] bg-white dark:bg-[#17191E] px-4 py-3 space-y-1.5"
+                className="rounded-xl border border-stone-200 dark:border-[#312D28] bg-white dark:bg-[#161513] px-4 py-3 space-y-1.5"
               >
                 {/* Top row */}
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className={`w-3 h-3 rounded-full shrink-0 ${COLOR_DOT[h.color]}`} />
-                    <span className="text-xs text-stone-500 dark:text-[#E4DDD0] truncate">
+                    <span className="text-xs text-stone-500 dark:text-[#EAE4D8] truncate">
                       {bookName} · 第 {h.chapter} 章第 {h.verse} 節
                     </span>
                   </div>
@@ -78,24 +78,24 @@ export default function NotesPanel({ isOpen, onClose, highlights, ckjv, onJumpTo
                       onJumpTo(h.sourceId, h.bookId, h.chapter)
                       onClose()
                     }}
-                    className="shrink-0 text-xs text-[#4F7358] dark:text-[#7AAF87] hover:underline whitespace-nowrap"
+                    className="shrink-0 text-xs text-[#3D6147] dark:text-[#82B68F] hover:underline whitespace-nowrap"
                   >
                     跳到 →
                   </button>
                 </div>
 
                 {/* Verse preview */}
-                <p className="text-xs text-stone-400 dark:text-[#A09890] leading-relaxed">
+                <p className="text-xs text-stone-400 dark:text-[#B3ABA0] leading-relaxed">
                   「{preview}」
                 </p>
 
                 {/* Note */}
                 {h.note && (
-                  <p className="text-xs text-stone-500 dark:text-[#E4DDD0] leading-relaxed">{h.note}</p>
+                  <p className="text-xs text-stone-500 dark:text-[#EAE4D8] leading-relaxed">{h.note}</p>
                 )}
 
                 {/* Date */}
-                <p className="text-[10px] text-stone-300 dark:text-[#6B6460]">{formatDate(h.createdAt)}</p>
+                <p className="text-[10px] text-[#6E675E] dark:text-[#8E867B]">{formatDate(h.createdAt)}</p>
               </div>
             )
           })

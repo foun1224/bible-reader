@@ -32,7 +32,7 @@ export const TIMELINE_PERIODS: TimelinePeriod[] = [
     id: 'patriarchs',
     name: '創世與先祖',
     dateRange: '約 2000–1550 BC',
-    accent: '#B45309',
+    accent: '#9A6232',
     summary:
       '神創造天地，又揀選亞伯拉罕，呼召他踏上未知的旅程，以信心換取永恆的應許。從伊甸園到迦南地，先祖們在神的應許中跌跌撞撞地走著——這是信仰之路的起點。',
     keyEvents: [
@@ -69,7 +69,7 @@ export const TIMELINE_PERIODS: TimelinePeriod[] = [
     id: 'exodus',
     name: '出埃及與曠野',
     dateRange: '約 1446–1406 BC',
-    accent: '#C2410C',
+    accent: '#A35638',
     summary:
       '神聽見苦難中的哀嚎，差派摩西引領百姓出離奴役之地。十災震撼法老，紅海分開成路；然而曠野不只是地理上的旅程，更是一個民族學習信靠神的學校。',
     keyEvents: [
@@ -107,7 +107,7 @@ export const TIMELINE_PERIODS: TimelinePeriod[] = [
     id: 'conquest',
     name: '征服與士師',
     dateRange: '約 1406–1047 BC',
-    accent: '#92400E',
+    accent: '#8A542C',
     summary:
       '以色列人踏入應許之地，約書亞領軍所向無敵；然而定居後，他們一再轉離神，陷入壓迫、悔改、拯救的循環。神不斷差派士師，每一位都是那個時代脆弱人心的縮影。',
     keyEvents: [
@@ -145,7 +145,7 @@ export const TIMELINE_PERIODS: TimelinePeriod[] = [
     id: 'united-kingdom',
     name: '統一王國',
     dateRange: '約 1047–931 BC',
-    accent: '#A16207',
+    accent: '#967232',
     summary:
       '以色列迎來了最輝煌的世代——大衛的詩歌與征戰，所羅門的智慧與殿宇。詩篇在這時代被吟唱，箴言在這時代被傳授；但盛世之下，人心的驕傲悄悄埋下了分裂的種子。',
     keyEvents: [
@@ -182,7 +182,7 @@ export const TIMELINE_PERIODS: TimelinePeriod[] = [
     id: 'divided-kingdom',
     name: '分裂王國與先知',
     dateRange: '約 931–587 BC',
-    accent: '#1D4ED8',
+    accent: '#496582',
     summary:
       '王國一分為二，南北走向不同命運。神興起先知，在城門口、在宮廷旁大聲呼喊；以賽亞看見受苦的僕人，耶利米在眼淚中書寫。這是審判的年代，也是最深切的盼望萌芽的年代。',
     keyEvents: [
@@ -230,7 +230,7 @@ export const TIMELINE_PERIODS: TimelinePeriod[] = [
     id: 'exile',
     name: '被擄巴比倫',
     dateRange: '587–539 BC',
-    accent: '#1E3A5F',
+    accent: '#3C536B',
     summary:
       '聖殿化為廢墟，百姓被帶往異鄉。耶利米哀哭，以西結在迦巴魯河畔見異象，但以理在宮廷中仍然屈膝禱告。神沒有離去——祂與流亡者同在。',
     keyEvents: [
@@ -267,7 +267,7 @@ export const TIMELINE_PERIODS: TimelinePeriod[] = [
     id: 'return',
     name: '歸回與重建',
     dateRange: '539–400 BC',
-    accent: '#0F766E',
+    accent: '#3C6E66',
     summary:
       '古列王頒令歸回，以斯拉帶著律法書歸來，尼希米帶著熱情重建城牆。廢墟中長出新芽；瑪拉基的最後話語如餘燼，等待那即將到來的「日頭」。',
     keyEvents: [
@@ -305,7 +305,7 @@ export const TIMELINE_PERIODS: TimelinePeriod[] = [
     id: 'intertestamental',
     name: '兩約之間',
     dateRange: '約 400–5 BC',
-    accent: '#4B5563',
+    accent: '#6B645C',
     summary:
       '舊約最後一個先知聲音消逝，天空靜默了四百年。亞歷山大大帝的鐵蹄踏遍大地，馬加比家族揭竿而起，羅馬帝國最終掌管這片土地。歷史正在為那至關緊要的時刻作準備。',
     keyEvents: [
@@ -348,7 +348,7 @@ export const TIMELINE_PERIODS: TimelinePeriod[] = [
     id: 'jesus',
     name: '耶穌時代',
     dateRange: '約 5 BC–AD 30',
-    accent: '#4F7358',
+    accent: '#3D6147',
     summary:
       '道成了肉身，住在我們中間。四卷福音書以不同視角記錄了同一個奇蹟：神的兒子走在塵土中，觸摸痲瘋病人，向風浪說「住了罷」。十字架與復活，重新定義了歷史的中心點。',
     keyEvents: [
@@ -386,7 +386,7 @@ export const TIMELINE_PERIODS: TimelinePeriod[] = [
     id: 'early-church',
     name: '初期教會',
     dateRange: 'AD 30–100',
-    accent: '#3730A3',
+    accent: '#65587A',
     summary:
       '聖靈如風如火降臨，門徒從躲藏的樓房走向廣場。保羅在地中海沿岸建立教會，書信一封封飛向各地；約翰在拔摩島上看見終末的異象。福音的種子在帝國的土壤中迅速萌芽。',
     keyEvents: [

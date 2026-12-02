@@ -4,31 +4,31 @@ import type { Chapter, Highlight, HighlightColor, ReflectionNote } from '../type
 const REFLECTION_KEY = 'bible-reader-reflections'
 
 const COLOR_BG: Record<HighlightColor, string> = {
-  important: 'bg-amber-100/75 dark:bg-amber-900/30',
-  comfort:   'bg-green-100/70 dark:bg-green-900/25',
-  question:  'bg-blue-100/70 dark:bg-blue-900/25',
-  prayer:    'bg-rose-100/70 dark:bg-rose-900/25',
+  important: 'bg-[#F3E5C3] dark:bg-[#3B311E]',
+  comfort:   'bg-[#DCEAD9] dark:bg-[#223326]',
+  question:  'bg-[#DCE7F0] dark:bg-[#202F3B]',
+  prayer:    'bg-[#F2DFE0] dark:bg-[#3A2629]',
 }
 
 const COLOR_DOT: Record<HighlightColor, string> = {
-  important: 'text-amber-500 dark:text-amber-400',
-  comfort:   'text-green-500 dark:text-green-400',
-  question:  'text-blue-500 dark:text-blue-400',
-  prayer:    'text-rose-500 dark:text-rose-400',
+  important: 'text-[#A37222] dark:text-[#D8A955]',
+  comfort:   'text-[#3D6147] dark:text-[#82B68F]',
+  question:  'text-[#3B6280] dark:text-[#82B3D6]',
+  prayer:    'text-[#8F474E] dark:text-[#D88D96]',
 }
 
 const COLOR_BORDER: Record<HighlightColor, string> = {
-  important: 'border-amber-300 dark:border-amber-600/70',
-  comfort:   'border-green-400/80 dark:border-green-600/70',
-  question:  'border-blue-400/80 dark:border-blue-600/70',
-  prayer:    'border-rose-400/80 dark:border-rose-600/70',
+  important: 'border-[#A37222]/60 dark:border-[#D8A955]/70',
+  comfort:   'border-[#3D6147]/60 dark:border-[#82B68F]/70',
+  question:  'border-[#3B6280]/60 dark:border-[#82B3D6]/70',
+  prayer:    'border-[#8F474E]/60 dark:border-[#D88D96]/70',
 }
 
 const COLOR_SWATCH: Record<HighlightColor, string> = {
-  important: 'bg-amber-300',
-  comfort:   'bg-green-400',
-  question:  'bg-blue-400',
-  prayer:    'bg-rose-400',
+  important: 'bg-[#DFBE72] dark:bg-[#D8A955]',
+  comfort:   'bg-[#84B390] dark:bg-[#82B68F]',
+  question:  'bg-[#84AAC8] dark:bg-[#82B3D6]',
+  prayer:    'bg-[#CE9298] dark:bg-[#D88D96]',
 }
 
 const COLOR_LABEL: Record<HighlightColor, string> = {
@@ -153,18 +153,18 @@ function ChapterEndReflection({
   const sortedHighlights = [...highlights].sort((a, b) => a.verse - b.verse)
 
   return (
-    <section aria-label="章末反思" className="mt-14 pt-10 border-t border-stone-200/80 dark:border-[#2E3240] space-y-10">
+    <section aria-label="章末反思" className="mt-14 pt-10 border-t border-stone-200/80 dark:border-[#312D28] space-y-10">
       <div>
         <div className="flex items-baseline justify-between gap-2">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-stone-300 dark:text-[#78726B]">章末留白</p>
-            <h2 className="mt-1 text-base font-medium text-stone-500 dark:text-[#E4DDD0]">本章默想</h2>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6E675E] dark:text-[#8E867B]">章末留白</p>
+            <h2 className="mt-1 font-serif text-lg font-medium text-stone-500 dark:text-[#EAE4D8]">本章默想</h2>
           </div>
-          <span className="text-[11px] text-stone-300 dark:text-[#6B6460]">
+          <span className="text-[11px] text-[#6E675E] dark:text-[#8E867B]">
             {saved ? '已儲存在此裝置' : isDirty ? '尚未儲存' : ''}
           </span>
         </div>
-        <p className="mt-1.5 text-xs leading-6 text-stone-400 dark:text-[#8E8780]">
+        <p className="mt-1.5 text-xs leading-6 text-stone-400 dark:text-[#8E867B]">
           先停留在剛才讀過的經文裡，把浮現的亮光、疑問或禱告慢慢寫下。
         </p>
         <textarea
@@ -178,21 +178,21 @@ function ChapterEndReflection({
             }
           }}
           placeholder="這章經文讓我看見什麼？我想帶到禱告或生活裡的是什麼？"
-          className="mt-3.5 w-full rounded-xl border border-stone-200/70 dark:border-[#2E3240]/80 bg-stone-100/45 dark:bg-[#1E2028]/55 px-4 py-3.5 text-sm leading-7 text-stone-500 dark:text-[#E4DDD0] placeholder-stone-300 dark:placeholder-[#6B6460] resize-y focus:outline-none focus:bg-stone-50 dark:focus:bg-[#17191E] focus:border-[#4F7358]/60 dark:focus:border-[#7AAF87]/60 transition-colors"
+          className="mt-3.5 w-full rounded-xl border border-stone-200/80 dark:border-[#312D28] bg-paper dark:bg-[#26231F] px-4 py-3.5 font-serif text-[15px] leading-[1.85] text-stone-500 dark:text-[#EAE4D8] placeholder-[#6E675E]/70 dark:placeholder-[#8E867B]/75 resize-y focus:outline-none focus:border-[#3D6147]/70 dark:focus:border-[#82B68F]/70 transition-colors"
         />
         <div className="mt-2.5 flex items-center justify-between gap-3">
-          <span className="hidden sm:inline text-[11px] text-stone-300 dark:text-[#6B6460]">
+          <span className="hidden sm:inline text-[11px] text-[#6E675E] dark:text-[#8E867B]">
             ⌘ / Ctrl + Enter 儲存
           </span>
           <button
             onClick={save}
             disabled={!isDirty && !saved}
-            className={`ml-auto rounded-lg px-3.5 py-1.5 min-h-[36px] text-xs font-medium transition-all active:scale-[0.97] ${
+            className={`ml-auto rounded-full px-4 py-1.5 min-h-[36px] text-xs font-medium transition-all active:scale-[0.97] ${
               saved
-                ? 'text-[#4F7358] dark:text-[#7AAF87] bg-[#4F7358]/10 dark:bg-[#7AAF87]/10'
+                ? 'text-[#3D6147] dark:text-[#82B68F] bg-[#E7EFE8] dark:bg-[#82B68F]/14'
                 : isDirty
-                ? 'border border-[#4F7358]/50 dark:border-[#7AAF87]/50 text-[#4F7358] dark:text-[#7AAF87] hover:bg-[#4F7358]/10 dark:hover:bg-[#7AAF87]/10'
-                : 'text-stone-300 dark:text-[#6B6460] cursor-default'
+                ? 'border border-[#3D6147]/50 dark:border-[#82B68F]/50 text-[#3D6147] dark:text-[#82B68F] hover:bg-[#E7EFE8]/70 dark:hover:bg-[#82B68F]/12'
+                : 'text-[#6E675E] dark:text-[#8E867B] cursor-default'
             }`}
           >
             {saved ? '✓ 已儲存' : '儲存默想'}
@@ -202,15 +202,15 @@ function ChapterEndReflection({
 
       <div>
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-medium text-stone-500 dark:text-[#E4DDD0]">本章劃線</h2>
+          <h2 className="font-serif text-lg font-medium text-stone-500 dark:text-[#EAE4D8]">本章劃線</h2>
           {sortedHighlights.length > 0 && (
-            <span className="text-[11px] text-stone-400 dark:text-[#8E8780] tabular-nums">
+            <span className="text-[11px] text-stone-400 dark:text-[#8E867B] tabular-nums">
               {sortedHighlights.length} 處註記
             </span>
           )}
         </div>
         {sortedHighlights.length === 0 ? (
-          <p className="mt-2.5 text-xs leading-6 text-stone-300 dark:text-[#6B6460]">
+          <p className="mt-2.5 text-xs leading-6 text-[#6E675E] dark:text-[#8E867B]">
             尚未標記經文。長按任何一節，即可留下劃線與短記。
           </p>
         ) : (
@@ -223,21 +223,21 @@ function ChapterEndReflection({
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <button
                     onClick={() => onJumpToVerse(h.verse)}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-400 dark:text-[#A09890] hover:text-[#4F7358] dark:hover:text-[#7AAF87] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-400 dark:text-[#B3ABA0] hover:text-[#3D6147] dark:hover:text-[#82B68F] transition-colors"
                   >
                     <span className={`h-2 w-2 rounded-full ${COLOR_SWATCH[h.color]}`} aria-hidden="true" />
                     <span>第 {h.verse} 節 · {COLOR_LABEL[h.color]}</span>
                   </button>
                   <button
                     onClick={() => onEditHighlight(h.verse, h.highlightText)}
-                    className="text-[11px] text-stone-300 dark:text-[#6B6460] hover:text-stone-500 dark:hover:text-[#A09890] transition-colors px-1.5 py-0.5 rounded"
+                    className="text-[11px] text-[#6E675E] dark:text-[#8E867B] hover:text-stone-500 dark:hover:text-[#B3ABA0] transition-colors px-1.5 py-0.5 rounded"
                   >
                     編輯
                   </button>
                 </div>
-                <p className="text-sm leading-7 text-stone-500 dark:text-[#D4CEC4]">{h.highlightText}</p>
+                <p className="font-serif text-[15px] leading-[1.85] text-stone-500 dark:text-[#D6CFC4]">{h.highlightText}</p>
                 {h.note && (
-                  <p className="mt-1.5 text-xs leading-6 text-stone-400 dark:text-[#A09890]">
+                  <p className="mt-1.5 text-xs leading-6 text-stone-400 dark:text-[#B3ABA0]">
                     {h.note}
                   </p>
                 )}
@@ -439,7 +439,7 @@ export default function Reader({
 
   if (!chapter) {
     return (
-      <div className="flex-1 flex items-center justify-center text-sm text-stone-400 dark:text-[#817B75]">
+      <div className="flex-1 flex items-center justify-center text-sm text-stone-400 dark:text-[#8E867B]">
         請從左側目錄選擇書卷與章節
       </div>
     )
@@ -453,7 +453,7 @@ export default function Reader({
       {isImmersive && (
         <button
           onClick={onToggleImmersive}
-          className="fixed top-4 right-4 z-50 w-9 h-9 rounded-full flex items-center justify-center bg-stone-200/60 hover:bg-stone-200/90 dark:bg-[#22242C]/70 dark:hover:bg-[#2E3240] backdrop-blur-sm transition-colors active:scale-[0.95] text-stone-500 dark:text-[#D4CEC4]"
+          className="fixed top-4 right-4 z-50 w-9 h-9 rounded-full flex items-center justify-center bg-stone-200/60 hover:bg-stone-200/90 dark:bg-[#26231F]/70 dark:hover:bg-[#312D28] backdrop-blur-sm transition-colors active:scale-[0.95] text-stone-500 dark:text-[#D6CFC4]"
           title="退出沉浸模式（快捷鍵 F）"
           aria-label="退出沉浸模式"
         >
@@ -476,7 +476,7 @@ export default function Reader({
         aria-modal="true"
         aria-label={picker ? `標記第 ${picker.verse} 節` : '標記經文'}
         aria-hidden={!picker}
-        className={`fixed bottom-0 left-0 right-0 z-40 bg-stone-50 dark:bg-[#22242C] rounded-t-2xl border-t border-stone-200 dark:border-[#2E3240] shadow-2xl transition-transform duration-200 ease-out ${picker ? 'translate-y-0' : 'translate-y-full'}`}
+        className={`fixed bottom-0 left-0 right-0 z-40 bg-paper dark:bg-[#26231F] rounded-t-[20px] border-t border-stone-200 dark:border-[#312D28] shadow-editorial dark:shadow-editorial-dark transition-transform duration-200 ease-out ${picker ? 'translate-y-0' : 'translate-y-full'}`}
       >
         {picker && (
           <div
@@ -485,17 +485,17 @@ export default function Reader({
           >
             {/* Drag handle */}
             <div className="flex justify-center pb-2" aria-hidden="true">
-              <div className="h-1 w-9 rounded-full bg-stone-200 dark:bg-[#3A3F50]" />
+              <div className="h-1 w-9 rounded-full bg-stone-300 dark:bg-[#474139]" />
             </div>
 
             {/* Header */}
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-medium text-stone-500 dark:text-[#E4DDD0]">
+              <span className="text-sm font-medium text-stone-500 dark:text-[#EAE4D8] tabular-nums">
                 {bookName} {chapter.number}:{picker.verse}
               </span>
               <button
                 onClick={closePicker}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-400 dark:text-[#A09890] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors active:scale-[0.95]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#312D28] transition-colors active:scale-[0.95]"
                 aria-label="關閉"
               >
                 <svg width="14" height="14" viewBox="0 0 18 18" fill="none">
@@ -505,7 +505,7 @@ export default function Reader({
             </div>
 
             {/* Verse preview */}
-            <p className="text-xs text-stone-400 dark:text-[#A09890] mb-4 line-clamp-2 leading-relaxed border-l-2 border-stone-200 dark:border-[#3A3F50] pl-3">
+            <p className="font-serif text-xs text-stone-400 dark:text-[#B3ABA0] mb-4 line-clamp-2 leading-relaxed border-l-2 border-stone-200 dark:border-[#474139] pl-3">
               {picker.verseText}
             </p>
 
@@ -521,19 +521,19 @@ export default function Reader({
                     aria-label={COLOR_LABEL[c]}
                     className={`flex flex-col items-center justify-center gap-1 min-w-[52px] min-h-[52px] px-2 py-1.5 rounded-xl transition-all active:scale-[0.95]
                       ${selected
-                        ? 'bg-stone-200/80 dark:bg-[#2E3240] ring-1 ring-stone-300 dark:ring-[#4A5064]'
-                        : 'opacity-65 hover:opacity-100 hover:bg-stone-100 dark:hover:bg-[#1A1C23]'
+                        ? 'bg-stone-100 dark:bg-[#312D28] ring-1 ring-stone-300 dark:ring-[#474139]'
+                        : 'opacity-70 hover:opacity-100 hover:bg-stone-100/70 dark:hover:bg-[#1E1C19]'
                       }`}
                   >
                     <span className={`w-5 h-5 rounded-full ${COLOR_SWATCH[c]} ${selected ? 'scale-110' : ''} transition-transform`} />
-                    <span className={`text-[10px] ${selected ? 'text-stone-500 dark:text-[#E4DDD0] font-medium' : 'text-stone-400 dark:text-[#817B75]'}`}>{COLOR_LABEL[c]}</span>
+                    <span className={`text-[11px] ${selected ? 'text-stone-500 dark:text-[#EAE4D8] font-medium' : 'text-stone-400 dark:text-[#8E867B]'}`}>{COLOR_LABEL[c]}</span>
                   </button>
                 )
               })}
               {existingHighlight && (
                 <button
                   onClick={handleRemove}
-                  className="ml-auto text-xs text-rose-500 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300 border border-rose-200 dark:border-rose-800/50 rounded-lg px-2.5 h-9 transition-colors active:scale-[0.97]"
+                  className="ml-auto text-xs text-[#9E3B33] hover:opacity-85 dark:text-[#E0867F] border border-[#9E3B33]/30 dark:border-[#E0867F]/35 rounded-lg px-2.5 h-9 transition-colors active:scale-[0.97]"
                 >
                   移除劃線
                 </button>
@@ -541,7 +541,7 @@ export default function Reader({
             </div>
 
             {/* Note textarea */}
-            <label htmlFor="verse-highlight-note" className="block text-xs text-stone-400 dark:text-[#A09890] mb-1.5">
+            <label htmlFor="verse-highlight-note" className="block text-xs text-stone-400 dark:text-[#B3ABA0] mb-1.5">
               短記（選填）
             </label>
             <textarea
@@ -550,26 +550,26 @@ export default function Reader({
               value={pickerNote}
               onChange={e => setPickerNote(e.target.value)}
               placeholder="寫下你對這節經文的感動或疑問…"
-              className="w-full rounded-xl border border-stone-200 dark:border-[#2E3240] bg-white dark:bg-[#17191E] text-stone-500 dark:text-[#E4DDD0] text-sm leading-6 px-3.5 py-2.5 resize-none focus:outline-none focus:border-[#4F7358] dark:focus:border-[#7AAF87] placeholder-stone-300 dark:placeholder-[#6B6460]"
+              className="w-full rounded-xl border border-stone-200 dark:border-[#312D28] bg-stone-50 dark:bg-[#161513] text-stone-500 dark:text-[#EAE4D8] font-serif text-sm leading-6 px-3.5 py-2.5 resize-none focus:outline-none focus:border-[#3D6147] dark:focus:border-[#82B68F] placeholder-[#6E675E]/70 dark:placeholder-[#8E867B]/75"
             />
 
             {/* Copy / Share / Save buttons */}
             <div className="flex items-center gap-2 mt-3.5">
               <button
                 onClick={handleCopy}
-                className="flex-1 min-h-[40px] px-3 py-2 text-sm rounded-lg border border-stone-200 dark:border-[#2E3240] text-stone-500 dark:text-[#B8B0A4] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors active:scale-[0.97]"
+                className="flex-1 min-h-[40px] px-3 py-2 text-sm rounded-full border border-stone-200 dark:border-[#312D28] text-stone-500 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#312D28] transition-colors active:scale-[0.97]"
               >
                 {copied ? '✓ 已複製' : '複製經文'}
               </button>
               <button
                 onClick={handleShare}
-                className={`flex-1 min-h-[40px] px-3 py-2 text-sm rounded-lg border border-stone-200 dark:border-[#2E3240] text-stone-500 dark:text-[#B8B0A4] hover:bg-stone-100 dark:hover:bg-[#2E3240] transition-colors active:scale-[0.97] ${typeof navigator !== 'undefined' && !navigator.share ? 'hidden' : ''}`}
+                className={`flex-1 min-h-[40px] px-3 py-2 text-sm rounded-full border border-stone-200 dark:border-[#312D28] text-stone-500 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#312D28] transition-colors active:scale-[0.97] ${typeof navigator !== 'undefined' && !navigator.share ? 'hidden' : ''}`}
               >
                 分享
               </button>
               <button
                 onClick={handleSave}
-                className="flex-1 min-h-[40px] px-3 py-2 text-sm rounded-lg bg-[#4F7358] dark:bg-[#7AAF87] text-white dark:text-[#17191E] font-medium hover:opacity-90 transition-opacity active:scale-[0.97]"
+                className="flex-1 min-h-[40px] px-3 py-2 text-sm rounded-full bg-[#3D6147] dark:bg-[#82B68F] text-paper dark:text-[#141D16] font-medium hover:bg-[#32523B] dark:hover:bg-[#96C7A2] transition-colors active:scale-[0.97]"
               >
                 儲存
               </button>
@@ -585,7 +585,7 @@ export default function Reader({
         {/* Immersive watermark */}
         {isImmersive && (
           <div className="text-center mb-10 select-none pointer-events-none">
-            <span className="text-xs text-stone-400 dark:text-stone-400 opacity-30 tracking-[0.22em]">
+            <span className="text-xs text-stone-400 dark:text-[#8E867B] opacity-40 tracking-[0.22em]">
               {chapterTitle}
             </span>
           </div>
@@ -593,16 +593,16 @@ export default function Reader({
 
         {/* Resume CTA */}
         {showResumeCTA && !isImmersive && (
-          <div className="mb-7 flex items-center justify-between rounded-xl border border-[#4F7358]/25 dark:border-[#7AAF87]/25 bg-[#4F7358]/[0.06] dark:bg-[#7AAF87]/[0.08] px-4 py-3">
+          <div className="mb-7 flex items-center justify-between rounded-2xl border border-[#3D6147]/20 dark:border-[#82B68F]/25 bg-paper dark:bg-[#26231F] px-4 py-3.5">
             <div>
-              <p className="text-[11px] font-medium text-stone-400 dark:text-[#A09890] mb-0.5">回到上次停留</p>
-              <p className="text-sm font-medium text-stone-500 dark:text-[#E4DDD0]">
+              <p className="text-[11px] font-medium text-[#6E675E] dark:text-[#8E867B] mb-0.5">回到上次停留</p>
+              <p className="text-sm font-medium text-stone-500 dark:text-[#EAE4D8]">
                 {resumeBookName} · 第 {resumeChapter} 章
               </p>
             </div>
             <button
               onClick={handleResumeCTA}
-              className="ml-4 shrink-0 px-3 min-h-[36px] text-xs rounded-lg border border-[#4F7358]/40 dark:border-[#7AAF87]/40 text-[#4F7358] dark:text-[#7AAF87] hover:bg-[#4F7358]/10 dark:hover:bg-[#7AAF87]/10 transition-colors active:scale-[0.97] font-medium"
+              className="ml-4 shrink-0 px-3.5 min-h-[36px] text-xs rounded-full border border-[#3D6147]/40 dark:border-[#82B68F]/40 bg-[#E7EFE8]/60 dark:bg-[#82B68F]/10 text-[#3D6147] dark:text-[#82B68F] hover:bg-[#E7EFE8] dark:hover:bg-[#82B68F]/20 transition-colors active:scale-[0.97] font-medium"
             >
               繼續閱讀 →
             </button>
@@ -611,15 +611,15 @@ export default function Reader({
 
         {/* Quiet Editorial Chapter Header */}
         {!isImmersive && (
-          <header className="mb-8 pb-5 border-b border-stone-200/70 dark:border-[#2E3240]/80">
-            <p className="text-[11px] font-semibold tracking-[0.2em] text-[#4F7358] dark:text-[#7AAF87]">
+          <header className="mb-8 pb-5 border-b border-stone-200/80 dark:border-[#312D28]">
+            <p className="text-[11px] font-semibold tracking-[0.18em] text-ochre dark:text-ochre-dark">
               {currentSource === 'jasher' ? '次經 · 雅煞珥書' : bookName}
             </p>
             <div className="mt-1.5 flex items-baseline justify-between gap-4">
-              <h1 className="text-2xl sm:text-[1.7rem] font-medium tracking-wide text-stone-500 dark:text-[#E4DDD0]">
+              <h1 className="font-serif text-[1.75rem] sm:text-[1.9rem] font-medium tracking-[0.02em] text-stone-500 dark:text-[#EAE4D8]">
                 第 {chapter.number} 章
               </h1>
-              <span className="text-[11px] text-stone-300 dark:text-[#78726B] shrink-0 tabular-nums">
+              <span className="text-[11px] text-[#6E675E] dark:text-[#8E867B] shrink-0 tabular-nums">
                 {chapter.verses.length} 節 · 約 {estimatedMinutes} 分鐘
               </span>
             </div>
@@ -628,8 +628,8 @@ export default function Reader({
 
         {/* Scripture text */}
         <article
-          className={`${isImmersive ? 'text-xl leading-9' : fontSize} text-stone-500 dark:text-[#E4DDD0]`}
-          style={{ letterSpacing: '0.02em', lineHeight: isImmersive ? '2.05' : lineSpacing === 'loose' ? '2.4' : '1.9' }}
+          className={`font-serif ${isImmersive ? 'text-xl leading-9' : fontSize} text-stone-500 dark:text-[#EAE4D8]`}
+          style={{ letterSpacing: '0.015em', lineHeight: isImmersive ? '2.05' : lineSpacing === 'loose' ? '2.4' : '1.95' }}
         >
           {chapter.verses.map(v => {
             const hl = highlights.find(h => h.verse === v.number)
@@ -638,7 +638,7 @@ export default function Reader({
               <p
                 key={v.number}
                 data-verse={v.number}
-                className={`relative py-0.5 px-1.5 -mx-1.5 rounded-md group transition-colors duration-150 hover:bg-stone-100/75 dark:hover:bg-[#22242C]/45 ${isFocused ? 'animate-verseFocus' : ''}`}
+                className={`relative py-0.5 px-1.5 -mx-1.5 rounded-md group transition-colors duration-150 hover:bg-stone-100/75 dark:hover:bg-[#26231F]/45 ${isFocused ? 'animate-verseFocus' : ''}`}
                 style={{ paddingLeft: 'calc(1.45em + 0.375rem)', textIndent: '-1.45em' }}
                 onPointerDown={e => {
                   pressOrigin.current = { x: e.clientX, y: e.clientY }
@@ -660,7 +660,7 @@ export default function Reader({
                 {/* Margin highlight button — desktop hover/focus only, zero inline text shift */}
                 <button
                   onClick={e => { e.stopPropagation(); openPicker(v.number, v.text) }}
-                  className="hidden sm:inline-flex items-center justify-center absolute -left-7 top-[0.35em] w-6 h-6 rounded-md opacity-0 group-hover:opacity-45 hover:!opacity-100 focus-visible:opacity-100 transition-opacity text-stone-400 dark:text-[#A09890] hover:bg-stone-200/70 dark:hover:bg-[#2E3240]"
+                  className="hidden sm:inline-flex items-center justify-center absolute -left-7 top-[0.35em] w-6 h-6 rounded-md opacity-0 group-hover:opacity-45 hover:!opacity-100 focus-visible:opacity-100 transition-opacity text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-200/70 dark:hover:bg-[#312D28]"
                   style={{ textIndent: 0 }}
                   aria-label={`標記第 ${v.number} 節`}
                   title={`標記第 ${v.number} 節`}
@@ -670,10 +670,10 @@ export default function Reader({
                   </svg>
                 </button>
                 <sup
-                  className={`text-sage dark:text-sage-dark select-none mr-1 transition-opacity duration-150 tabular-nums ${
+                  className={`font-sans text-sage dark:text-sage-dark select-none mr-1 transition-opacity duration-150 tabular-nums ${
                     verseNumStyle === 'hide' ? 'opacity-0'
-                    : verseNumStyle === 'fade' ? 'opacity-20 group-hover:opacity-50'
-                    : 'opacity-45 group-hover:opacity-75'
+                    : verseNumStyle === 'fade' ? 'opacity-25 group-hover:opacity-55'
+                    : 'opacity-55 group-hover:opacity-85'
                   }`}
                   style={{ fontSize: '0.58em', fontWeight: 500, verticalAlign: 'super' }}
                 >
@@ -704,11 +704,11 @@ export default function Reader({
 
         {/* Quiet completion action + desktop chapter navigation (Peak-End: after reflection) */}
         {!isImmersive && (
-          <footer className="mt-10 pt-6 border-t border-stone-200/80 dark:border-[#2E3240] space-y-6">
+          <footer className="mt-10 pt-6 border-t border-stone-200/80 dark:border-[#312D28] space-y-6">
             {/* Quiet completion link — available on BOTH mobile and desktop */}
             <div className="flex items-center justify-center">
               {isCompleted ? (
-                <span className="inline-flex items-center gap-1.5 text-xs text-[#4F7358] dark:text-[#7AAF87] py-1.5">
+                <span className="inline-flex items-center gap-1.5 text-xs text-[#3D6147] dark:text-[#82B68F] py-1.5">
                   <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M3.5 8.5l3 3 6-6.5" />
                   </svg>
@@ -717,7 +717,7 @@ export default function Reader({
               ) : (
                 <button
                   onClick={onMarkComplete}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs text-stone-400 dark:text-[#8E8780] hover:text-[#4F7358] dark:hover:text-[#7AAF87] hover:bg-stone-100/80 dark:hover:bg-[#22242C] transition-colors active:scale-[0.97]"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs text-stone-400 dark:text-[#8E867B] hover:text-[#3D6147] dark:hover:text-[#82B68F] hover:bg-stone-100/80 dark:hover:bg-[#26231F] transition-colors active:scale-[0.97]"
                 >
                   <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <circle cx="8" cy="8" r="5.5" />
@@ -735,15 +735,15 @@ export default function Reader({
                 disabled={!hasPrev}
                 className={`flex items-center gap-2 px-4 min-h-[40px] rounded-lg text-sm transition-all
                   ${hasPrev
-                    ? 'text-stone-500 dark:text-[#B8B0A4] hover:bg-stone-100 dark:hover:bg-[#22242C] border border-stone-200 dark:border-[#2E3240] active:scale-[0.97]'
-                    : 'text-stone-300 dark:text-[#3A3F50] cursor-not-allowed'
+                    ? 'text-stone-500 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#26231F] border border-stone-200 dark:border-[#312D28] active:scale-[0.97]'
+                    : 'text-[#6E675E] dark:text-[#474139] cursor-not-allowed'
                   }`}
               >
                 <span aria-hidden="true">←</span>
                 <span>上一章</span>
               </button>
 
-              <span className="text-xs text-stone-300 dark:text-[#6B6460] select-none">
+              <span className="text-xs text-[#6E675E] dark:text-[#8E867B] select-none">
                 {bookName} · 第 {chapter.number} 章
               </span>
 
@@ -752,8 +752,8 @@ export default function Reader({
                 disabled={!hasNext}
                 className={`flex items-center gap-2 px-4 min-h-[40px] rounded-lg text-sm transition-all
                   ${hasNext
-                    ? 'text-stone-500 dark:text-[#B8B0A4] hover:bg-stone-100 dark:hover:bg-[#22242C] border border-stone-200 dark:border-[#2E3240] active:scale-[0.97]'
-                    : 'text-stone-300 dark:text-[#3A3F50] cursor-not-allowed'
+                    ? 'text-stone-500 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#26231F] border border-stone-200 dark:border-[#312D28] active:scale-[0.97]'
+                    : 'text-[#6E675E] dark:text-[#474139] cursor-not-allowed'
                   }`}
               >
                 <span>下一章</span>
