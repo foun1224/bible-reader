@@ -383,13 +383,13 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                   {parseInt(mmdd.slice(0, 2), 10)} 月 {parseInt(mmdd.slice(2, 4), 10)} 日
                 </p>
                 {mmdd === todayKey ? (
-                  <span className="rounded-full bg-[#E7EFE8] px-2.5 py-0.5 text-[11px] font-medium text-[#3D6147] dark:bg-[#82B68F]/14 dark:text-[#82B68F]">
+                  <span className="rounded-full bg-[#3D6147]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#3D6147] dark:bg-[#82B68F]/15 dark:text-[#82B68F]">
                     今天
                   </span>
                 ) : (
                   <button
                     onClick={() => setMmdd(todayKey)}
-                    className="rounded-full border border-[#3D6147]/30 dark:border-[#82B68F]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#3D6147] dark:text-[#82B68F] hover:bg-[#E7EFE8] dark:hover:bg-[#82B68F]/12 transition-colors active:scale-[0.96]"
+                    className="rounded-full border border-[#3D6147]/30 dark:border-[#82B68F]/35 px-2.5 py-0.5 text-[11px] font-medium text-[#3D6147] dark:text-[#82B68F] hover:bg-[#3D6147]/10 dark:hover:bg-[#82B68F]/15 transition-colors active:scale-[0.96]"
                   >
                     回到今天
                   </button>
@@ -528,7 +528,7 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                   <ol className="space-y-3">
                     {day.meditation.map((q, i) => (
                       <li key={i} className="flex gap-3 font-serif text-[15px] leading-[1.85] sm:text-base">
-                        <span className="font-sans mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E7EFE8] text-xs font-semibold tabular-nums text-[#3D6147] dark:bg-[#82B68F]/14 dark:text-[#82B68F]">{i + 1}</span>
+                        <span className="font-sans mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#3D6147]/10 text-xs font-semibold tabular-nums text-[#3D6147] dark:bg-[#82B68F]/15 dark:text-[#82B68F]">{i + 1}</span>
                         <span>{q}</span>
                       </li>
                     ))}
@@ -541,7 +541,7 @@ export default function MainDevotional({ ckjv, onNavigate, fontSize, verseNumSty
                   <ol className="space-y-3">
                     {day.responses.map((q, i) => (
                       <li key={i} className="flex gap-3 font-serif text-[15px] leading-[1.85] sm:text-base">
-                        <span className="font-sans mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F4E8D8] text-xs font-semibold tabular-nums text-ochre dark:bg-[#D6A16B]/14 dark:text-ochre-dark">{i + 1}</span>
+                        <span className="font-sans mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#8C5A2B]/10 text-xs font-semibold tabular-nums text-ochre dark:bg-[#D6A16B]/15 dark:text-ochre-dark">{i + 1}</span>
                         <span>{q}</span>
                       </li>
                     ))}

@@ -203,7 +203,7 @@ export default function DailyDevotional({ isOpen, onClose, ckjv, onNavigate }: P
                   {ckjv && (
                     <button
                       onClick={handleNavigate}
-                      className="flex-1 py-1.5 text-xs rounded border border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] hover:bg-[#3D6147]/15 dark:hover:bg-[#82B68F]/15 hover:border-[#32523B] dark:hover:border-[#5D8C70] transition-all duration-150 font-medium"
+                      className="flex-1 py-1.5 text-xs rounded border border-[#3D6147] dark:border-[#82B68F]/60 text-[#3D6147] dark:text-[#82B68F] hover:bg-[#3D6147]/15 dark:hover:bg-[#82B68F]/15 hover:border-[#32523B] dark:hover:border-[#5D8C70] transition-all duration-150 font-medium"
                     >
                       在讀經器打開 →
                     </button>

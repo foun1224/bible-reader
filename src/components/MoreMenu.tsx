@@ -239,7 +239,7 @@ export default function MoreMenu({
                     onClick={() => { fn?.(); onClose() }}
                     className={`w-full flex items-center gap-3 px-3 py-2.5 min-h-[42px] rounded-lg text-sm transition-colors active:scale-[0.98] text-left ${
                       isActive
-                        ? 'bg-[#3D6147]/10 dark:bg-[#82B68F]/12 text-[#3D6147] dark:text-[#82B68F] font-medium'
+                        ? 'bg-[#3D6147]/10 dark:bg-[#82B68F]/15 text-[#3D6147] dark:text-[#82B68F] font-medium'
                         : 'text-stone-500 dark:text-[#EAE4D8] hover:bg-stone-100 dark:hover:bg-[#1A1815]'
                     }`}
                   >
@@ -364,7 +364,7 @@ function OfflineReadingSection({ isOpen }: { isOpen: boolean }) {
             ? 'border-stone-200/70 dark:border-[#312D28] text-[#6E675E] dark:text-[#8E867B] cursor-not-allowed'
             : status?.ready
             ? 'border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#1A1815]'
-            : 'border-[#3D6147]/50 dark:border-[#82B68F]/50 text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/[0.06] dark:bg-[#82B68F]/[0.08] hover:bg-[#3D6147]/12 dark:hover:bg-[#82B68F]/15'
+            : 'border-[#3D6147]/50 dark:border-[#82B68F]/50 text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/[0.06] dark:bg-[#82B68F]/[0.08] hover:bg-[#3D6147]/15 dark:hover:bg-[#82B68F]/15'
         }`}
       >
         {downloading

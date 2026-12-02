@@ -796,7 +796,7 @@ function App() {
                 aria-expanded={settingsOpen}
                 className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors active:scale-[0.95] ${
                   settingsOpen
-                    ? 'border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/12'
+                    ? 'border-[#3D6147] dark:border-[#82B68F]/60 text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/15'
                     : 'border-stone-200/80 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#26231F] hover:text-stone-500 dark:hover:text-[#EAE4D8]'
                 }`}
                 title="閱讀設定"
@@ -1093,7 +1093,7 @@ function App() {
                     aria-pressed={fontSize === i}
                     className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] ${
                       fontSize === i
-                        ? 'border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] bg-[#E7EFE8]/80 dark:bg-[#82B68F]/14'
+                        ? 'border-[#3D6147] dark:border-[#82B68F]/60 text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/15'
                         : 'border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#1E1C19]'
                     }`}
                   >
@@ -1112,7 +1112,7 @@ function App() {
                     aria-pressed={dark === isDark}
                     className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] inline-flex items-center justify-center gap-1.5 ${
                       dark === isDark
-                        ? 'border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] bg-[#E7EFE8]/80 dark:bg-[#82B68F]/14'
+                        ? 'border-[#3D6147] dark:border-[#82B68F]/60 text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/15'
                         : 'border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#1E1C19]'
                     }`}
                   >
@@ -1132,7 +1132,7 @@ function App() {
                     aria-pressed={verseNumStyle === v}
                     className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] ${
                       verseNumStyle === v
-                        ? 'border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/12'
+                        ? 'border-[#3D6147] dark:border-[#82B68F]/60 text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/15'
                         : 'border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#1A1815]'
                     }`}
                   >
@@ -1151,7 +1151,7 @@ function App() {
                     aria-pressed={lineSpacing === v}
                     className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] ${
                       lineSpacing === v
-                        ? 'border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/12'
+                        ? 'border-[#3D6147] dark:border-[#82B68F]/60 text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/15'
                         : 'border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#1A1815]'
                     }`}
                   >
@@ -1173,7 +1173,7 @@ function App() {
                     aria-pressed={defaultView === v}
                     className={`flex-1 h-9 text-xs font-medium rounded-lg border transition-colors active:scale-[0.97] ${
                       defaultView === v
-                        ? 'border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/12'
+                        ? 'border-[#3D6147] dark:border-[#82B68F]/60 text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/15'
                         : 'border-stone-200 dark:border-[#312D28] text-stone-400 dark:text-[#B3ABA0] hover:bg-stone-100 dark:hover:bg-[#1A1815]'
                     }`}
                   >

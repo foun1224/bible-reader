@@ -297,7 +297,7 @@ export default function ReflectionPanel({
                       {ckjv && (
                         <button
                           onClick={() => handleNavigate(day)}
-                          className="flex-1 py-1.5 text-xs rounded border border-[#3D6147] dark:border-[#82B68F] text-[#3D6147] dark:text-[#82B68F] hover:bg-[#3D6147]/10 dark:hover:bg-[#82B68F]/10 transition-colors font-medium"
+                          className="flex-1 py-1.5 text-xs rounded border border-[#3D6147] dark:border-[#82B68F]/60 text-[#3D6147] dark:text-[#82B68F] hover:bg-[#3D6147]/10 dark:hover:bg-[#82B68F]/10 transition-colors font-medium"
                         >
                           在讀經器打開 →
                         </button>

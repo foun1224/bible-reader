@@ -74,7 +74,7 @@ export default function MainTimeline({ ckjv, onBack, onOpenBook, onOpenPeriod }:
                           <button
                             key={bookName}
                             onClick={() => onOpenBook(book)}
-                            className="rounded-full bg-[#E7EFE8] px-3 py-1.5 text-xs font-medium text-[#3D6147] transition-colors hover:bg-[#3D6147]/15 dark:bg-[#82B68F]/12 dark:text-[#82B68F] dark:hover:bg-[#82B68F]/20"
+                            className="rounded-full bg-[#3D6147]/10 px-3 py-1.5 text-xs font-medium text-[#3D6147] transition-colors hover:bg-[#3D6147]/15 dark:bg-[#82B68F]/15 dark:text-[#82B68F] dark:hover:bg-[#82B68F]/20"
                           >
                             {bookName}
                           </button>
@@ -91,7 +91,7 @@ export default function MainTimeline({ ckjv, onBack, onOpenBook, onOpenPeriod }:
                 <div className="mt-5">
                   <button
                     onClick={() => onOpenPeriod(period.id)}
-                    className="w-full rounded-xl border border-[#3D6147]/20 bg-[#E7EFE8]/55 px-4 py-3 text-left text-sm font-medium text-[#3D6147] transition-colors hover:border-[#3D6147]/35 hover:bg-[#E7EFE8] dark:border-[#82B68F]/20 dark:bg-[#82B68F]/8 dark:text-[#82B68F] dark:hover:border-[#82B68F]/35 dark:hover:bg-[#82B68F]/14"
+                    className="w-full rounded-xl border border-[#3D6147]/20 bg-[#3D6147]/10 px-4 py-3 text-left text-sm font-medium text-[#3D6147] transition-colors hover:border-[#3D6147]/35 hover:bg-[#3D6147]/10 dark:border-[#82B68F]/20 dark:bg-[#82B68F]/10 dark:text-[#82B68F] dark:hover:border-[#82B68F]/35 dark:hover:bg-[#82B68F]/15"
                   >
                     深入理解這個時代 →
                   </button>

@@ -189,9 +189,9 @@ function ChapterEndReflection({
             disabled={!isDirty && !saved}
             className={`ml-auto rounded-full px-4 py-1.5 min-h-[36px] text-xs font-medium transition-all active:scale-[0.97] ${
               saved
-                ? 'text-[#3D6147] dark:text-[#82B68F] bg-[#E7EFE8] dark:bg-[#82B68F]/14'
+                ? 'text-[#3D6147] dark:text-[#82B68F] bg-[#3D6147]/10 dark:bg-[#82B68F]/15'
                 : isDirty
-                ? 'border border-[#3D6147]/50 dark:border-[#82B68F]/50 text-[#3D6147] dark:text-[#82B68F] hover:bg-[#E7EFE8]/70 dark:hover:bg-[#82B68F]/12'
+                ? 'border border-[#3D6147]/50 dark:border-[#82B68F]/50 text-[#3D6147] dark:text-[#82B68F] hover:bg-[#3D6147]/15 dark:hover:bg-[#82B68F]/15'
                 : 'text-[#6E675E] dark:text-[#8E867B] cursor-default'
             }`}
           >
@@ -602,7 +602,7 @@ export default function Reader({
             </div>
             <button
               onClick={handleResumeCTA}
-              className="ml-4 shrink-0 px-3.5 min-h-[36px] text-xs rounded-full border border-[#3D6147]/40 dark:border-[#82B68F]/40 bg-[#E7EFE8]/60 dark:bg-[#82B68F]/10 text-[#3D6147] dark:text-[#82B68F] hover:bg-[#E7EFE8] dark:hover:bg-[#82B68F]/20 transition-colors active:scale-[0.97] font-medium"
+              className="ml-4 shrink-0 px-3.5 min-h-[36px] text-xs rounded-full border border-[#3D6147]/40 dark:border-[#82B68F]/40 bg-[#3D6147]/10 dark:bg-[#82B68F]/10 text-[#3D6147] dark:text-[#82B68F] hover:bg-[#3D6147]/10 dark:hover:bg-[#82B68F]/20 transition-colors active:scale-[0.97] font-medium"
             >
               繼續閱讀 →
             </button>
